@@ -1,0 +1,11 @@
+--- a/src/account.c
++++ b/src/account.c
+@@ -31,7 +31,7 @@
+   if ((a->status != 'A' && a->status != 'D') || a->fresh ||
+       !EQ(a->owner, r.owner))
+     return "Rule unavailable or owner";
+-  if (!EQ(r.cmd, "delete") && a->status != 'A')
++  if (!EQ(r.cmd, "delete") && a->status == 'A')
+     return "Rule unavailable";
+   if (EQ(r.cmd, "changeplan") && a->np)
+     return "Rule already NP";

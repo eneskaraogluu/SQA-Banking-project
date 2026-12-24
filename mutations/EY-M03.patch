@@ -1,0 +1,9 @@
+--- a/src/account.c
++++ b/src/account.c
+@@ -43,6 +43,5 @@
+     a->status = 'D';
+   else
+     a->np = true;
+-  a->count++;
+   return NULL;
+ }

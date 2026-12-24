@@ -1,0 +1,57 @@
+Thu Dec 24 10:27:34 UTC 2026
+Linux ab26a9464aa6 6.8.0-117-generic #117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026 aarch64 GNU/Linux
+cc (Debian 12.2.0-14+deb12u1) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
+COMPILED: both Eylul test binaries
+PASS EY-A01 lookup existing
+PASS EY-A02 lookup invalid/missing
+PASS EY-A03 create unique
+PASS EY-A04 reject duplicate
+PASS EY-A05 zero balance
+PASS EY-A06 maximum balance
+PASS EY-A07 over maximum
+PASS EY-A08 disable active
+PASS EY-A09 delete disabled
+PASS EY-A10 delete active then reject repeat
+PASS EY-A11 reserve deleted ID
+PASS EY-A12 SP to NP
+PASS EY-A13 reject second changeplan
+PASS EY-A14 exact owner
+PASS EY-A15 successful counts
+PASS EY-A16 INT_MAX overflow
+PASS EY-A17 fresh lifecycle
+PASS EY-A18 disabled restrictions
+PASS EY-A19 malformed requests
+PASS EY-A20 INT_MAX minus one
+Account tests: 0 failed
+PASS EY-F01 valid UTF-8 load
+PASS EY-F02 missing file
+PASS EY-F03 exact header
+PASS EY-F04 six columns
+PASS EY-F05 duplicate ID
+PASS EY-F06 status
+PASS EY-F07 plan
+PASS EY-F08 balance
+PASS EY-F09 transaction count
+PASS EY-F10 sorted save
+PASS EY-F11 zero events
+PASS EY-F12 five events
+PASS EY-F13 existing backup
+PASS EY-F14 one event
+PASS EY-F15 two events
+PASS EY-F16 invalid ID/owner/UTF-8
+PASS EY-F17 real rename failure rollback
+PASS EY-F18 malformed event
+PASS EY-F19 reload session state
+PASS EY-F20 empty accounts
+PASS EY-F21 embedded NUL
+File tests: 0 failed
+PASS: all Eylul account and file integration tests
+mkdir -p build
+cc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude src/validation.c src/session.c tests/unit/enes_validation_session_test.c -o build/enes_check
+./build/enes_check
+Enes validation/session tests passed.
