@@ -1,4 +1,5 @@
 /* Include bank.h first. load reads data/accounts.csv with a UTF-8 locale.
+ * LF and CRLF line endings are accepted; header content remains exact.
  * Failure preserves memory and files and blocks save; the caller must stop.
  * A successful load replaces memory and clears fresh/tombstone session state. */
 bool load(void);

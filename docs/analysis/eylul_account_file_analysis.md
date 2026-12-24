@@ -3,8 +3,10 @@
 Work date: **2026-12-24**, Europe/Istanbul (logs use UTC).
 Scope: `src/account.c`, `src/file_handler.c` and Eylul's tests. This is an
 AI-assisted source analysis, not a peer review or a measured coverage report.
-The tested source is in commit `016ef96da663f82677a6c6b2e26983888082b172`;
-the tests are in `ec5d9380b016b347716c6638ac0d62b5d2c0e3b2`.
+The initial tested source is in commit `016ef96da663f82677a6c6b2e26983888082b172`;
+the initial tests are in `ec5d9380b016b347716c6638ac0d62b5d2c0e3b2`.
+The CRLF follow-up below records the later source/test revision using its
+actual run logs and file fingerprints; manage() is unchanged.
 
 ## 1. Basic blocks of manage()
 
@@ -84,7 +86,7 @@ A02); tombstone invisibility is checked in EY-A09.
 
 ## 3. Account scanning in save()
 
-`save()` delegates serialization to `write_accounts()` (`file_handler.c:146`).
+`save()` delegates serialization to `write_accounts()` (`file_handler.c:157`).
 After the header, the `for` loop visits numeric slots **1 through 99999** in
 ascending order. Status 0 means unused and X means deleted in this session:
 both are skipped. A/D accounts are checked and emitted with `%05d` IDs and
@@ -100,7 +102,7 @@ functional observations; no per-iteration execution trace was collected.
 
 ## 4. Event loop: zero, one, two, many
 
-`write_events()` (`file_handler.c:165`) writes the header once, then traverses
+`write_events()` (`file_handler.c:176`) writes the header once, then traverses
 `Event.next` and writes each newline-terminated row. It replaces old history;
 it does not read or append a previous session. The caller supplies only its
 current session's successful events.
@@ -161,12 +163,13 @@ Expected results are explicit state or byte-for-byte file assertions.
 
 Completion for this contribution is: every requested account and file test
 category has an executable test; the Linux C17 warning-as-error build passes;
-all 20 account and 21 file tests pass; Enes's existing tests pass; all three
+all 20 account and 23 file tests pass; Enes's existing tests pass; all three
 single-change mutants compile and are distinguished by a named test; the
 remaining gaps are disclosed. The actual runs in
 [`../evidence/eylul/baseline-01.log`](../evidence/eylul/baseline-01.log) and
 [`../../mutations/eylul_results.md`](../../mutations/eylul_results.md) satisfy
-these checks. No percentage for branch, path, statement or MC/DC coverage is
+the initial checks (21 file tests). The CRLF follow-up records the current
+23-file-test run. No percentage for branch, path, statement or MC/DC coverage is
 claimed, and exhaustive path coverage is not the completion criterion.
 
 ## 7. Remaining limitations
@@ -180,11 +183,35 @@ claimed, and exhaustive path coverage is not the completion criterion.
   writer lock, crash-atomic two-file commit or directory fsync guarantee.
 - Cleanup failure can leave a backup or staging file for manual inspection.
   RESTORE_FAILED preserves the original account backup where possible.
-- The exact header uses LF and no BOM. Data balances require two decimals;
-  final data-row LF is optional. Invalid UTF-8 is rejected. Owner comparison
+- The exact header accepts LF or CRLF and no BOM. Data balances require two
+  decimals; the final data-row terminator is optional. Bare CR is not a supported
+  terminator. Invalid UTF-8 is rejected. Owner comparison
   performs no Unicode normalization. The full adversarial Unicode space and
   very large files have not been exhaustively tested.
 - Fresh accounts also reject management changes until a subsequent load,
   following the supplied audit README's lifecycle contract.
 - No human peer review or pair-programming session has occurred as part of
   this recorded work. Enes's review is a later PR step.
+
+## 8. CRLF regression follow-up — 2026-12-24
+
+`read_account_line()` normalizes only a terminal CRLF pair to LF before the
+existing header/row checks. Both getline call sites use it, so the header and
+all records accept LF or CRLF independently. It does not trim whitespace or
+remove a CR inside a field. The writer continues to emit canonical LF output.
+
+EY-F22 loads a complete CRLF file with a UTF-8 owner, active and disabled
+accounts, both plans and numeric boundaries. It asserts decoded fields and
+that loading leaves the original file bytes/history unchanged. EY-F23 checks
+LF-header/CRLF-row and CRLF-header/LF-row combinations, retaining a final data
+row without a terminator. EY-F03 now rejects malformed CRCRLF, trailing header
+space and bare CR rather than rejecting valid CRLF. EY-F16 additionally checks
+embedded CR and an unterminated row ending in bare CR.
+
+At 16:28:19 UTC, both new tests failed against the pre-fix implementation,
+exit 1 ([before log](../evidence/eylul/crlf-regression-before.log)). At 16:28:43
+UTC, the fixed implementation passed all 20 account and 23 file tests plus
+Enes's suite, exit 0 ([after log](../evidence/eylul/crlf-regression-after.log)).
+All three existing mutants still compiled and were killed in independent
+copies of this new baseline. Complete logs and fingerprints are under
+[`crlf-mutations/`](../evidence/eylul/crlf-mutations/results.json).

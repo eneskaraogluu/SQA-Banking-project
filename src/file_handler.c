@@ -71,6 +71,17 @@ static bool decode_row(char *line, Account *next) {
   return true;
 }
 
+/* Normalize only a terminal CRLF pair; leave field content and bare CR intact. */
+static ssize_t read_account_line(char **line, size_t *capacity, FILE *input) {
+  ssize_t length = getline(line, capacity, input);
+  if (length >= 2 && (*line)[length - 2] == '\r' &&
+      (*line)[length - 1] == '\n') {
+    (*line)[length - 2] = '\n';
+    (*line)[--length] = '\0';
+  }
+  return length;
+}
+
 bool load(void) {
   loaded = false;
   FILE *input = fopen(ACCOUNTS, "rb");
@@ -94,10 +105,10 @@ bool load(void) {
   }
   char *line = NULL;
   size_t capacity = 0;
-  ssize_t length = getline(&line, &capacity, input);
+  ssize_t length = read_account_line(&line, &capacity, input);
   bool ok = length == (ssize_t)strlen(ACCOUNT_HEADER) &&
             memcmp(line, ACCOUNT_HEADER, strlen(ACCOUNT_HEADER)) == 0;
-  while (ok && (length = getline(&line, &capacity, input)) >= 0) {
+  while (ok && (length = read_account_line(&line, &capacity, input)) >= 0) {
     if (memchr(line, '\0', (size_t)length)) {
       ok = false;
       break;

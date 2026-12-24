@@ -1,0 +1,52 @@
+Thu Dec 24 16:28:19 UTC 2026
+Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
+COMPILED: both Eylul test binaries
+PASS EY-A01 lookup existing
+PASS EY-A02 lookup invalid/missing
+PASS EY-A03 create unique
+PASS EY-A04 reject duplicate
+PASS EY-A05 zero balance
+PASS EY-A06 maximum balance
+PASS EY-A07 over maximum
+PASS EY-A08 disable active
+PASS EY-A09 delete disabled
+PASS EY-A10 delete active then reject repeat
+PASS EY-A11 reserve deleted ID
+PASS EY-A12 SP to NP
+PASS EY-A13 reject second changeplan
+PASS EY-A14 exact owner
+PASS EY-A15 successful counts
+PASS EY-A16 INT_MAX overflow
+PASS EY-A17 fresh lifecycle
+PASS EY-A18 disabled restrictions
+PASS EY-A19 malformed requests
+PASS EY-A20 INT_MAX minus one
+Account tests: 0 failed
+/source/tests/integration/eylul_file_test.c:82: load()
+/source/tests/integration/eylul_file_test.c:95: load()
+PASS EY-F01 valid UTF-8 load
+PASS EY-F02 missing file
+PASS EY-F03 exact header
+PASS EY-F04 six columns
+PASS EY-F05 duplicate ID
+PASS EY-F06 status
+PASS EY-F07 plan
+PASS EY-F08 balance
+PASS EY-F09 transaction count
+PASS EY-F10 sorted save
+PASS EY-F11 zero events
+PASS EY-F12 five events
+PASS EY-F13 existing backup
+PASS EY-F14 one event
+PASS EY-F15 two events
+PASS EY-F16 invalid ID/owner/UTF-8
+PASS EY-F17 real rename failure rollback
+PASS EY-F18 malformed event
+PASS EY-F19 reload session state
+PASS EY-F20 empty accounts
+PASS EY-F21 embedded NUL
+FAIL EY-F22 valid CRLF UTF-8 load
+FAIL EY-F23 mixed LF/CRLF load
+File tests: 2 failed
+FAIL: Eylul tests
+Exit code: 1

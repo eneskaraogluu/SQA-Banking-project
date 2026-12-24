@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-24T16:28:43.661752+00:00",
+  "platform": "Linux c9a09e4b3a4b 6.8.0-117-generic #117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026 aarch64 GNU/Linux",
+  "compiler": "cc (Debian 12.2.0-14+deb12u1) 12.2.0\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "baseline_files_sha256": {
+    "src/account.c": "f8713a58144a2b9ff19ec8b9e3ed4a2214d182c437fd01db337a4b4e59c2b12a",
+    "src/file_handler.c": "bcc0aa0b3118f29a2935ec080ac90d79e8191dda29a97cef2fa3616bf9122dca",
+    "src/session.c": "629827eff1d3232030fe5368cc15dca3c775952a743d59532e28f6e27b2b70d5",
+    "src/validation.c": "7c0db81944a76933eb4df7a343106b9141a77e5ddefd24c67db8d198e9e6b3aa",
+    "include/account.h": "deeb99ed1df9600ac8479a60818d384f24a96af866de060a4570e1dc902b5eb6",
+    "include/bank.h": "562ef7e40ea6a83e7b504c70788de3210d26e89d306cfb17329912a68883f46a",
+    "include/file_handler.h": "28c4441e19d84bfa5280cf0810760f2381c0e8be53f2f86d1b4d12435154ed48",
+    "include/session.h": "8a18a4d7b82e68e1c3645a2311c4e92dc32e9201721c3047c08b4f9379a634bc",
+    "include/transaction.h": "738344387e0260a03b63e74a972636c37c4410c1c359674882298e4a2103798c",
+    "include/validation.h": "6a0eb20ecc45d1e001e67f93c7476d3c30eff094db147cb99d4dcf2ecc2ec6d1",
+    "tests/integration/eylul_file_test.c": "a090c3728a063e349456b61b3e78835b0a03bb7f1ca45269321beba80a991a43",
+    "tests/unit/enes_validation_session_test.c": "6feba38d88b92f0ad74b218b3a31fac3c2d4afee0a1c7b46ae03ff31daab043e",
+    "tests/unit/eylul_account_test.c": "52f1b0a8fd4ccacc407a6b3ca55c6495937c272031d9b16ed80e97843deea59e",
+    "scripts/test_eylul.sh": "38a5151bc15b7a2bd10a7d790e6287132fc3a3caaa9e5dc2bdec042077eae291",
+    "scripts/test_eylul_mutations.py": "d128e2030551e1559896818babef40653405ecb21efc54048dd2788541f89c5b"
+  },
+  "baseline": {
+    "exit_code": 0,
+    "compiled": true,
+    "failed_tests": []
+  },
+  "mutants": {
+    "EY-M01": {
+      "exit_code": 1,
+      "compiled": true,
+      "failed_tests": [
+        "FAIL EY-A06 maximum balance"
+      ],
+      "killed": true
+    },
+    "EY-M02": {
+      "exit_code": 1,
+      "compiled": true,
+      "failed_tests": [
+        "FAIL EY-A08 disable active",
+        "FAIL EY-A12 SP to NP",
+        "FAIL EY-A13 reject second changeplan",
+        "FAIL EY-A15 successful counts",
+        "FAIL EY-A18 disabled restrictions",
+        "FAIL EY-A20 INT_MAX minus one"
+      ],
+      "killed": true
+    },
+    "EY-M03": {
+      "exit_code": 1,
+      "compiled": true,
+      "failed_tests": [
+        "FAIL EY-A08 disable active",
+        "FAIL EY-A09 delete disabled",
+        "FAIL EY-A10 delete active then reject repeat",
+        "FAIL EY-A11 reserve deleted ID",
+        "FAIL EY-A12 SP to NP",
+        "FAIL EY-A13 reject second changeplan",
+        "FAIL EY-A15 successful counts",
+        "FAIL EY-A20 INT_MAX minus one"
+      ],
+      "killed": true
+    }
+  }
+}

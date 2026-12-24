@@ -25,7 +25,7 @@
 | `src/account.c`, `include/account.h` | Five-digit lookup; A/SP creation with count 1; cent bounds; fresh flag; duplicate/reserved ID checks; delete A/D with X tombstone; disable A; SP→NP once; exact owner; count increments and overflow rejection; caller contract comments |
 | `src/file_handler.c`, `include/file_handler.h` | Atomic publication of validated in-memory load; exact six-field UTF-8 CSV; duplicates and field validation; sorted/two-decimal save; session-list-only history; exclusive staging/backup and rollback; documented caller and failure contracts |
 | `tests/unit/eylul_account_test.c` | 20 Eylul account cases listed below |
-| `tests/integration/eylul_file_test.c` | 21 Eylul file cases, each in its own real temporary directory |
+| `tests/integration/eylul_file_test.c` | Initially 21 Eylul file cases; now 23 after the CRLF follow-up, each in its own real temporary directory |
 | `scripts/test_eylul.sh` | Compiles/runs only Eylul tests with C17 and all required warning flags; returns nonzero on failure; prints PASS only after success |
 | `scripts/test_eylul_mutations.py`, `mutations/EY-M01.patch`–`EY-M03.patch` | Reproducible isolated mutations; one intentional source edit each |
 | `mutations/eylul_results.md`, `docs/evidence/eylul/` | Actual output, timestamps, source fingerprints and mutation results |
@@ -42,7 +42,7 @@ The repository was mounted read-only; binaries and test data lived in temporary
 directories. Evidence logs were explicitly saved separately. No application
 data files were added to or changed in the repository.
 
-The following actual results are assertions verified by the executable tests,
+The following initial results are assertions verified by the executable tests,
 not claims of manually observed numeric output. Each case has a PASS line in
 [`../evidence/eylul/baseline-01.log`](../evidence/eylul/baseline-01.log).
 That run was at **10:27:34 UTC on 2026-12-24**, exit 0.
@@ -71,7 +71,7 @@ That run was at **10:27:34 UTC on 2026-12-24**, exit 0.
 | EY-A20 | INT_MAX-1 succeeds once, then rejects increment | PASS |
 | EY-F01 | Valid UTF-8 A/D, SP/NP, bounds load without changing global locale | PASS; all account fields matched |
 | EY-F02 | Missing account file rejects load/save; history unchanged | PASS |
-| EY-F03 | Wrong/empty/CRLF header rejected | PASS; memory/files preserved |
+| EY-F03 | Initially wrong/empty/CRLF header rejected | Initial PASS; valid CRLF acceptance supersedes that last expectation in the follow-up below |
 | EY-F04 | Missing and extra columns rejected | PASS; memory/files preserved |
 | EY-F05 | Duplicate ID rejected | PASS; memory/files preserved |
 | EY-F06 | Invalid status rejected | PASS; memory/files preserved |
@@ -117,13 +117,14 @@ mutation score or 100% coverage.
 | `016ef96da663f82677a6c6b2e26983888082b172` | Implement account and file handling |
 | `ec5d9380b016b347716c6638ac0d62b5d2c0e3b2` | Add Eylul account and persistence tests |
 | `c338658f637a41a796a97eedcd2f2e6b7a1da296` | Add Eylul analysis and mutation evidence |
+| `77f4b12ac969f8913e55061957bf7bcdfc13e935` | Document Eylul commit IDs and final verification |
 
-All three commits above have author and committer
+All four commits above have author and committer
 `eylulkalfa <eylulkalfa28500@gmail.com>`.
 Before each, the relevant tests passed and staged diff names/checks were
 reviewed. No other student's implementation or `bank.h` was staged.
-The following documentation commit records the now-existing third commit;
-its own ID is intentionally not predicted here and is available in `git log`.
+Later commit IDs are not predicted here; they are available in `git log`
+after commit creation and in the PR update.
 
 ## Final validation before publication
 
@@ -141,6 +142,33 @@ GitHub CLI authentication was confirmed by `gh api user` as `eylulkalfa`;
 the repository API reports push permission for that account. No other account
 will be used for publication. PR review and merge have not occurred in this
 record; Enes is the intended reviewer.
+
+## CRLF follow-up — 2026-12-24, Europe/Istanbul
+
+At the user's request, Codex assisted with a narrowly scoped change to
+`src/file_handler.c` and its header contract: accept LF and CRLF on input by
+normalizing only a terminal CRLF pair. Header content and CSV validation stay
+strict; saving continues to produce LF. No other student's source changed.
+
+The integration suite gained EY-F22 (complete valid CRLF UTF-8 file) and EY-F23
+(mixed LF/CRLF plus final unterminated data row). EY-F03's former valid-CRLF
+rejection was replaced with malformed-header cases. EY-F16 now also rejects
+embedded/bare CR. Expected and actual results:
+
+| Run | Expected | Actual |
+|---|---|---|
+| 16:28:19 UTC, new tests with old loader | EY-F22/F23 expose missing CRLF support | Both failed at load(); other 41 cases passed; suite exit 1 |
+| 16:28:43 UTC, fixed loader | All 43 Eylul cases pass; decoded fields correct; originals preserved | 20/20 account and 23/23 file cases PASS; suite exit 0 |
+| Same fixed-code run, Enes regression | Existing validation/session suite passes | PASS, overall command exit 0 |
+| Same fixed-code run, independent mutations | Baseline passes; all three mutants compile and are killed | Baseline exit 0; EY-M01/M02/M03 exit 1 with the same killing tests |
+
+Raw logs: [before](../evidence/eylul/crlf-regression-before.log),
+[after](../evidence/eylul/crlf-regression-after.log),
+[updated mutation evidence](../evidence/eylul/crlf-mutations/results.json).
+The initial logs and mutation results remain intact as historical evidence.
+The implementation, test and header fingerprints for this follow-up are
+recorded in the new mutation results. Existing cross-module and filesystem
+failure limitations still apply. No new human review or pair session is claimed.
 
 ## Known gaps and AI assistance
 

@@ -6,6 +6,7 @@
 #include <unistd.h>
 
 #define AH "account_id,owner,status,balance,plan,transaction_count\n"
+#define AH_CRLF "account_id,owner,status,balance,plan,transaction_count\r\n"
 #define TH "command,account_id,target_id,owner,amount,company\n"
 #define ROW "12345,Eylul Kalfa,A,12.34,SP,7\n"
 #define A "data/accounts.csv"
@@ -73,10 +74,38 @@ static bool missing(void) {
   CHECK(access(A, F_OK) != 0 && equals(T, "old\n"));
   return true;
 }
+static bool valid_crlf(void) {
+  const char contents[] = AH_CRLF
+      "99999,Eylül Kalfa,D,99999.99,NP,2147483647\r\n"
+      "00001,Ali,A,0.00,SP,0\r\n";
+  CHECK(put(A, contents) && put(T, "previous history\n"));
+  CHECK(load());
+  CHECK(EQ(accounts[99999].owner, "Eylül Kalfa"));
+  CHECK(accounts[99999].status == 'D' && accounts[99999].np);
+  CHECK(accounts[99999].balance == 9999999 && accounts[99999].count == INT_MAX);
+  CHECK(EQ(accounts[1].owner, "Ali"));
+  CHECK(accounts[1].status == 'A' && !accounts[1].np);
+  CHECK(accounts[1].balance == 0 && accounts[1].count == 0);
+  CHECK(!accounts[1].fresh && !accounts[99999].fresh);
+  CHECK(equals(A, contents) && equals(T, "previous history\n"));
+  return true;
+}
+static bool mixed_line_endings(void) {
+  CHECK(put(A, AH "12345,Eylul Kalfa,A,12.34,SP,7\r\n"));
+  CHECK(load());
+  CHECK(accounts[12345].balance == 1234 && accounts[12345].count == 7);
+  CHECK(put(A, AH_CRLF ROW "00001,Ali,D,0.00,NP,0"));
+  CHECK(load()); /* Also retain support for an unterminated final data row. */
+  CHECK(accounts[12345].count == 7 && accounts[1].status == 'D');
+  CHECK(accounts[1].np && accounts[1].balance == 0 && accounts[1].count == 0);
+  return true;
+}
 static bool header(void) {
   CHECK(unchanged_rejection("id,owner,status,balance,plan,transaction_count\n" ROW));
   CHECK(unchanged_rejection(""));
-  CHECK(unchanged_rejection("account_id,owner,status,balance,plan,transaction_count\r\n" ROW));
+  CHECK(unchanged_rejection("account_id,owner,status,balance,plan,transaction_count\r\r\n" ROW));
+  CHECK(unchanged_rejection("account_id,owner,status,balance,plan,transaction_count \r\n" ROW));
+  CHECK(unchanged_rejection("account_id,owner,status,balance,plan,transaction_count\r"));
   return true;
 }
 static bool columns(void) {
@@ -161,6 +190,8 @@ static bool invalid_id_owner(void) {
   CHECK(unchanged_rejection(AH "12345,abcdefghijklmnopqrstu,A,12.34,SP,7\n"));
   CHECK(unchanged_rejection(AH "12345,\xFF,A,12.34,SP,7\n"));
   CHECK(unchanged_rejection(AH "12345,A\"B,A,12.34,SP,7\n"));
+  CHECK(unchanged_rejection(AH "12345,Eylul\rKalfa,A,12.34,SP,7\n"));
+  CHECK(unchanged_rejection(AH "12345,Eylul Kalfa,A,12.34,SP,7\r"));
   return true;
 }
 static bool rollback(void) {
@@ -257,7 +288,9 @@ int main(void) {
     {"EY-F18 malformed event", bad_event},
     {"EY-F19 reload session state", reload_session},
     {"EY-F20 empty accounts", empty_accounts},
-    {"EY-F21 embedded NUL", embedded_nul}
+    {"EY-F21 embedded NUL", embedded_nul},
+    {"EY-F22 valid CRLF UTF-8 load", valid_crlf},
+    {"EY-F23 mixed LF/CRLF load", mixed_line_endings}
   };
   int failures = 0;
   for (size_t i = 0; i < sizeof tests / sizeof *tests; i++) {

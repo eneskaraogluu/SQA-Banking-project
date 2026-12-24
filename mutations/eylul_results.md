@@ -1,5 +1,7 @@
 # Eylul mutation evidence
 
+## Initial run
+
 Actual execution: **2026-12-24 10:28:58 UTC** (13:28:58 Europe/Istanbul).
 Linux/aarch64, Debian GCC 12.2.0, Docker `python:3.12-bookworm`.
 Image digest: `sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3`.
@@ -51,3 +53,20 @@ Use a separate output directory to preserve this run's committed evidence.
 The runner checks that only `src/account.c` changes in each disposable copy,
 records compiler/test output and exit status, rejects a failing baseline or a
 noncompiling mutant, and verifies that original-file fingerprints remain intact.
+
+## CRLF follow-up run — 2026-12-24 16:28:43 UTC
+
+The loader and integration tests changed to accept LF/CRLF. The same three
+patches were rerun from independent copies of that updated baseline. Baseline:
+20 account + 23 file tests passed, exit 0. Each mutant compiled, exited 1 and
+was killed by the same tests listed above; all 23 file tests passed under each
+mutant. The account source and mutant patches themselves did not change.
+
+The original evidence above is preserved. Updated source/test fingerprints,
+compiler information and exact failure sets are in
+[`crlf-mutations/results.json`](../docs/evidence/eylul/crlf-mutations/results.json).
+Complete output is available for the
+[baseline](../docs/evidence/eylul/crlf-mutations/baseline.log),
+[EY-M01](../docs/evidence/eylul/crlf-mutations/EY-M01.log),
+[EY-M02](../docs/evidence/eylul/crlf-mutations/EY-M02.log), and
+[EY-M03](../docs/evidence/eylul/crlf-mutations/EY-M03.log).
