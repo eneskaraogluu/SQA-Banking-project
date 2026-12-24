@@ -116,11 +116,31 @@ mutation score or 100% coverage.
 |---|---|
 | `016ef96da663f82677a6c6b2e26983888082b172` | Implement account and file handling |
 | `ec5d9380b016b347716c6638ac0d62b5d2c0e3b2` | Add Eylul account and persistence tests |
+| `c338658f637a41a796a97eedcd2f2e6b7a1da296` | Add Eylul analysis and mutation evidence |
 
-Further commit IDs will be added only after those commits exist. Both commits
-above have author and committer `eylulkalfa <eylulkalfa28500@gmail.com>`.
+All three commits above have author and committer
+`eylulkalfa <eylulkalfa28500@gmail.com>`.
 Before each, the relevant tests passed and staged diff names/checks were
 reviewed. No other student's implementation or `bank.h` was staged.
+The following documentation commit records the now-existing third commit;
+its own ID is intentionally not predicted here and is available in `git log`.
+
+## Final validation before publication
+
+At **2026-12-24 10:33:16 UTC**, Eylul's 20 account and 21 integration cases and
+Enes's unchanged suite passed again in Linux (exit 0). The actual output and
+the three existing commit identities are in
+[`final-validation.log`](../evidence/eylul/final-validation.log).
+The source/test fingerprints still match the mutation baseline. Git checks
+confirmed the branch's merge base and unchanged local main are both
+`b70aa81cb01fcde40065bac70236812611485d0d`, all contribution authors/committers
+match the supplied identity, no build products are tracked, and Enes's files,
+Makefile and `bank.h` are unchanged.
+
+GitHub CLI authentication was confirmed by `gh api user` as `eylulkalfa`;
+the repository API reports push permission for that account. No other account
+will be used for publication. PR review and merge have not occurred in this
+record; Enes is the intended reviewer.
 
 ## Known gaps and AI assistance
 
