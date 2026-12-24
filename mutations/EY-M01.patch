@@ -1,0 +1,11 @@
+--- a/src/account.c
++++ b/src/account.c
+@@ -17,7 +17,7 @@
+     int balance = r.amount ? parse(r.amount) : -1;
+     if (balance < 0)
+       return "Malformed amount";
+-    if (balance > MAX_BAL)
++    if (balance > MAX_BAL - 1)
+       return "Rule balance";
+     if (a->status != '\0')
+       return "Rule reserved number";

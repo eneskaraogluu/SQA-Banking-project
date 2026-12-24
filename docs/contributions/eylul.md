@@ -1,0 +1,144 @@
+# Eylul contribution record
+
+## Identity, dates and provenance
+
+- Student: Eylül; supplied Git identity: `eylulkalfa <eylulkalfa28500@gmail.com>`.
+- 2026-12-23 (Europe/Istanbul): cloned and pulled main, inspected shared headers
+  and repository instructions; no AGENTS.md found. `src/validation.c` and
+  `src/session.c` were absent, so implementation did not begin. No tests or
+  commits were claimed for that day.
+- 2026-12-24: pulled main after Enes's merge; verified all four prerequisite
+  files. Created `feature/eylul-account-files` directly from
+  `b70aa81cb01fcde40065bac70236812611485d0d`. Implemented the modules, wrote and
+  ran tests, ran mutations and prepared this evidence with Codex assistance.
+- Enes's existing validation/session code, headers, Makefile, tests and earlier
+  commits are **not** Eylul's authorship. `include/bank.h` was not changed.
+- The local `PROJECT_AUDIT/project/README.md` and selected interface/error/event
+  format references were consulted for compatibility. Old audit tests, reports,
+  dates and coverage figures were not used as results of this contribution.
+- No human peer review or pair programming was performed during this work.
+
+## Tasks, files and requirements
+
+| Files | Actual work and requirements |
+|---|---|
+| `src/account.c`, `include/account.h` | Five-digit lookup; A/SP creation with count 1; cent bounds; fresh flag; duplicate/reserved ID checks; delete A/D with X tombstone; disable A; SP→NP once; exact owner; count increments and overflow rejection; caller contract comments |
+| `src/file_handler.c`, `include/file_handler.h` | Atomic publication of validated in-memory load; exact six-field UTF-8 CSV; duplicates and field validation; sorted/two-decimal save; session-list-only history; exclusive staging/backup and rollback; documented caller and failure contracts |
+| `tests/unit/eylul_account_test.c` | 20 Eylul account cases listed below |
+| `tests/integration/eylul_file_test.c` | 21 Eylul file cases, each in its own real temporary directory |
+| `scripts/test_eylul.sh` | Compiles/runs only Eylul tests with C17 and all required warning flags; returns nonzero on failure; prints PASS only after success |
+| `scripts/test_eylul_mutations.py`, `mutations/EY-M01.patch`–`EY-M03.patch` | Reproducible isolated mutations; one intentional source edit each |
+| `mutations/eylul_results.md`, `docs/evidence/eylul/` | Actual output, timestamps, source fingerprints and mutation results |
+| `docs/analysis/eylul_account_file_analysis.md`, this file | White-box paths, traceability, limitations, provenance and commit records |
+
+## Test environment and actual results
+
+Colima/Docker were installed on this macOS host to execute tests in Linux.
+Image `python:3.12-bookworm`, digest
+`sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3`;
+Linux/aarch64; Debian GCC 12.2.0. Tests used
+`-std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror`.
+The repository was mounted read-only; binaries and test data lived in temporary
+directories. Evidence logs were explicitly saved separately. No application
+data files were added to or changed in the repository.
+
+The following actual results are assertions verified by the executable tests,
+not claims of manually observed numeric output. Each case has a PASS line in
+[`../evidence/eylul/baseline-01.log`](../evidence/eylul/baseline-01.log).
+That run was at **10:27:34 UTC on 2026-12-24**, exit 0.
+
+| ID | Expected | Actual |
+|---|---|---|
+| EY-A01 | Lookup returns existing A/D slot | PASS; slot pointers matched |
+| EY-A02 | Invalid, NULL, reserved-zero and absent IDs return NULL | PASS |
+| EY-A03 | Unique create gives A/SP, 25.10, count 1, fresh | PASS; all asserted fields matched |
+| EY-A04 | Duplicate create rejected; state preserved | PASS |
+| EY-A05 | 0.00 accepted; count 1 | PASS |
+| EY-A06 | 99999.99 accepted | PASS; 9999999 cents |
+| EY-A07 | 100000.00 rejected; slot remains unused | PASS |
+| EY-A08 | Disable A→D, count 7→8 | PASS |
+| EY-A09 | Delete D→X, count 7→8; lookup NULL | PASS |
+| EY-A10 | Delete A succeeds once; repeat rejected | PASS; count remains 8 |
+| EY-A11 | Same-session deleted ID cannot be recreated | PASS; X/count retained |
+| EY-A12 | A/SP→NP, count 7→8 | PASS |
+| EY-A13 | Second changeplan rejected | PASS; count remains 8 |
+| EY-A14 | Case, partial and trailing-space owner mismatches rejected | PASS; account bytes unchanged |
+| EY-A15 | Successful changeplan/disable/delete counts 8,9,10 | PASS |
+| EY-A16 | INT_MAX rejects all three changes, including disabled delete | PASS; state preserved |
+| EY-A17 | New account retains fresh; management rejected this session | PASS; monetary caller still needs integration |
+| EY-A18 | Disabled disable/changeplan rejected | PASS; count remains 7 |
+| EY-A19 | Malformed requests, missing account, unknown command rejected | PASS |
+| EY-A20 | INT_MAX-1 succeeds once, then rejects increment | PASS |
+| EY-F01 | Valid UTF-8 A/D, SP/NP, bounds load without changing global locale | PASS; all account fields matched |
+| EY-F02 | Missing account file rejects load/save; history unchanged | PASS |
+| EY-F03 | Wrong/empty/CRLF header rejected | PASS; memory/files preserved |
+| EY-F04 | Missing and extra columns rejected | PASS; memory/files preserved |
+| EY-F05 | Duplicate ID rejected | PASS; memory/files preserved |
+| EY-F06 | Invalid status rejected | PASS; memory/files preserved |
+| EY-F07 | Invalid plan rejected | PASS; memory/files preserved |
+| EY-F08 | Invalid money syntax and out-of-range value rejected | PASS; memory/files preserved |
+| EY-F09 | Invalid/negative/overflowing count rejected | PASS; memory/files preserved |
+| EY-F10 | Sorted five-digit IDs; two decimals; deleted row omitted | PASS; full file matched |
+| EY-F11 | Zero events replaces old history with header | PASS; full files matched |
+| EY-F12 | Five events in supplied order, replacing old history | PASS; full history matched |
+| EY-F13 | Existing backup or dangling backup symlink blocks save | PASS; originals preserved |
+| EY-F14 | One event written once | PASS; full history matched |
+| EY-F15 | Two events in supplied order | PASS; full history matched |
+| EY-F16 | Invalid ID/owner/UTF-8 rejected | PASS; memory/files preserved |
+| EY-F17 | History-rename failure restores old accounts | PASS; SAVE_FAILED, old bytes and directory sentinel preserved |
+| EY-F18 | Malformed event aborts staging before replacement | PASS; originals preserved |
+| EY-F19 | Reload clears fresh/deleted reservations for next session | PASS |
+| EY-F20 | Header-only account file loads/saves | PASS; both headers matched |
+| EY-F21 | Embedded NUL rejected; save blocked | PASS |
+
+Enes's unchanged `make test-enes` also ran in the first baseline container:
+expected exit 0; actual exit 0 and `Enes validation/session tests passed.`
+This is a regression run of Enes's tests, not authorship of those tests.
+
+## Mutation work
+
+Baseline: 41/41 Eylul cases passed, exit 0. Each independently patched mutant
+compiled with the required flags and exited 1 because a test assertion failed:
+
+| ID | Mutation | Representative killing test | Actual result |
+|---|---|---|---|
+| EY-M01 | Maximum create balance one cent lower | EY-A06 | Killed; legal maximum rejected |
+| EY-M02 | Active-state guard comparison reversed | EY-A08 | Killed; active disable rejected |
+| EY-M03 | Successful count increment removed | EY-A15 | Killed; count stayed 7 instead of 8 |
+
+See [mutation details](../../mutations/eylul_results.md) and full raw logs under
+`docs/evidence/eylul/mutations/`. These three outcomes do not establish a global
+mutation score or 100% coverage.
+
+## Commits already created
+
+| Full commit ID | Actual subject |
+|---|---|
+| `016ef96da663f82677a6c6b2e26983888082b172` | Implement account and file handling |
+| `ec5d9380b016b347716c6638ac0d62b5d2c0e3b2` | Add Eylul account and persistence tests |
+
+Further commit IDs will be added only after those commits exist. Both commits
+above have author and committer `eylulkalfa <eylulkalfa28500@gmail.com>`.
+Before each, the relevant tests passed and staged diff names/checks were
+reviewed. No other student's implementation or `bank.h` was staged.
+
+## Known gaps and AI assistance
+
+The transaction module and CLI are missing from the starting main. Actual
+`perform()` rejection of fresh accounts, successful-only event enqueueing,
+and CLI stop-on-load-error remain cross-module integration obligations.
+Tests validate the exposed `fresh`/Event/load contracts; they do not claim those
+unavailable end-to-end commands ran. Save is single-process and not crash-atomic
+across both output renames; rare allocation, flush, fsync, rollback and cleanup
+failures were not injected. See the analysis for the full feasibility/gap list.
+
+Codex AI assistance was used for repository inspection, implementation, test
+design and execution, static control-flow analysis, mutation patch generation,
+evidence recording, Git operations and documentation. The user supplied scope
+and identity. This record does not present AI-generated work as independently
+handwritten student work. No review approval, pair session or test was fabricated.
+
+Initial clone/pull attempts hit sandbox DNS restrictions; authorized network
+runs succeeded. Docker and GitHub CLI were initially absent and were installed.
+The connected GitHub plugin showed a different account; it was not used to
+publish. Publication must authenticate as `eylulkalfa`.
