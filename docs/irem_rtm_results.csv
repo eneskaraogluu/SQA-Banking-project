@@ -61,7 +61,7 @@ GR-04.02,1000 TL transfer cap shared by accounts of one owner,IR-I05,Exercised,P
 GR-04.03,2000 TL per company with one-cent-over rejection,IR-S11,Exercised,Pass,IR-S11=Pass
 GR-04.04,Only principal contributes to quota,"IR-I05,IR-S11",Exercised,Pass,IR-I05=Pass; IR-S11=Pass
 GR-04.05,Admin bypasses transfer quota and pays a fee,IR-I06,Exercised,Pass,IR-I06=Pass
-GR-04.06,Admin bypasses withdrawal and company caps in CLI,-,Not exercised,Not run,
+GR-04.06,Admin bypasses withdrawal and company caps in CLI,EN-S01,Exercised,Pass,EN-S01=Pass
 GR-04.07,Deposit exempt from quota,IR-S18,Exercised,Pass,IR-S18=Pass
 GR-04.08,New sessions reset totals,"EN-LOGIN,IR-S10B",Exercised,Pass,EN-LOGIN=Pass; IR-S10B=Pass
 GR-05.01,SP 5 and NP 10 kuruş,"IR-U01,IR-U02",Exercised,Pass,IR-U01=Pass; IR-U02=Pass

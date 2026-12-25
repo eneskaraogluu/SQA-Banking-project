@@ -1,0 +1,24 @@
+{
+  "source_sha256": "629827eff1d3232030fe5368cc15dca3c775952a743d59532e28f6e27b2b70d5",
+  "baseline": "passed",
+  "mutants": {
+    "EN-M01": {
+      "classification": "killed",
+      "group": "test_session_limits",
+      "assertion": "!allowed(0, 1, 50000)",
+      "exit": -6
+    },
+    "EN-M02": {
+      "classification": "killed",
+      "group": "test_session_limits",
+      "assertion": "allowed(0, 1, 49999)",
+      "exit": -6
+    },
+    "EN-M03": {
+      "classification": "killed",
+      "group": "test_standard_login",
+      "assertion": "EQ(session.owner, \"Ahmet\")",
+      "exit": -6
+    }
+  }
+}

@@ -1,0 +1,132 @@
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c tests/unit/enes_validation_session_test.c -o "build/enes_check"
+"build/enes_check"
+Enes validation/session tests passed.
+TEAM_CC="cc" CC="/tmp/sqa/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
+Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
+COMPILED: both Eylul test binaries
+PASS EY-A01 lookup existing
+PASS EY-A02 lookup invalid/missing
+PASS EY-A03 create unique
+PASS EY-A04 reject duplicate
+PASS EY-A05 zero balance
+PASS EY-A06 maximum balance
+PASS EY-A07 over maximum
+PASS EY-A08 disable active
+PASS EY-A09 delete disabled
+PASS EY-A10 delete active then reject repeat
+PASS EY-A11 reserve deleted ID
+PASS EY-A12 SP to NP
+PASS EY-A13 reject second changeplan
+PASS EY-A14 exact owner
+PASS EY-A15 successful counts
+PASS EY-A16 INT_MAX overflow
+PASS EY-A17 fresh lifecycle
+PASS EY-A18 disabled restrictions
+PASS EY-A19 malformed requests
+PASS EY-A20 INT_MAX minus one
+Account tests: 0 failed
+PASS EY-F01 valid UTF-8 load
+PASS EY-F02 missing file
+PASS EY-F03 exact header
+PASS EY-F04 six columns
+PASS EY-F05 duplicate ID
+PASS EY-F06 status
+PASS EY-F07 plan
+PASS EY-F08 balance
+PASS EY-F09 transaction count
+PASS EY-F10 sorted save
+PASS EY-F11 zero events
+PASS EY-F12 five events
+PASS EY-F13 existing backup
+PASS EY-F14 one event
+PASS EY-F15 two events
+PASS EY-F16 invalid ID/owner/UTF-8
+PASS EY-F17 real rename failure rollback
+PASS EY-F18 malformed event
+PASS EY-F19 reload session state
+PASS EY-F20 empty accounts
+PASS EY-F21 embedded NUL
+PASS EY-F22 valid CRLF UTF-8 load
+PASS EY-F23 mixed LF/CRLF load
+File tests: 0 failed
+PASS: all Eylul account and file integration tests
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/unit/irem_transaction_test.c -o "build/irem_unit"
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/integration/irem_transaction_integration_test.c -o "build/irem_integration"
+sh scripts/test_irem.sh "build" "build/evidence/system"
+PASS IR-U01 SP fee
+PASS IR-U02 NP fee
+PASS IR-U03 debit lower boundary
+PASS IR-U04 deposit lower boundary
+PASS IR-U05 upper boundary and wide intermediate
+PASS IR-I01 transfer and exact event
+PASS IR-I02 malformed and missing accounts
+PASS IR-I03 active, fresh and distinct accounts
+PASS IR-I04 balance and counter overflow atomicity
+PASS IR-I05 aggregate limit across same-owner accounts
+PASS IR-I06 admin quota exemption and NP fee
+PASS IR-I07 independent company quotas
+PASS IR-A01
+PASS IR-S01
+PASS IR-S02
+PASS IR-S03
+PASS IR-S04
+PASS IR-S05
+PASS IR-S06
+PASS IR-S07
+PASS IR-R01
+PASS IR-S08
+PASS IR-G01
+IR-G01 seed=260121 requests=120 accepted=56 rejected=64
+PASS IR-S09
+PASS IR-S10A
+PASS IR-S10B
+PASS EN-S01
+PASS IR-S11
+PASS IR-S12
+PASS IR-S13
+PASS IR-S14
+PASS IR-S15-19
+PASS IR-S15-20
+PASS IR-S15-21
+PASS IR-S15-0
+PASS IR-S15-1
+PASS IR-S16
+PASS IR-S17
+PASS IR-S22
+PASS IR-S18
+PASS IR-S19A
+PASS IR-S19B
+PASS IR-S20
+PASS IR-G02
+IR-G02 seed=260122 requests=120 accepted=72 rejected=48
+PASS IR-S21
+PASS IR-S23
+python3 scripts/irem_experiments.py mutation "build/evidence/mutation" --cc "cc"
+baseline exit=0
+baseline-pdf-only exit=0
+IR-M01-patch exit=0
+IR-M01-build exit=0
+IR-M01-pdf-only exit=1
+IR-M01-suite exit=2
+IR-M01-witness exit=-6
+IR-M02-patch exit=0
+IR-M02-build exit=0
+IR-M02-pdf-only exit=0
+IR-M02-suite exit=2
+IR-M02-witness exit=-6
+IR-M03-patch exit=0
+IR-M03-build exit=0
+IR-M03-pdf-only exit=1
+IR-M03-suite exit=2
+IR-M03-witness exit=-6
+{'pdf_only': {'IR-M01': 'killed', 'IR-M02': 'survived', 'IR-M03': 'killed'}, 'pdf_only_score': 66.66666666666667, 'source_sha256': '7ccb5011f2f73b0f7cc8e9c46216d853032a271675985b8618a1add1cd14faf3', 'mutants': {'IR-M01': {'classification': 'killed', 'witness': 'IR-U01'}, 'IR-M02': {'classification': 'killed', 'witness': 'IR-U03'}, 'IR-M03': {'classification': 'killed', 'witness': 'IR-I01'}}, 'killed': 3, 'valid': 3, 'equivalent': 0, 'score': 100.0}
+python3 scripts/irem_experiments.py regression "build/evidence/regression" --cc "cc"
+before-build exit=0
+before exit=0
+variant-build exit=0
+variant exit=0
+restored-build exit=0
+restored exit=0
