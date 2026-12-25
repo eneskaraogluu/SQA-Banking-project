@@ -1,0 +1,11 @@
+--- a/src/transaction.c
++++ b/src/transaction.c
+@@ -8,7 +8,7 @@
+     next += amount;
+   else
+     next -= amount;
+-  if (next < 0 || next > MAX_BAL)
++  if (next <= 0 || next > MAX_BAL)
+     return -1;
+   return (int)next;
+ }

@@ -1,0 +1,91 @@
+ID	Witness	Observable rule
+FR-01.01	IR-S13	All nine other commands rejected before login
+FR-01.02	IR-S01	Active owner may log in in standard mode
+FR-01.03	IR-S01	Inactive customer rejected then valid login succeeds
+FR-01.04	IR-S06	Admin session without password
+FR-01.05	IR-S01	Second login rejected and active session retained
+FR-01.06	IR-S02	Standard source must belong to session owner
+FR-01.07	IR-A01	Standard can credit another active owner
+FR-01.08	IR-I06	Admin must specify the exact initiating owner
+FR-01.09	IR-S21	Unknown login mode rejected and later login succeeds
+FR-02.01	IR-A01	Withdrawal debits amount and fee
+FR-02.02	IR-R01	Withdrawal at cap passes and next cent rejected
+FR-02.03	IR-U03	Insufficient post-fee withdrawal rejected by arithmetic rule
+FR-03.01	IR-I03	Explicit same-account transfer rejected
+FR-03.02	IR-I01	Source debited principal plus fee and target credited principal
+FR-03.03	IR-I04	Overflow or count exhaustion rejects transfer atomically
+FR-03.04	IR-S17	Recipient reaches exact ceiling then one extra cent rejected
+FR-04.01	IR-I07	EC CQ and FI accepted
+FR-04.02	IR-I07	Invalid bill company rejected
+FR-04.03	IR-A01	Bill payment debits amount plus initiating fee
+FR-04.04	IR-S11	Bill cumulative cap inclusive and independent by company
+FR-05.01	IR-S09	Deposit credits net amount after fee
+FR-05.02	IR-S09	Credit available for withdrawal in same session
+FR-05.03	IR-S18	Large deposit has no session cap
+FR-06.01	IR-S06	Admin creates active SP account with requested balance
+FR-06.02	EY-A04	Duplicate account creation rejects without overwrite
+FR-06.03	IR-S06	Fresh account cannot be used during creation session
+FR-06.04	IR-S19B	Created account becomes usable after next login
+FR-06.05	IR-S01	Standard mode cannot create
+FR-07.01	EY-A09,EY-A10	Active and disabled accounts can be deleted
+FR-07.02	EY-A11	Deleted ID cannot be recreated during same session
+FR-07.03	IR-S06	Repeated delete rejected
+FR-07.04	EY-A14	Mismatched management owner rejected
+FR-08.01	EY-A08	Disable changes A to D
+FR-08.02	IR-S06	Disabled account can later be deleted
+FR-08.03	EY-A18	Repeat disable rejected
+FR-09.01	EY-A12	Active SP plan can change to NP
+FR-09.02	EY-A13	A second changeplan rejected
+FR-09.03	EY-A18	Disabled account cannot change plan
+FR-09.04	IR-S12	Subsequent monetary command charges the just-updated plan
+FR-10.01	IR-A01	Logout saves both outputs and exits zero
+FR-10.02	IR-S20	EOF without logout discards accepted pending events
+FR-10.03	IR-S03	EOF mid-command preserves both initial files
+FR-10.04	IR-S10B	Second session resets withdrawal quota and uses prior saved balance
+FR-10.05	IR-S08	Backup collision blocks save and returns error
+GR-01.01	EN-ID,IR-S02	Five ASCII digits and account range enforced
+GR-01.02	EY-F10,IR-A01	Preserve leading zeros in account and event outputs
+GR-01.03	IR-S15-0,IR-S15-1,IR-S15-19,IR-S15-20,IR-S15-21	UTF-8 length includes 1 and 20 and rejects 0 and 21
+GR-01.04	EN-NAME	Space-only or delimiter and line-break names rejected
+GR-01.05	EY-A14	Owner comparisons exact including case
+GR-02.01	EN-PARSE,IR-S14	Integer kuruş and 0 1 or 2 fractional digits
+GR-02.02	IR-S14	Malformed fractional/sign/space/NUL syntax rejected
+GR-02.03	IR-S02	Monetary zero rejected
+GR-02.04	EY-A05	Zero initial balance accepted
+GR-03.01	IR-I03	Only active eligible source and target may move funds
+GR-03.02	IR-U03,IR-U04,IR-U05	Inclusive arithmetic limits including fee
+GR-03.03	IR-S09	Deposits immediately alter spendable balance
+GR-03.04	IR-S22	Incoming transfer immediately funds another debit in same session
+GR-04.01	IR-R01	500 TL withdrawal aggregate cap
+GR-04.02	IR-I05	1000 TL transfer cap shared by accounts of one owner
+GR-04.03	IR-S11	2000 TL per company with one-cent-over rejection
+GR-04.04	IR-I05,IR-S11	Only principal contributes to quota
+GR-04.05	IR-I06	Admin bypasses transfer quota and pays a fee
+GR-04.06	-	Admin bypasses withdrawal and company caps in CLI
+GR-04.07	IR-S18	Deposit exempt from quota
+GR-04.08	EN-LOGIN,IR-S10B	New sessions reset totals
+GR-05.01	IR-U01,IR-U02	SP 5 and NP 10 kuruş
+GR-05.02	IR-S12	Administrative users still pay monetary fees
+GR-05.03	IR-S12	Management commands do not themselves charge fees
+GR-05.04	IR-I04	Rejected transaction does not debit a fee
+GR-06.01	IR-I02,IR-S02	Malformed ID and missing account get distinct errors
+GR-06.02	IR-I04	Rejected balances counts quota and event buffer unchanged
+GR-06.03	IR-S11,IR-S14	Ret after invalid operation allows subsequent success and no rejected event
+GR-06.04	IR-S07,IR-S14,IR-S16	Long amounts embedded NUL and CRLF handled at CLI
+GR-06.05	-	Overlapping bad fields verify exact documented priority
+FS-01.01	IR-A01	Load accounts at login
+FS-01.02	IR-S04,IR-S05,EY-F04	Missing or malformed accounts stops session and preserves files
+FS-01.03	EY-F10	Save ordered by numeric account ID with leading zeros and omit deleted accounts
+FS-01.04	EY-F01,EY-F10,IR-S15-20	Retained A/D and UTF-8 owner representation
+FS-01.05	EY-F08,IR-A01	Money output exactly two decimals
+FS-01.06	EY-F22,EY-F23	Existing loader accepts LF/CRLF cases
+FS-01.07	EY-F17	History rename failure restores account file in module tests
+FS-01.08	-	CLI backup retained or account restore failure output
+FS-02.01	IR-S06,IR-S15-1	Create counter starts at one and plan change counts once
+FS-02.02	IR-I01	Successful transfer increments both counts
+FS-02.03	IR-S01,IR-S09,IR-S11	Successful debits and credits count once and rejections or login/logout do not count
+FS-03.01	IR-S01	Header-only history replaces previous history for empty session
+FS-03.02	IR-A01,IR-S06,IR-S09	Successful events appear in order and no extra login logout or reject rows
+FS-03.03	IR-A01	Withdrawal transfer paybill CSV fields exact
+FS-03.04	IR-S09	Deposit CSV fields exact
+FS-03.05	IR-S06	Create delete disable changeplan fields exact

@@ -1,0 +1,91 @@
+ID,Observable rule,Test IDs,Exercise,Verdict,Observed evidence
+FR-01.01,All nine other commands rejected before login,IR-S13,Exercised,Pass,IR-S13=Pass
+FR-01.02,Active owner may log in in standard mode,IR-S01,Exercised,Pass,IR-S01=Pass
+FR-01.03,Inactive customer rejected then valid login succeeds,IR-S01,Exercised,Pass,IR-S01=Pass
+FR-01.04,Admin session without password,IR-S06,Exercised,Pass,IR-S06=Pass
+FR-01.05,Second login rejected and active session retained,IR-S01,Exercised,Pass,IR-S01=Pass
+FR-01.06,Standard source must belong to session owner,IR-S02,Exercised,Pass,IR-S02=Pass
+FR-01.07,Standard can credit another active owner,IR-A01,Exercised,Pass,IR-A01=Pass
+FR-01.08,Admin must specify the exact initiating owner,IR-I06,Exercised,Pass,IR-I06=Pass
+FR-01.09,Unknown login mode rejected and later login succeeds,IR-S21,Exercised,Pass,IR-S21=Pass
+FR-02.01,Withdrawal debits amount and fee,IR-A01,Exercised,Pass,IR-A01=Pass
+FR-02.02,Withdrawal at cap passes and next cent rejected,IR-R01,Exercised,Pass,IR-R01=Pass
+FR-02.03,Insufficient post-fee withdrawal rejected by arithmetic rule,IR-U03,Exercised,Pass,IR-U03=Pass
+FR-03.01,Explicit same-account transfer rejected,IR-I03,Exercised,Pass,IR-I03=Pass
+FR-03.02,Source debited principal plus fee and target credited principal,IR-I01,Exercised,Pass,IR-I01=Pass
+FR-03.03,Overflow or count exhaustion rejects transfer atomically,IR-I04,Exercised,Pass,IR-I04=Pass
+FR-03.04,Recipient reaches exact ceiling then one extra cent rejected,IR-S17,Exercised,Pass,IR-S17=Pass
+FR-04.01,EC CQ and FI accepted,IR-I07,Exercised,Pass,IR-I07=Pass
+FR-04.02,Invalid bill company rejected,IR-I07,Exercised,Pass,IR-I07=Pass
+FR-04.03,Bill payment debits amount plus initiating fee,IR-A01,Exercised,Pass,IR-A01=Pass
+FR-04.04,Bill cumulative cap inclusive and independent by company,IR-S11,Exercised,Pass,IR-S11=Pass
+FR-05.01,Deposit credits net amount after fee,IR-S09,Exercised,Pass,IR-S09=Pass
+FR-05.02,Credit available for withdrawal in same session,IR-S09,Exercised,Pass,IR-S09=Pass
+FR-05.03,Large deposit has no session cap,IR-S18,Exercised,Pass,IR-S18=Pass
+FR-06.01,Admin creates active SP account with requested balance,IR-S06,Exercised,Pass,IR-S06=Pass
+FR-06.02,Duplicate account creation rejects without overwrite,EY-A04,Exercised,Pass,EY-A04=Pass
+FR-06.03,Fresh account cannot be used during creation session,IR-S06,Exercised,Pass,IR-S06=Pass
+FR-06.04,Created account becomes usable after next login,IR-S19B,Exercised,Pass,IR-S19B=Pass
+FR-06.05,Standard mode cannot create,IR-S01,Exercised,Pass,IR-S01=Pass
+FR-07.01,Active and disabled accounts can be deleted,"EY-A09,EY-A10",Exercised,Pass,EY-A09=Pass; EY-A10=Pass
+FR-07.02,Deleted ID cannot be recreated during same session,EY-A11,Exercised,Pass,EY-A11=Pass
+FR-07.03,Repeated delete rejected,IR-S06,Exercised,Pass,IR-S06=Pass
+FR-07.04,Mismatched management owner rejected,EY-A14,Exercised,Pass,EY-A14=Pass
+FR-08.01,Disable changes A to D,EY-A08,Exercised,Pass,EY-A08=Pass
+FR-08.02,Disabled account can later be deleted,IR-S06,Exercised,Pass,IR-S06=Pass
+FR-08.03,Repeat disable rejected,EY-A18,Exercised,Pass,EY-A18=Pass
+FR-09.01,Active SP plan can change to NP,EY-A12,Exercised,Pass,EY-A12=Pass
+FR-09.02,A second changeplan rejected,EY-A13,Exercised,Pass,EY-A13=Pass
+FR-09.03,Disabled account cannot change plan,EY-A18,Exercised,Pass,EY-A18=Pass
+FR-09.04,Subsequent monetary command charges the just-updated plan,IR-S12,Exercised,Pass,IR-S12=Pass
+FR-10.01,Logout saves both outputs and exits zero,IR-A01,Exercised,Pass,IR-A01=Pass
+FR-10.02,EOF without logout discards accepted pending events,IR-S20,Exercised,Pass,IR-S20=Pass
+FR-10.03,EOF mid-command preserves both initial files,IR-S03,Exercised,Pass,IR-S03=Pass
+FR-10.04,Second session resets withdrawal quota and uses prior saved balance,IR-S10B,Exercised,Pass,IR-S10B=Pass
+FR-10.05,Backup collision blocks save and returns error,IR-S08,Exercised,Pass,IR-S08=Pass
+GR-01.01,Five ASCII digits and account range enforced,"EN-ID,IR-S02",Exercised,Pass,EN-ID=Pass; IR-S02=Pass
+GR-01.02,Preserve leading zeros in account and event outputs,"EY-F10,IR-A01",Exercised,Pass,EY-F10=Pass; IR-A01=Pass
+GR-01.03,UTF-8 length includes 1 and 20 and rejects 0 and 21,"IR-S15-0,IR-S15-1,IR-S15-19,IR-S15-20,IR-S15-21",Exercised,Pass,IR-S15-0=Pass; IR-S15-1=Pass; IR-S15-19=Pass; IR-S15-20=Pass; IR-S15-21=Pass
+GR-01.04,Space-only or delimiter and line-break names rejected,EN-NAME,Exercised,Pass,EN-NAME=Pass
+GR-01.05,Owner comparisons exact including case,EY-A14,Exercised,Pass,EY-A14=Pass
+GR-02.01,Integer kuruş and 0 1 or 2 fractional digits,"EN-PARSE,IR-S14",Exercised,Pass,EN-PARSE=Pass; IR-S14=Pass
+GR-02.02,Malformed fractional/sign/space/NUL syntax rejected,IR-S14,Exercised,Pass,IR-S14=Pass
+GR-02.03,Monetary zero rejected,IR-S02,Exercised,Pass,IR-S02=Pass
+GR-02.04,Zero initial balance accepted,EY-A05,Exercised,Pass,EY-A05=Pass
+GR-03.01,Only active eligible source and target may move funds,IR-I03,Exercised,Pass,IR-I03=Pass
+GR-03.02,Inclusive arithmetic limits including fee,"IR-U03,IR-U04,IR-U05",Exercised,Pass,IR-U03=Pass; IR-U04=Pass; IR-U05=Pass
+GR-03.03,Deposits immediately alter spendable balance,IR-S09,Exercised,Pass,IR-S09=Pass
+GR-03.04,Incoming transfer immediately funds another debit in same session,IR-S22,Exercised,Pass,IR-S22=Pass
+GR-04.01,500 TL withdrawal aggregate cap,IR-R01,Exercised,Pass,IR-R01=Pass
+GR-04.02,1000 TL transfer cap shared by accounts of one owner,IR-I05,Exercised,Pass,IR-I05=Pass
+GR-04.03,2000 TL per company with one-cent-over rejection,IR-S11,Exercised,Pass,IR-S11=Pass
+GR-04.04,Only principal contributes to quota,"IR-I05,IR-S11",Exercised,Pass,IR-I05=Pass; IR-S11=Pass
+GR-04.05,Admin bypasses transfer quota and pays a fee,IR-I06,Exercised,Pass,IR-I06=Pass
+GR-04.06,Admin bypasses withdrawal and company caps in CLI,-,Not exercised,Not run,
+GR-04.07,Deposit exempt from quota,IR-S18,Exercised,Pass,IR-S18=Pass
+GR-04.08,New sessions reset totals,"EN-LOGIN,IR-S10B",Exercised,Pass,EN-LOGIN=Pass; IR-S10B=Pass
+GR-05.01,SP 5 and NP 10 kuruş,"IR-U01,IR-U02",Exercised,Pass,IR-U01=Pass; IR-U02=Pass
+GR-05.02,Administrative users still pay monetary fees,IR-S12,Exercised,Pass,IR-S12=Pass
+GR-05.03,Management commands do not themselves charge fees,IR-S12,Exercised,Pass,IR-S12=Pass
+GR-05.04,Rejected transaction does not debit a fee,IR-I04,Exercised,Pass,IR-I04=Pass
+GR-06.01,Malformed ID and missing account get distinct errors,"IR-I02,IR-S02",Exercised,Pass,IR-I02=Pass; IR-S02=Pass
+GR-06.02,Rejected balances counts quota and event buffer unchanged,IR-I04,Exercised,Pass,IR-I04=Pass
+GR-06.03,Ret after invalid operation allows subsequent success and no rejected event,"IR-S11,IR-S14",Exercised,Pass,IR-S11=Pass; IR-S14=Pass
+GR-06.04,Long amounts embedded NUL and CRLF handled at CLI,"IR-S07,IR-S14,IR-S16",Exercised,Pass,IR-S07=Pass; IR-S14=Pass; IR-S16=Pass
+GR-06.05,Overlapping bad fields verify exact documented priority,-,Not exercised,Not run,
+FS-01.01,Load accounts at login,IR-A01,Exercised,Pass,IR-A01=Pass
+FS-01.02,Missing or malformed accounts stops session and preserves files,"IR-S04,IR-S05,EY-F04",Exercised,Pass,IR-S04=Pass; IR-S05=Pass; EY-F04=Pass
+FS-01.03,Save ordered by numeric account ID with leading zeros and omit deleted accounts,EY-F10,Exercised,Pass,EY-F10=Pass
+FS-01.04,Retained A/D and UTF-8 owner representation,"EY-F01,EY-F10,IR-S15-20",Exercised,Pass,EY-F01=Pass; EY-F10=Pass; IR-S15-20=Pass
+FS-01.05,Money output exactly two decimals,"EY-F08,IR-A01",Exercised,Pass,EY-F08=Pass; IR-A01=Pass
+FS-01.06,Existing loader accepts LF/CRLF cases,"EY-F22,EY-F23",Exercised,Pass,EY-F22=Pass; EY-F23=Pass
+FS-01.07,History rename failure restores account file in module tests,EY-F17,Exercised,Pass,EY-F17=Pass
+FS-01.08,CLI backup retained or account restore failure output,-,Not exercised,Not run,
+FS-02.01,Create counter starts at one and plan change counts once,"IR-S06,IR-S15-1",Exercised,Pass,IR-S06=Pass; IR-S15-1=Pass
+FS-02.02,Successful transfer increments both counts,IR-I01,Exercised,Pass,IR-I01=Pass
+FS-02.03,Successful debits and credits count once and rejections or login/logout do not count,"IR-S01,IR-S09,IR-S11",Exercised,Pass,IR-S01=Pass; IR-S09=Pass; IR-S11=Pass
+FS-03.01,Header-only history replaces previous history for empty session,IR-S01,Exercised,Pass,IR-S01=Pass
+FS-03.02,Successful events appear in order and no extra login logout or reject rows,"IR-A01,IR-S06,IR-S09",Exercised,Pass,IR-A01=Pass; IR-S06=Pass; IR-S09=Pass
+FS-03.03,Withdrawal transfer paybill CSV fields exact,IR-A01,Exercised,Pass,IR-A01=Pass
+FS-03.04,Deposit CSV fields exact,IR-S09,Exercised,Pass,IR-S09=Pass
+FS-03.05,Create delete disable changeplan fields exact,IR-S06,Exercised,Pass,IR-S06=Pass
