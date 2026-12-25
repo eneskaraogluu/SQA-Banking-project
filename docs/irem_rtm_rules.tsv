@@ -72,7 +72,7 @@ GR-06.01	IR-I02,IR-S02	Malformed ID and missing account get distinct errors
 GR-06.02	IR-I04	Rejected balances counts quota and event buffer unchanged
 GR-06.03	IR-S11,IR-S14	Ret after invalid operation allows subsequent success and no rejected event
 GR-06.04	IR-S07,IR-S14,IR-S16	Long amounts embedded NUL and CRLF handled at CLI
-GR-06.05	-	Overlapping bad fields verify exact documented priority
+GR-06.05	IR-S23	Invalid company takes precedence over malformed paybill amount
 FS-01.01	IR-A01	Load accounts at login
 FS-01.02	IR-S04,IR-S05,EY-F04	Missing or malformed accounts stops session and preserves files
 FS-01.03	EY-F10	Save ordered by numeric account ID with leading zeros and omit deleted accounts
