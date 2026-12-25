@@ -22,8 +22,10 @@ The specialist and personal-work gaps are in irem_team_gaps.md and contributions
 ## Delivery verification
 
 [irem_rtm_results.csv](irem_rtm_results.csv) records the latest macOS
-make verify run, exit 0. IR-S22 exercises GR-03.04. 87 of 90 identified
-rules were exercised (96.67%). All 87 exercised rows passed and three
-remain Not run. The independent Linux
+make test run, exit 0. IR-S22 exercises GR-03.04 and IR-S23 exercises
+GR-06.05. 88 of 90 identified rules were exercised (97.78%). All 88
+exercised rows passed and two remain Not run. See the [GR-06.05 execution
+record](evidence/irem/gr-06.05.txt) for the isolated run and both file
+comparisons. The independent Linux
 verification reported by the user was for the earlier audit snapshot. The
 current snapshot has no new Linux run.

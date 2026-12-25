@@ -28,3 +28,11 @@ exit 0 for IR-S22 and exit 2 for IR-NOT-FOUND and IR-S10B. Codex reproduced all
 three results and verified both paired sessions and IR-S22 in make verify
 on macOS, exit 0. The RTM now links GR-03.04 to IR-S22. No peer review or
 pair-programming activity is claimed for these contributions.
+
+## GR-06.05 integration follow-up
+
+Enes assigned the conflicting-input test to Irem. At Irem's direction,
+Codex added IR-S23 and ran it in isolation and with make test on macOS. The
+test checks the README's company-before-amount precedence without changing
+production behavior. Both runs exited 0 and both CSVs matched their
+initial bytes in the isolated case. This is AI-assisted follow-up work.

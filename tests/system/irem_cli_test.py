@@ -369,5 +369,10 @@ if args.case is None or args.case == "IR-G02":
 check("IR-S21", "login\ninvalid\n" + standard + "logout\n",
       "Command> Mode> Malformed mode\n" + std_out + logout, accounts, history)
 
+# GR-06.05: a valid source isolates company-versus-amount priority.
+check("IR-S23", standard + "paybill\n00001\nXX\nabc\nlogout\n",
+      std_out + "Command> Account> Company> Amount> Malformed company\n" + logout,
+      accounts, history, old=history)
+
 if args.case and args.case not in results:
     cli.error(f"Unknown test case: {args.case}")

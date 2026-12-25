@@ -1,0 +1,34 @@
+Branch: fix/irem-cli-error-priority
+Base: 006ab37c891f9fd7e7e773d3514c58095efb4154
+Observed on macOS with Apple Clang. Commands below use $build and $evidence for temporary directories.
+
+$ python3 tests/system/irem_cli_test.py "$build/bank" "$evidence" --case IR-S23
+PASS IR-S23
+Process exit: 0
+Input:
+login
+standard
+Ahmet
+paybill
+00001
+XX
+abc
+logout
+Actual stdout:
+Command> Mode> Owner> OK login
+Command> Account> Company> Amount> Malformed company
+Command> OK logout
+Stderr: empty
+accounts.csv: identical to starting fixture
+transactions.csv: identical to starting header-only fixture
+
+$ make test BUILD="$build" EVIDENCE="$suite_evidence"
+Enes test suite passed. Eylul account and file suites passed. 45 Irem case records passed, including IR-S23.
+Exit: 0
+
+Rules: 90
+Exercised: 88/90 (97.78%)
+Pass: 88
+Fail: 0
+Partial: 0
+Not run: 2
