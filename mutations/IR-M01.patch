@@ -1,0 +1,10 @@
+--- a/src/transaction.c
++++ b/src/transaction.c
+@@ -1,6 +1,6 @@
+ #include "bank.h"
+ 
+-int fee(const Account *a) { return a->np ? 10 : 5; }
++int fee(const Account *a) { return a->np ? 10 : 6; }
+ 
+ int resulting(int balance, int amount, int cost, bool deposit) {
+   int64_t next = (int64_t)balance - cost;

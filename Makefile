@@ -1,4 +1,5 @@
 CC ?= cc
+PYTHON ?= python3
 BUILD ?= build
 EVIDENCE ?= $(BUILD)/evidence
 CFLAGS = -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude
@@ -9,7 +10,7 @@ endif
 CORE = src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c
 HEADERS = $(wildcard include/*.h)
 
-.PHONY: all build test test-enes test-eylul test-irem clean
+.PHONY: all build test test-enes test-eylul test-irem mutation regression verify clean
 all: build
 build: $(BUILD)/bank
 
@@ -40,5 +41,17 @@ test-irem: $(BUILD)/bank $(BUILD)/irem_unit $(BUILD)/irem_integration
 
 test: test-enes test-eylul test-irem
 
+mutation: test-irem
+	$(PYTHON) scripts/irem_experiments.py mutation "$(EVIDENCE)/mutation" --cc "$(CC)"
+
+regression: build
+	$(PYTHON) scripts/irem_experiments.py regression "$(EVIDENCE)/regression" --cc "$(CC)"
+
+verify: test mutation regression
+
 clean:
 	rm -rf "$(BUILD)"
+
+.PHONY: coverage
+coverage:
+	sh scripts/irem_coverage.sh "$(EVIDENCE)/coverage"

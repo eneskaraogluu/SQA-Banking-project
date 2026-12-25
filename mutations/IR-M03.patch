@@ -1,0 +1,10 @@
+--- a/src/transaction.c
++++ b/src/transaction.c
+@@ -109,7 +109,6 @@
+   source->balance = next;
+   source->count++;
+   if (target) {
+-    target->balance += amount;
+     target->count++;
+   }
+   if (limited)
