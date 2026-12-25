@@ -1,0 +1,8 @@
+--- a/src/session.c
++++ b/src/session.c
+@@ -4,5 +4,4 @@
+     if (accounts[i].status == 'A' && EQ(accounts[i].owner, owner)) {
+       *s = (Session){0};
+-      strcpy(s->owner, owner);
+       return true;
+     }

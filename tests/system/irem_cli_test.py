@@ -234,6 +234,12 @@ with tempfile.TemporaryDirectory() as temp:
           second, event, start=first, old=event, disk=folder)
 
 ec, cq = ("Company", "EC"), ("Company", "CQ")
+session("EN-S01", [money("withdrawal", f"{cap}.01", owner="Ahmet"),
+                   money("paybill", "2000.01", owner="Ahmet", extra=ec)],
+        row(f"{3999-cap}.88", count=2),
+        f"withdrawal,00001,,,{cap}.01,\npaybill,00001,,,2000.01,EC\n".encode(),
+        start=row("6000.00"), as_admin=True)
+
 session("IR-S11", [money("paybill", "1999.99", extra=ec),
                    money("paybill", "0.02", "Rule limit", extra=ec),
                    money("paybill", "0.01", extra=ec),

@@ -1,0 +1,8 @@
+--- a/src/session.c
++++ b/src/session.c
+@@ -16,4 +16,4 @@
+   else if (slot == 1)
+     limit = 100000;
+-  return used + value <= limit;
++  return used + value < limit;
+ }

@@ -1,0 +1,11 @@
+--- a/src/session.c
++++ b/src/session.c
+@@ -12,7 +12,7 @@
+ bool allowed(int slot, int used, int value) {
+   int limit = 200000;
+   if (slot == 0)
+-    limit = 50000;
++    limit = 50001;
+   else if (slot == 1)
+     limit = 100000;
+   return used + value <= limit;

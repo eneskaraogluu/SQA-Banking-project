@@ -61,7 +61,7 @@ GR-04.02	IR-I05	1000 TL transfer cap shared by accounts of one owner
 GR-04.03	IR-S11	2000 TL per company with one-cent-over rejection
 GR-04.04	IR-I05,IR-S11	Only principal contributes to quota
 GR-04.05	IR-I06	Admin bypasses transfer quota and pays a fee
-GR-04.06	-	Admin bypasses withdrawal and company caps in CLI
+GR-04.06	EN-S01	Admin bypasses withdrawal and company caps in CLI
 GR-04.07	IR-S18	Deposit exempt from quota
 GR-04.08	EN-LOGIN,IR-S10B	New sessions reset totals
 GR-05.01	IR-U01,IR-U02	SP 5 and NP 10 kuruş
