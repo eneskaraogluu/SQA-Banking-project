@@ -39,7 +39,19 @@ test-eylul:
 test-irem: $(BUILD)/bank $(BUILD)/irem_unit $(BUILD)/irem_integration
 	sh scripts/test_irem.sh "$(BUILD)" "$(EVIDENCE)/system"
 
-test: test-enes test-eylul test-irem
+# Only the test copy of file_handler.c redirects these two filesystem calls.
+$(BUILD)/eylul_file_faults.o: src/file_handler.c $(HEADERS)
+	mkdir -p "$(BUILD)"
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Drename=ey_rename -Dunlink=ey_unlink -c $< -o "$@"
+
+$(BUILD)/eylul_logout: $(filter-out src/file_handler.c,$(CORE)) src/main.c tests/system/eylul_backup_faults.c $(BUILD)/eylul_file_faults.o $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(filter %.c %.o,$^) -o "$@"
+
+.PHONY: test-eylul-cli
+test-eylul-cli: $(BUILD)/eylul_logout
+	$(PYTHON) tests/system/eylul_cli_save_test.py "$<"
+
+test: test-enes test-eylul test-eylul-cli test-irem
 
 mutation: test-irem
 	$(PYTHON) scripts/irem_experiments.py mutation "$(EVIDENCE)/mutation" --cc "$(CC)"

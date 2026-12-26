@@ -1,5 +1,9 @@
 # Team gaps at verification
 
+**2026-12-26 update.** The [FS-01.08 results](evidence/eylul/fs-01.08/cli.log)
+close the two logout message and exit checks listed below. The table records
+the earlier verification. See the [current matrix](irem_rtm.md) for rule results.
+
 | Area | Available evidence | Owner decision or missing work |
 |---|---|---|
 | Enes validation and session | Existing unit suite and allowed analysis; supplemented by the Irem team coverage cross-reference | Enes needs to confirm case-level ownership and the team statement-count method. No three Enes executable patches or independently reproduced mutation results exist in this checkout. |

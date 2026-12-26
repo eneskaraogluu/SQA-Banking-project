@@ -1,0 +1,18 @@
+2026-12-26T15:06:40.520367+00:00 Linux aarch64
+cc (Debian 12.2.0-14+deb12u1) 12.2.0
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -Drename=ey_rename -Dunlink=ey_unlink -c src/file_handler.c -o "build/eylul_file_faults.o"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/transaction.c src/main.c tests/system/eylul_backup_faults.c build/eylul_file_faults.o -o "build/eylul_logout"
+python3 tests/system/eylul_cli_save_test.py "build/eylul_logout"
+stdin=b'login\nstandard\nAli\ndeposit\n00001\n1.00\nlogout\n'
+EY-S01 backup_retained
+stdout=b'Command> Mode> Owner> OK login\nCommand> Account> Amount> OK deposit\nCommand> OK logout (backup retained)\n'
+stderr=b''
+exit=0
+PASS EY-S01
+EY-S02 restore_failed
+stdout=b'Command> Mode> Owner> OK login\nCommand> Account> Amount> OK deposit\nCommand> File error restore failed; original retained in data/accounts.csv.bak\n'
+stderr=b''
+exit=1
+PASS EY-S02
+make test-eylul-cli exit 0

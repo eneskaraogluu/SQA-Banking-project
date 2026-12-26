@@ -10,10 +10,49 @@ The CLI coordinates login, commands, and saving both CSV files at logout.
 
 The [test plan](irem_test_plan.md) covers unit, integration, system and
 acceptance testing. The [RTM](irem_rtm.md) links requirements to observed
-test cases. The [Linux verification log](evidence/enes/verify.log) includes
-all three member suites and the PDF example; 89 of 90 rules passed
-(98.89%). FS-01.08, the CLI's backup-retention or restore-failure output,
-is the remaining unexercised rule in this run.
+test cases. The [earlier verification](evidence/enes/verify.log) exercised
+89 of 90 rules. On 2026-12-26, [make test on Linux](evidence/eylul/fs-01.08/make-test.log)
+passed all three suites and the PDF example. The [updated matrix](irem_rtm_results.csv)
+records 90 of 90 registered rules passing, including FS-01.08. Structural
+coverage is measured separately.
+
+## CSV loading, saving and recovery
+
+The [loader](../src/file_handler.c) checks the UTF-8 header, six fields and
+unique IDs before publishing any accounts. Invalid input blocks saving.
+Logout stages both files, writes active and disabled accounts in numeric ID
+order with two decimal places, and replaces history with the session's
+successful events. An empty history gets only the header. A hard link protects
+the original accounts during replacement. A crash between the two renames
+can still leave the files inconsistent.
+
+**CRLF regression.** EY-F22 and EY-F23 [failed before the fix](evidence/eylul/crlf-regression-before.log)
+and [passed afterward](evidence/eylul/crlf-regression-after.log). The loader
+accepts LF, CRLF and mixed endings. It preserves field content, rejects stray
+carriage returns and writes LF on save.
+
+**File tests.** All 23 [integration cases](../tests/integration/eylul_file_test.c)
+passed in temporary directories. EY-F13 protects an existing backup, EY-F17
+checks successful rollback after a history rename failure, and EY-F18 checks
+that a malformed event leaves both originals intact.
+
+**Logout messages and exit codes (FS-01.08).** Two additional
+[CLI cases](../tests/system/eylul_cli_save_test.py) run the real login, deposit,
+save and logout paths. A [test-only wrapper](../tests/system/eylul_backup_faults.c)
+returns EACCES for deleting or restoring the backup. The tests compare the
+entire stdout, empty stderr, process exit and resulting files in separate
+temporary directories. [Recorded output](evidence/eylul/fs-01.08/cli.log)
+matches both expected outcomes.
+
+| Test | Result from save | Observed logout message | Exit |
+|---|---|---|---|
+| EY-S01 | BACKUP_RETAINED | `OK logout (backup retained)` | 0 |
+| EY-S02 | RESTORE_FAILED | `File error restore failed; original retained in data/accounts.csv.bak` | 1 |
+
+In EY-S01 both new files and the original backup remained. In EY-S02 a
+nonempty directory blocked history replacement. The injected restore error
+left the updated accounts beside the original backup and the directory's
+sentinel survived. These controlled failures do not simulate a power loss.
 
 ## Structural, mutation and regression evidence
 
@@ -28,8 +67,14 @@ is the remaining unexercised rule in this run.
 
 ## Contributions and remaining evidence
 
-See [Enes](contributions/enes.md), [Eylül](contributions/eylul.md) and
-[İrem](contributions/irem.md) for individual scope and AI disclosure.
-Before submission, link the actual task board, peer reviews and pairing
-records, add the final complete coverage and mutation runs, and identify the
-exact revision used for clean-copy verification and the live defense.
+| Contributor and AI disclosure | Merged work |
+|---|---|
+| [Enes](contributions/enes.md) | [Validation and sessions](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [admin limits and mutations](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5) |
+| [Eylül](contributions/eylul.md) | [Accounts, CSV and CRLF](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2) |
+| [İrem](contributions/irem.md) | [Transactions and CLI](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [paybill error priority](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4) |
+
+Enes [approved PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504)
+after checking the CRLF change and test evidence. The [PR #4 check](reviews/eylul_pr4.md)
+records a separate Codex-assisted inspection and rerun. A task board and
+pairing records still need verified links. Final combined coverage, mutation
+results and the exact clean-copy and defense revision remain to be documented.

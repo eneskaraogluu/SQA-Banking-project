@@ -21,9 +21,13 @@ The specialist and personal-work gaps are in irem_team_gaps.md and contributions
 
 ## Delivery verification
 
-[irem_rtm_results.csv](irem_rtm_results.csv) was generated from the
-[Linux Docker verification log](evidence/enes/verify.log) and its CLI ledger.
+The [earlier Linux verification](evidence/enes/verify.log) exercised 89/90 rules.
+On 2026-12-26 the [full test run](evidence/eylul/fs-01.08/make-test.log)
+and its [system ledger](evidence/eylul/fs-01.08/case-results.csv) produced
+[90/90 passing rules](irem_rtm_results.csv). FS-01.08 now requires both
+EY-S01 (backup retained, exit 0) and EY-S02 (restore failed, exit 1).
+Their [CLI log](evidence/eylul/fs-01.08/cli.log) includes the actual messages.
+The test executable injects backup operation errors into the real save path.
 IR-S22 covers GR-03.04, IR-S23 covers GR-06.05 and EN-S01 covers GR-04.06.
-All 89 exercised rules passed (89/90, 98.89%). FS-01.08 remains Not run.
 See the isolated evidence for [GR-06.05](evidence/irem/gr-06.05.txt) and
 [GR-04.06](evidence/enes/gr-04.06.md).
