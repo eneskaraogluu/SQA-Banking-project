@@ -80,7 +80,7 @@ FS-01.04,Retained A/D and UTF-8 owner representation,"EY-F01,EY-F10,IR-S15-20",E
 FS-01.05,Money output exactly two decimals,"EY-F08,IR-A01",Exercised,Pass,EY-F08=Pass; IR-A01=Pass
 FS-01.06,Existing loader accepts LF/CRLF cases,"EY-F22,EY-F23",Exercised,Pass,EY-F22=Pass; EY-F23=Pass
 FS-01.07,History rename failure restores account file in module tests,EY-F17,Exercised,Pass,EY-F17=Pass
-FS-01.08,CLI backup retained or account restore failure output,-,Not exercised,Not run,
+FS-01.08,CLI messages and exit codes for retained backup and failed account restore,"EY-S01,EY-S02",Exercised,Pass,EY-S01=Pass; EY-S02=Pass
 FS-02.01,Create counter starts at one and plan change counts once,"IR-S06,IR-S15-1",Exercised,Pass,IR-S06=Pass; IR-S15-1=Pass
 FS-02.02,Successful transfer increments both counts,IR-I01,Exercised,Pass,IR-I01=Pass
 FS-02.03,Successful debits and credits count once and rejections or login/logout do not count,"IR-S01,IR-S09,IR-S11",Exercised,Pass,IR-S01=Pass; IR-S09=Pass; IR-S11=Pass

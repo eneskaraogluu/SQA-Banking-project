@@ -80,7 +80,7 @@ FS-01.04	EY-F01,EY-F10,IR-S15-20	Retained A/D and UTF-8 owner representation
 FS-01.05	EY-F08,IR-A01	Money output exactly two decimals
 FS-01.06	EY-F22,EY-F23	Existing loader accepts LF/CRLF cases
 FS-01.07	EY-F17	History rename failure restores account file in module tests
-FS-01.08	-	CLI backup retained or account restore failure output
+FS-01.08	EY-S01,EY-S02	CLI messages and exit codes for retained backup and failed account restore
 FS-02.01	IR-S06,IR-S15-1	Create counter starts at one and plan change counts once
 FS-02.02	IR-I01	Successful transfer increments both counts
 FS-02.03	IR-S01,IR-S09,IR-S11	Successful debits and credits count once and rejections or login/logout do not count

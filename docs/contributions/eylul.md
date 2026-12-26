@@ -190,3 +190,33 @@ Initial clone/pull attempts hit sandbox DNS restrictions; authorized network
 runs succeeded. Docker and GitHub CLI were initially absent and were installed.
 The connected GitHub plugin showed a different account; it was not used to
 publish. Publication must authenticate as `eylulkalfa`.
+
+## FS-01.08 follow-up, 2026-12-26
+
+Branch `test/eylul-cli-save-outcomes` started from
+`41142fef1c17af5744231b3078ef3bd7065b4e2a`. The earlier CRLF change
+[`8b86e23`](https://github.com/eneskaraogluu/SQA-Banking-project/commit/8b86e23e020536c5700b5e30eb4783951e5c2191)
+was merged in [PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2)
+with [Enes's approval](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504).
+
+At Eylül's request Codex added the test-only build in Makefile, the CLI
+cases and backup fault wrappers in tests/system, ran the tests in Linux
+Docker and updated the matrix and [final report](../final_report.md).
+The production CLI and file handler are unchanged. Both cases use a
+temporary directory and a real deposit that changes 10.00 to 10.95 after fees.
+
+- EY-S01 expected and observed the retained-backup warning and exit 0.
+  Accounts and history were published and the backup held the original 10.00.
+- EY-S02 expected and observed the restore failure naming the backup and exit 1.
+  A directory blocked history replacement. The injected backup rename failure
+  left 10.95 in accounts and 10.00 in the backup.
+
+Both [make test-eylul-cli](../evidence/eylul/fs-01.08/cli.log) and
+[make test](../evidence/eylul/fs-01.08/make-test.log) exited 0.
+The [existing file suite](../../tests/integration/eylul_file_test.c#L197)
+separately checks successful rollback in EY-F17. The injected errors test
+specific branches and leave crash recovery and concurrent writers outside scope.
+
+Codex also [checked İrem's merged PR #4](../reviews/eylul_pr4.md) against
+GR-06.05 and reran IR-S23. This was an AI-assisted check without a new
+human review or pair-programming session.

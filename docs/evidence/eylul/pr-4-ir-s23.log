@@ -1,0 +1,12 @@
+2026-12-26T15:05:43.362401+00:00 a0dc2ded41e116d23f7ab802f1190a214c51fbe3
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c src/main.c -o "build/bank"
+python3 tests/system/irem_cli_test.py build/bank evidence --case IR-S23
+PASS IR-S23
+Test runner exit 0
+input.txt 'login\nstandard\nAhmet\npaybill\n00001\nXX\nabc\nlogout\n'
+actual-stdout.txt 'Command> Mode> Owner> OK login\nCommand> Account> Company> Amount> Malformed company\nCommand> OK logout\n'
+actual-stderr.txt ''
+actual-exit.txt '0'
+accounts.csv identical to input: True
+transactions.csv identical to input: True
