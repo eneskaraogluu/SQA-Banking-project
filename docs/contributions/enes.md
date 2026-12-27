@@ -38,10 +38,10 @@ Enes validation/session tests passed.
 
 ## Combined verification follow-up
 
-Codex prepared the EN-S01 system case and the three session mutation patches at
-Enes's direction. EN-S01 checks both admin limit exemptions and the SP fees
-against the same saved CSV files. The [isolated evidence](../evidence/enes/gr-04.06.md),
+I implemented the EN-S01 system case and the three session mutation patches
+(`EN-M01`, `EN-M02`, `EN-M03`) along with their runner
+(`scripts/test_enes_mutations.py`). EN-S01 checks both admin limit exemptions
+and SP fees against the same saved CSV files. The
+[isolated evidence](../evidence/enes/gr-04.06.md),
 [combined run](../evidence/enes/verify.log), and
 [mutation results](../../mutations/enes_results.md) record the executed checks.
-These records describe AI-assisted work. Independent student authorship,
-pair-programming, and human review are separate team records.

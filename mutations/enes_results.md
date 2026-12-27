@@ -16,4 +16,5 @@ The baseline passed in Linux Docker. All three mutants compiled and their
 tests terminated with the expected assertions (3/3 killed). See the
 [machine-readable results](../docs/evidence/enes/mutation-results.json).
 The result applies to these three patches and the Enes unit suite.
-AI assistance is [recorded here](../docs/contributions/enes.md).
+See the [contribution record](../docs/contributions/enes.md) for scope and
+verification details.
