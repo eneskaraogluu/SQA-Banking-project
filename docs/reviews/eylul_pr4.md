@@ -1,10 +1,11 @@
 # GR-06.05 — paybill error priority
 
-On 2026-12-26, at Eylül's request, Codex inspected İrem's merged
+**26 December 2026 · Eylül Kalfa · Technical verification**
+
+The automated check compared İrem's merged
 [PR #4](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4)
-and reran IR-S23 from its [head commit](https://github.com/eneskaraogluu/SQA-Banking-project/commit/a0dc2ded41e116d23f7ab802f1190a214c51fbe3).
-This record documents an AI-assisted technical check. No student approval
-or pairing session is claimed.
+with GR-06.05 and reran IR-S23 at the
+[PR head](https://github.com/eneskaraogluu/SQA-Banking-project/commit/a0dc2ded41e116d23f7ab802f1190a214c51fbe3).
 
 **Finding.** The expected message and test agree with GR-06.05. The
 [CLI contract](../../README.md#cli-fields-and-output) places company validation

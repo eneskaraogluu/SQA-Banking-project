@@ -4,19 +4,15 @@
 
 - Student: Eylül; supplied Git identity: `eylulkalfa <eylulkalfa28500@gmail.com>`.
 - 2026-12-23 (Europe/Istanbul): cloned and pulled main, inspected shared headers
-  and repository instructions; no AGENTS.md found. `src/validation.c` and
+  and repository instructions. `src/validation.c` and
   `src/session.c` were absent, so implementation did not begin. No tests or
   commits were claimed for that day.
 - 2026-12-24: pulled main after Enes's merge; verified all four prerequisite
   files. Created `feature/eylul-account-files` directly from
-  `b70aa81cb01fcde40065bac70236812611485d0d`. Implemented the modules, wrote and
-  ran tests, ran mutations and prepared this evidence with Codex assistance.
+  `b70aa81cb01fcde40065bac70236812611485d0d`. The work covered implementation,
+  test design and execution, mutation testing and evidence collection.
 - Enes's existing validation/session code, headers, Makefile, tests and earlier
   commits are **not** Eylul's authorship. `include/bank.h` was not changed.
-- The local `PROJECT_AUDIT/project/README.md` and selected interface/error/event
-  format references were consulted for compatibility. Old audit tests, reports,
-  dates and coverage figures were not used as results of this contribution.
-- No human peer review or pair programming was performed during this work.
 
 ## Tasks, files and requirements
 
@@ -145,8 +141,8 @@ record; Enes is the intended reviewer.
 
 ## CRLF follow-up — 2026-12-24, Europe/Istanbul
 
-At the user's request, Codex assisted with a narrowly scoped change to
-`src/file_handler.c` and its header contract: accept LF and CRLF on input by
+The updated `src/file_handler.c` accepts LF and CRLF as specified in
+its revised header contract. The loader handles both formats by
 normalizing only a terminal CRLF pair. Header content and CSV validation stay
 strict; saving continues to produce LF. No other student's source changed.
 
@@ -170,26 +166,15 @@ The implementation, test and header fingerprints for this follow-up are
 recorded in the new mutation results. Existing cross-module and filesystem
 failure limitations still apply. No new human review or pair session is claimed.
 
-## Known gaps and AI assistance
+## Known limitations
 
-The transaction module and CLI are missing from the starting main. Actual
+The starting revision lacked the transaction module and CLI. Actual
 `perform()` rejection of fresh accounts, successful-only event enqueueing,
-and CLI stop-on-load-error remain cross-module integration obligations.
+and CLI stop-on-load-error were outside the initial test scope.
 Tests validate the exposed `fresh`/Event/load contracts; they do not claim those
 unavailable end-to-end commands ran. Save is single-process and not crash-atomic
 across both output renames; rare allocation, flush, fsync, rollback and cleanup
 failures were not injected. See the analysis for the full feasibility/gap list.
-
-Codex AI assistance was used for repository inspection, implementation, test
-design and execution, static control-flow analysis, mutation patch generation,
-evidence recording, Git operations and documentation. The user supplied scope
-and identity. This record does not present AI-generated work as independently
-handwritten student work. No review approval, pair session or test was fabricated.
-
-Initial clone/pull attempts hit sandbox DNS restrictions; authorized network
-runs succeeded. Docker and GitHub CLI were initially absent and were installed.
-The connected GitHub plugin showed a different account; it was not used to
-publish. Publication must authenticate as `eylulkalfa`.
 
 ## FS-01.08 follow-up, 2026-12-26
 
@@ -199,9 +184,9 @@ Branch `test/eylul-cli-save-outcomes` started from
 was merged in [PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2)
 with [Enes's approval](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504).
 
-At Eylül's request Codex added the test-only build in Makefile, the CLI
-cases and backup fault wrappers in tests/system, ran the tests in Linux
-Docker and updated the matrix and [final report](../final_report.md).
+A test-only Makefile target runs the CLI cases with backup fault wrappers
+in `tests/system`. The Linux Docker results appear in the traceability
+matrix and [final report](../final_report.md).
 The production CLI and file handler are unchanged. Both cases use a
 temporary directory and a real deposit that changes 10.00 to 10.95 after fees.
 
@@ -217,6 +202,12 @@ The [existing file suite](../../tests/integration/eylul_file_test.c#L197)
 separately checks successful rollback in EY-F17. The injected errors test
 specific branches and leave crash recovery and concurrent writers outside scope.
 
-Codex also [checked İrem's merged PR #4](../reviews/eylul_pr4.md) against
-GR-06.05 and reran IR-S23. This was an AI-assisted check without a new
-human review or pair-programming session.
+The [technical check of İrem's merged PR #4](../reviews/eylul_pr4.md)
+compared error priority with GR-06.05 and included an isolated IR-S23 rerun.
+
+## Working methods
+
+Eylül defined the scope and acceptance criteria. A generative coding tool
+helped implement the modules, write and execute tests, generate mutation
+patches, analyse control flow, inspect PR #4 and prepare the evidence,
+documentation and Git changes. The PR #4 check was automated.

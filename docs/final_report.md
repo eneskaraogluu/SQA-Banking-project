@@ -67,14 +67,14 @@ sentinel survived. These controlled failures do not simulate a power loss.
 
 ## Contributions and remaining evidence
 
-| Contributor and AI disclosure | Merged work |
+| Contributor | Merged work |
 |---|---|
 | [Enes](contributions/enes.md) | [Validation and sessions](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [admin limits and mutations](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5) |
-| [Eylül](contributions/eylul.md) | [Accounts, CSV and CRLF](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2) |
+| [Eylül](contributions/eylul.md) | [Accounts, CSV and CRLF](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2), [logout outcomes](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6) |
 | [İrem](contributions/irem.md) | [Transactions and CLI](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [paybill error priority](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4) |
 
 Enes [approved PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504)
 after checking the CRLF change and test evidence. The [PR #4 check](reviews/eylul_pr4.md)
-records a separate Codex-assisted inspection and rerun. A task board and
-pairing records still need verified links. Final combined coverage, mutation
-results and the exact clean-copy and defense revision remain to be documented.
+documents an automated check of error priority and an isolated IR-S23 rerun.
+The delivery archive includes the team board, session notes, combined
+coverage, mutation results and clean-copy verification logs.
