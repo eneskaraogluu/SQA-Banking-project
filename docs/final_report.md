@@ -16,6 +16,23 @@ passed all three suites and the PDF example. The [updated matrix](irem_rtm_resul
 records 90 of 90 registered rules passing, including FS-01.08. Structural
 coverage is measured separately.
 
+**Gray-box test selection (§5.1).** Module interfaces and internal state
+guided unit and integration test selection. The five slots in `Session.totals[5]`
+separate withdrawals, transfers and three billers, so `allowed()` tests probe
+each type of limit. In the fixed `accounts[100000]` array, the `'X'` tombstone
+motivated repeat-deletion and ID-reuse tests (EY-A10/A11). The `fresh` flag
+guided EY-A17 and IR-I03, while IR-I02 checks malformed and missing IDs.
+The `int64_t` intermediate in `resulting()` prompted tests around zero and
+`MAX_BAL`, including an `INT_MAX` deposit (IR-U03–U05). In `file_handler.c`,
+EY-S01 injects a failed backup `unlink()` and EY-S02 a failed restore `rename()`.
+
+**Shotgun and robustness testing (§5.3).** The [CLI tests](../tests/system/irem_cli_test.py)
+used Python’s `random.Random` (Mersenne Twister). IR-G01 used seed `260121`
+for 120 deposits (56 accepted, 64 rejected). IR-G02 used seed `260122` for
+120 deposits, withdrawals and bill payments (72 accepted, 48 rejected).
+Both runs matched the expected console output, balances and history, with
+[0 reproducible failures](evidence/eylul/fs-01.08/make-test.log) across the 240 requests.
+
 ## CSV loading, saving and recovery
 
 The [loader](../src/file_handler.c) checks the UTF-8 header, six fields and
@@ -67,14 +84,24 @@ sentinel survived. These controlled failures do not simulate a power loss.
 
 ## Contributions and remaining evidence
 
+**Agile, Kanban and XP practices (§§1.2 and 8.2).** The team used a
+Kanban-style task board (`docs/team_board.md` in the delivery archive) to track work and link completed tasks to evidence.
+Short-lived `feature/*`, `fix/*` and `test/*` branches supported continuous
+integration through pull requests and repeated runs of the shared test suite.
+For feature work, the team marked tasks done after implementation, testing,
+review and documentation. Review records include Enes’s approvals on
+[PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504)
+and [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436),
+the [PR #4 technical check](reviews/eylul_pr4.md) and [İrem’s PR #5 review](https://github.com/eneskaraogluu/SQA-Banking-project/blob/8c6f26b816dd613158a65a8030b99a2f4f42de58/docs/reviews/irem_pr5.md).
+The delivery archive keeps joint session notes under `docs/pairing/`.
+
 | Contributor | Merged work |
 |---|---|
 | [Enes](contributions/enes.md) | [Validation and sessions](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [admin limits and mutations](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5) |
 | [Eylül](contributions/eylul.md) | [Accounts, CSV and CRLF](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2), [logout outcomes](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6) |
 | [İrem](contributions/irem.md) | [Transactions and CLI](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [paybill error priority](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4) |
 
-Enes [approved PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504)
-after checking the CRLF change and test evidence. The [PR #4 check](reviews/eylul_pr4.md)
-documents an automated check of error priority and an isolated IR-S23 rerun.
+Enes checked the CRLF change and test evidence for PR #2. The automated
+PR #4 check verified error priority and reran IR-S23 in isolation.
 The delivery archive includes the team board, session notes, combined
 coverage, mutation results and clean-copy verification logs.
