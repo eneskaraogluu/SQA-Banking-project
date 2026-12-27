@@ -17,8 +17,6 @@ The CSV records Exercised or Not exercised, Pass/Fail/Partial/Not run and the ev
 - Robustness covers a 4096-zero amount prefix, NUL inside a money field, CRLF, EOF after successful changes and mid-transfer, and invalid account file handling. IR-G01 and IR-G02 add 120 deterministic requests each. The mixed script covers withdrawal, bill payment and deposits; it is not an independent randomized transfer model.
 - Output evidence includes all eight history event types, fixed money formatting, empty history replacement, history order, both active and disabled account rows, meaningful error classes, and exit status. IR-A01, IR-S01/06/09/10/11/12/19 and IR-I01 compare the relevant artifacts.
 
-The specialist and personal-work gaps are in irem_team_gaps.md and contributions/irem_student_tasks.md.
-
 ## Delivery verification
 
 The [earlier Linux verification](evidence/enes/verify.log) exercised 89/90 rules.
