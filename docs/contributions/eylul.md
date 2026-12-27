@@ -204,10 +204,3 @@ specific branches and leave crash recovery and concurrent writers outside scope.
 
 The [technical check of İrem's merged PR #4](../reviews/eylul_pr4.md)
 compared error priority with GR-06.05 and included an isolated IR-S23 rerun.
-
-## Working methods
-
-Eylül defined the scope and acceptance criteria. A generative coding tool
-helped implement the modules, write and execute tests, generate mutation
-patches, analyse control flow, inspect PR #4 and prepare the evidence,
-documentation and Git changes. The PR #4 check was automated.

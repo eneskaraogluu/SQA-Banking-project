@@ -92,7 +92,7 @@ For feature work, the team marked tasks done after implementation, testing,
 review and documentation. Review records include Enes’s approvals on
 [PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504)
 and [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436),
-the [PR #4 technical check](reviews/eylul_pr4.md) and [İrem’s PR #5 review](https://github.com/eneskaraogluu/SQA-Banking-project/blob/8c6f26b816dd613158a65a8030b99a2f4f42de58/docs/reviews/irem_pr5.md).
+the [PR #4 review](reviews/eylul_pr4.md) and [İrem’s PR #5 review](reviews/irem_pr5.md).
 The delivery archive keeps joint session notes under `docs/pairing/`.
 
 | Contributor | Merged work |
@@ -101,7 +101,7 @@ The delivery archive keeps joint session notes under `docs/pairing/`.
 | [Eylül](contributions/eylul.md) | [Accounts, CSV and CRLF](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2), [logout outcomes](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6) |
 | [İrem](contributions/irem.md) | [Transactions and CLI](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [paybill error priority](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4) |
 
-Enes checked the CRLF change and test evidence for PR #2. The automated
-PR #4 check verified error priority and reran IR-S23 in isolation.
+Enes checked the CRLF change and test evidence for PR #2. Eylül’s
+PR #4 review verified error priority and reran IR-S23 in isolation.
 The delivery archive includes the team board, session notes, combined
 coverage, mutation results and clean-copy verification logs.
