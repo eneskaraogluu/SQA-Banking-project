@@ -1,8 +1,9 @@
 # Eylul: account and persistence white-box analysis
 
 Work date: **2026-12-24**, Europe/Istanbul (logs use UTC).
-Scope: `src/account.c`, `src/file_handler.c` and Eylul's tests. This is an
-AI-assisted source analysis, not a peer review or a measured coverage report.
+This static white-box analysis maps control flow in `src/account.c` and
+`src/file_handler.c` to Eylül's test cases. It identifies feasible paths,
+boundary conditions and gaps without estimating runtime coverage.
 The initial tested source is in commit `016ef96da663f82677a6c6b2e26983888082b172`;
 the initial tests are in `ec5d9380b016b347716c6638ac0d62b5d2c0e3b2`.
 The CRLF follow-up below records the later source/test revision using its
@@ -188,10 +189,7 @@ claimed, and exhaustive path coverage is not the completion criterion.
   terminator. Invalid UTF-8 is rejected. Owner comparison
   performs no Unicode normalization. The full adversarial Unicode space and
   very large files have not been exhaustively tested.
-- Fresh accounts also reject management changes until a subsequent load,
-  following the supplied audit README's lifecycle contract.
-- No human peer review or pair-programming session has occurred as part of
-  this recorded work. Enes's review is a later PR step.
+- Fresh accounts reject management changes until the next load.
 
 ## 8. CRLF regression follow-up — 2026-12-24
 
