@@ -422,5 +422,16 @@ check("IR-S28",
       "Command> Account> Company> Amount> Malformed amount\n" + logout,
       accounts, history, old=history)
 
+# GR-04.06: exceed each cumulative limit using individually legal amounts.
+session("EN-S02", [
+    money("withdrawal", f"{cap}.00", owner="Ahmet"),
+    money("withdrawal", "0.01", owner="Ahmet"),
+    money("paybill", "2000.00", owner="Ahmet", extra=ec),
+    money("paybill", "0.01", owner="Ahmet", extra=ec),
+], row(f"{3999-cap}.78", count=4),
+    f"withdrawal,00001,,,{cap}.00,\nwithdrawal,00001,,,0.01,\n"
+    "paybill,00001,,,2000.00,EC\npaybill,00001,,,0.01,EC\n".encode(),
+    start=row("6000.00"), as_admin=True)
+
 if args.case and args.case not in results:
     cli.error(f"Unknown test case: {args.case}")
