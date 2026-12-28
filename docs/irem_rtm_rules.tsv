@@ -8,6 +8,7 @@ FR-01.06	IR-S02	Standard source must belong to session owner
 FR-01.07	IR-A01	Standard can credit another active owner
 FR-01.08	IR-I06	Admin must specify the exact initiating owner
 FR-01.09	IR-S21	Unknown login mode rejected and later login succeeds
+FR-01.10	IR-S25	Malformed owner name at standard login rejected and login retried
 FR-02.01	IR-A01	Withdrawal debits amount and fee
 FR-02.02	IR-R01	Withdrawal at cap passes and next cent rejected
 FR-02.03	IR-U03	Insufficient post-fee withdrawal rejected by arithmetic rule
@@ -31,13 +32,16 @@ FR-07.01	EY-A09,EY-A10	Active and disabled accounts can be deleted
 FR-07.02	EY-A11	Deleted ID cannot be recreated during same session
 FR-07.03	IR-S06	Repeated delete rejected
 FR-07.04	EY-A14	Mismatched management owner rejected
+FR-07.05	IR-S24,IR-I08	Standard mode cannot delete accounts
 FR-08.01	EY-A08	Disable changes A to D
 FR-08.02	IR-S06	Disabled account can later be deleted
 FR-08.03	EY-A18	Repeat disable rejected
+FR-08.04	IR-S24,IR-I08	Standard mode cannot disable accounts
 FR-09.01	EY-A12	Active SP plan can change to NP
 FR-09.02	EY-A13	A second changeplan rejected
 FR-09.03	EY-A18	Disabled account cannot change plan
 FR-09.04	IR-S12	Subsequent monetary command charges the just-updated plan
+FR-09.05	IR-S24,IR-I08	Standard mode cannot change account plans
 FR-10.01	IR-A01	Logout saves both outputs and exits zero
 FR-10.02	IR-S20	EOF without logout discards accepted pending events
 FR-10.03	IR-S03	EOF mid-command preserves both initial files

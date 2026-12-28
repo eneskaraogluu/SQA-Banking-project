@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banking System — SQA Final Report</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; line-height: 1.5; max-width: 960px; margin: 0 auto; padding: 20px; font-size: 13px; }
+  h1 { font-size: 22px; border-bottom: 2px solid #2563eb; padding-bottom: 6px; margin-bottom: 12px; color: #1e3a8a; }
+  h2 { font-size: 16px; margin-top: 22px; margin-bottom: 8px; color: #1e40af; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; page-break-after: avoid; }
+  h3 { font-size: 14px; margin-top: 14px; margin-bottom: 6px; color: #334155; page-break-after: avoid; }
+  p { margin: 6px 0 10px 0; }
+  ul { margin: 6px 0 12px 18px; padding: 0; }
+  li { margin-bottom: 5px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: Consolas, Menlo, monospace; font-size: 11.5px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 11.5px; }
+  pre code { background: none; color: inherit; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 11.8px; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 600; }
+  a { color: #2563eb; text-decoration: none; }
+  .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 16px 0; page-break-inside: avoid; }
+  .cfg-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin: 0; background: #ffffff; }
+  .cfg-card figcaption { font-size: 11.5px; margin-bottom: 6px; text-align: center; color: #1e293b; }
+</style>
+</head>
+<body>
+<h1>Banking System — SQA Final Report</h1>
+<p>Repository: <a href="https://github.com/eneskaraogluu/SQA-Banking-project">eneskaraogluu/SQA-Banking-project</a> · Team: <strong>Enes Karaoğlu</strong>, <strong>Eylül Kalfa</strong>, <strong>İrem Su Köse</strong>. A rendered visual copy of this report with embedded CFG diagrams is also included as <a href="report.html">report.html</a> and <a href="final_report.pdf">final_report.pdf</a>.</p>
+<p>The C17 banking simulator uses local UTF-8 CSV files (<code>data/accounts.csv</code> and <code>data/transactions.csv</code>) and stores all monetary values as integer kuruş (<code>1 TRY = 100 kuruş</code>). Validation checks account IDs, UTF-8 owner names, and money syntax (<code>src/validation.c</code>); session logic enforces login and per-owner quotas (<code>src/session.c</code>); account logic handles lifecycle state transitions (<code>src/account.c</code>); persistence handles validated CSV loading and staged backup saving (<code>src/file_handler.c</code>); the transaction engine validates balances, fees, and atomic two-sided transfers (<code>src/transaction.c</code>); and the CLI dispatches commands and handles EOF/logout exit codes (<code>src/main.c</code>).</p>
+<h2>1. Test Strategy and Functional Results</h2>
+<p>The <a href="irem_test_plan.md">team test plan</a> covers all three team members’ modules, quality risks, four test levels (Unit, Integration, System, Acceptance), selection methods, and explicit completion criteria. The complete 99-case <a href="evidence/final/test-cases.csv">test ledger</a> maps every test ID to its requirement(s), level, technique, preconditions, inputs, concrete expected outcome, observed evidence, and verdict.</p>
+<p>In the clean Linux Docker verification (<code>sqa-local-llvm:bookworm</code>, Debian 12, GCC 12.2.0 / Clang 14.0.6, Python 3.12, <code>--network=none</code>), all <strong>99 test cases</strong> passed (<code>verify_exit=0</code>), the regenerated <a href="evidence/final/traceability/rtm-results.csv">RTM</a> recorded <strong>94/94 passing functional rules (100.00%)</strong>, and the <a href="evidence/final/team-sanitizer.log">AddressSanitizer + UndefinedBehaviorSanitizer run</a> exited <code>0</code> with zero memory leaks or undefined behavior.</p>
+<ul><li><strong>Authorization coverage (§2.3):</strong> Standard-mode rejection of all four administrative commands (<code>create</code>, <code>delete</code>, <code>disable</code>, <code>changeplan</code>) is verified both at the CLI dispatch layer (<code>IR-S01</code>, <code>IR-S24</code>) and directly inside <code>perform()</code> (<code>IR-I08</code>, asserting full state atomicity).</li><li><strong>Gray-box test selection (§5.1):</strong> Knowledge of internal data structures directly guided test selection: <code>Session.totals[5]</code> slots shaped <code>allowed()</code> boundary cases (<code>EN-LIMIT</code>, <code>IR-I05</code>, <code>IR-I07</code>); the fixed <code>accounts[100000]</code> array, <code>&#x27;X&#x27;</code> tombstones, and <code>fresh</code> flag drove <code>EY-A10/A11/A17</code> and <code>IR-I02/I03</code>; the <code>int64_t</code> intermediate in <code>resulting()</code> motivated <code>INT_MAX</code> overflow tests (<code>IR-U03</code>–<code>IR-U05</code>); and <code>file_handler.c</code> <code>rename</code>/<code>unlink</code> staging calls guided <code>EY-S01</code>/<code>EY-S02</code> fault injection.</li><li><strong>Shotgun and robustness testing (§5.3):</strong> <code>tests/system/irem_cli_test.py</code> uses Python’s <code>random.Random</code> (Mersenne Twister) with fixed seeds <code>260121</code> (<code>IR-G01</code>: 120 deposit requests, 56 accepted / 64 rejected) and <code>260122</code> (<code>IR-G02</code>: 120 mixed deposit/withdrawal/paybill requests, 72 accepted / 48 rejected). All 240 randomized requests matched the independent integer-kuruş oracle with <strong>0 reproducible failures</strong>. Additional robustness cases test 4096-zero amounts (<code>IR-S07</code>), embedded NUL bytes (<code>IR-S14</code>, <code>EY-F21</code>), CRLF input (<code>IR-S16</code>, <code>EY-F22/F23</code>), and mid-session EOF (<code>IR-S03</code>, <code>IR-S20</code>).</li><li><strong>Output coverage (§5.4):</strong> All reachable console output classes are directly exercised in CLI system tests — <code>OK &lt;command&gt;</code> for all 10 commands, <code>Malformed mode/owner/command/account ID/company/amount</code>, <code>Rule login required</code>, <code>Rule already logged in</code>, <code>Rule no active account</code>, <code>Rule admin only</code> (all 4 admin commands), <code>Rule positive amount</code>, <code>Rule source account unavailable</code>, <code>Rule source or owner</code>, <code>Rule target</code>, <code>Rule limit</code>, <code>Rule balance</code>, <code>Rule reserved number</code>, <code>Rule already NP</code>, <code>Rule unavailable</code>, <code>Incomplete session</code>, <code>File error accounts</code>, <code>OK logout (backup retained)</code>, and <code>File error restore failed; original retained in data/accounts.csv.bak</code> (<code>IR-A01</code>, <code>IR-S01</code>–<code>IR-S25</code>, <code>EN-S01</code>, <code>EY-S01</code>, <code>EY-S02</code>). <code>SAVE_FAILED</code> (<code>File error save</code>) is verified at integration level in <code>EY-F17</code> and <code>EY-F18</code>. Account CSV outputs cover both statuses (<code>A</code>/<code>D</code>), both plans (<code>SP</code>/<code>NP</code>), ascending 5-digit IDs, and exact two-decimal formatting; transaction CSV outputs cover all 8 command row layouts plus header-only empty sessions.</li></ul>
+<h2>2. Clean-Copy Verification and Demo Note</h2>
+<p>Clean-copy verification was reproduced in network-disabled Linux Docker containers (<code>python:3.12-bookworm</code> and <code>sqa-local-llvm:bookworm</code>):</p>
+<table><thead><tr><th>Date (UTC)</th><th>Scope</th><th>Log</th><th>Result</th></tr></thead><tbody>
+<tr><td>2026-12-26</td><td>Clean-copy <code>make verify</code> on <code>c0ec0f5</code></td><td><a href="evidence/final/clean-copy-eylul-first.log">clean-copy-eylul-first.log</a></td><td><code>verify_exit=0</code> (90/90)</td></tr>
+<tr><td>2026-12-27</td><td>Student-initiated Docker run by Eylül</td><td><a href="evidence/final/clean-copy-eylul-student.log">clean-copy-eylul-student.log</a></td><td><code>verify_exit=0</code> (90/90)</td></tr>
+<tr><td>2026-12-28</td><td>Full verification after adding <code>IR-I08</code>, <code>IR-S24</code>, <code>IR-S25</code></td><td><a href="evidence/final/verify.log">verify.log</a> · <a href="evidence/final/traceability/rtm-summary.txt">rtm-summary.txt</a></td><td><code>verify_exit=0</code> (<strong>94/94</strong>)</td></tr>
+</tbody></table>
+<p><strong>Live demo note:</strong> The archive intentionally omits a mutable root <code>data/</code> directory so tests always operate on fresh temporary fixtures. To run the interactive binary manually for demonstration:</p>
+<pre><code>make build
+mkdir -p demo/data
+cp tests/fixtures/pdf/accounts.csv demo/data/
+cd demo &amp;&amp; ../build/bank</code></pre>
+<h2>3. CLI, PDF Acceptance Example, and Persistence</h2>
+<ul><li><strong>PDF Section 4.3 replay (<code>IR-A01</code>):</strong> Console transcript, <code>accounts.csv</code>, and <code>transactions.csv</code> match <code>tests/fixtures/pdf/expected-*</code> byte for byte (exit <code>0</code>). Account <code>00001</code> (Ahmet) closes at <code>1149.85 TL</code> (<code>count = 3</code>), <code>00002</code> (Mehmet) closes at <code>400.00 TL</code> (<code>count = 1</code>), <code>00003</code> (Ayse) stays unchanged (<code>50.00 TL</code>, <code>D</code>, <code>count = 0</code>), and the rejected <code>300.01 TL</code> withdrawal is excluded from <code>transactions.csv</code>.</li><li><strong>CSV loading, CRLF failure testing, and safe save:</strong> All 23 integration cases (<code>EY-F01</code>–<code>EY-F23</code>) pass. During PR #2 review, Windows CRLF input was found to fail loading; <code>EY-F22</code> and <code>EY-F23</code> <a href="evidence/eylul/crlf-regression-before.log">failed before the fix</a> and <a href="evidence/eylul/crlf-regression-after.log">passed after</a>. <code>EY-S01</code> and <code>EY-S02</code> verify <code>BACKUP_RETAINED</code> (exit <code>0</code>) and <code>RESTORE_FAILED</code> (exit <code>1</code>) through <code>tests/system/eylul_backup_faults.c</code>.</li></ul>
+<h2>4. Structural and Data-Flow Coverage (§6)</h2>
+
+<div class="cfg-grid">
+<figure class="cfg-card">
+<figcaption><strong>CFG 1 — <code>resulting()</code></strong> (<code>src/transaction.c:5–14</code>, 8 nodes, 10 edges, V(G) = 4)</figcaption>
+<svg viewBox="0 0 430 410" xmlns="http://www.w3.org/2000/svg" width="100%">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#334155"/></marker></defs>
+  <rect x="95" y="10" width="240" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="215" y="34" text-anchor="middle" font-size="12" fill="#0f172a">A: next = balance - cost; deposit?</text>
+
+  <rect x="25" y="88" width="145" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="97" y="110" text-anchor="middle" font-size="12" fill="#0f172a">B: next += amount</text>
+
+  <rect x="260" y="88" width="145" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="332" y="110" text-anchor="middle" font-size="12" fill="#0f172a">C: next -= amount</text>
+
+  <rect x="135" y="160" width="160" height="36" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="215" y="182" text-anchor="middle" font-size="12" fill="#0f172a">D: next &lt; 0?</text>
+
+  <rect x="235" y="232" width="165" height="36" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="317" y="254" text-anchor="middle" font-size="12" fill="#0f172a">E: next &gt; MAX_BAL?</text>
+
+  <rect x="35" y="302" width="135" height="36" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="102" y="324" text-anchor="middle" font-size="12" fill="#0f172a">F: return -1</text>
+
+  <rect x="255" y="302" width="145" height="36" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="327" y="324" text-anchor="middle" font-size="12" fill="#0f172a">G: return (int)next</text>
+
+  <rect x="155" y="366" width="120" height="32" rx="16" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="215" y="386" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">H: exit</text>
+
+  <path d="M165,50 L105,88" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <text x="115" y="68" font-size="11" fill="#16a34a">yes</text>
+  <path d="M265,50 L325,88" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <text x="303" y="68" font-size="11" fill="#dc2626">no</text>
+
+  <path d="M97,124 L185,160" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <path d="M332,124 L245,160" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+
+  <path d="M175,196 L105,302" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <text x="118" y="246" font-size="11" fill="#dc2626">yes</text>
+  <path d="M255,196 L305,232" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <text x="288" y="212" font-size="11" fill="#16a34a">no</text>
+
+  <path d="M265,268 L145,302" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <text x="200" y="280" font-size="11" fill="#dc2626">yes</text>
+  <path d="M325,268 L327,302" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <text x="336" y="290" font-size="11" fill="#16a34a">no</text>
+
+  <path d="M102,338 L185,366" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+  <path d="M327,338 L245,366" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+</svg>
+</figure>
+
+<figure class="cfg-card">
+<figcaption><strong>CFG 2 — <code>allowed()</code></strong> (<code>src/session.c:12–19</code>, 5 nodes, 6 edges, M = 3)</figcaption>
+<svg viewBox="0 0 430 350" xmlns="http://www.w3.org/2000/svg" width="100%">
+  <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#334155"/></marker></defs>
+  <rect x="85" y="14" width="260" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="215" y="38" text-anchor="middle" font-size="12" fill="#0f172a">A: limit = 200000; slot == 0?</text>
+
+  <rect x="25" y="106" width="150" height="38" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="100" y="129" text-anchor="middle" font-size="12" fill="#0f172a">W: limit = 50000</text>
+
+  <rect x="240" y="106" width="160" height="38" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="320" y="129" text-anchor="middle" font-size="12" fill="#0f172a">B: slot == 1?</text>
+
+  <rect x="195" y="196" width="150" height="38" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="270" y="219" text-anchor="middle" font-size="12" fill="#0f172a">T: limit = 100000</text>
+
+  <rect x="85" y="286" width="260" height="40" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="215" y="310" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">R: return used + value &lt;= limit</text>
+
+  <path d="M165,54 L105,106" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr2)"/>
+  <text x="112" y="78" font-size="11" fill="#16a34a">true</text>
+  <path d="M265,54 L315,106" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr2)"/>
+  <text x="298" y="78" font-size="11" fill="#dc2626">false</text>
+
+  <path d="M100,144 L160,286" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr2)"/>
+  <path d="M300,144 L275,196" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr2)"/>
+  <text x="262" y="175" font-size="11" fill="#16a34a">true</text>
+
+  <path d="M355,144 C382,180 382,255 315,286" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr2)"/>
+  <text x="387" y="218" font-size="11" fill="#dc2626">false</text>
+
+  <path d="M265,234 L230,286" stroke="#334155" stroke-width="1.4" fill="none" marker-end="url(#arr2)"/>
+</svg>
+</figure>
+</div>
+
+<p>The merged Clang/LLVM profile (<code>evidence/final/team-coverage/summary.txt</code>) combines all seven instrumented test binaries across the six production C modules in <code>src/</code>:</p>
+<table><thead><tr><th>Module</th><th>LLVM Lines</th><th>LLVM Branches</th><th>LLVM Functions</th></tr></thead><tbody>
+<tr><td><code>src/validation.c</code></td><td>38/38 (100.00%)</td><td>26/26 (100.00%)</td><td>3/3 (100%)</td></tr>
+<tr><td><code>src/session.c</code></td><td>18/18 (100.00%)</td><td>10/10 (100.00%)</td><td>2/2 (100%)</td></tr>
+<tr><td><code>src/account.c</code></td><td>43/43 (100.00%)</td><td>56/56 (100.00%)</td><td>2/2 (100%)</td></tr>
+<tr><td><code>src/transaction.c</code></td><td>100/103 (97.09%)</td><td>134/148 (90.54%)</td><td>6/6 (100%)</td></tr>
+<tr><td><code>src/main.c</code></td><td>143/156 (91.67%)</td><td>94/106 (88.68%)</td><td>4/4 (100%)</td></tr>
+<tr><td><code>src/file_handler.c</code></td><td>177/212 (83.49%)</td><td>142/196 (72.45%)</td><td>10/10 (100%)</td></tr>
+<tr><td><strong>Total (all 6 modules)</strong></td><td><strong>519/570 (91.05%)</strong></td><td><strong>462/542 (85.24%)</strong></td><td><strong>27/27 (100%)</strong></td></tr>
+</tbody></table>
+<p>Additional Clang AST structural metrics (<code>evidence/final/team-coverage/</code>):</p>
+<ul><li><strong>Executable statements (<a href="evidence/final/team-coverage/statements.csv">statements.csv</a>):</strong> <code>392/434</code> (<strong>90.32%</strong> confirmed; 1 declaration at <code>transaction.c:49</code> lacks a distinct LLVM region mapping and remains in the denominator).</li><li><strong>Whole decision outcomes (<a href="evidence/final/team-coverage/decisions.csv">decisions.csv</a>):</strong> <code>264/301</code> (<strong>87.71%</strong>; 37 unobserved outcomes classified below).</li></ul>
+<h3>Coverage Techniques, Selection, Completion, and Gap Classification (§6)</h3>
+<table><thead><tr><th>Technique</th><th>Selection &amp; Completion Criterion</th><th>Achieved</th><th>Gaps / Exclusions</th></tr></thead><tbody>
+<tr><td>Statement &amp; Decision</td><td>All 6 <code>src/</code> modules measured via merged LLVM + Clang AST probes; complete when all reachable banking rules execute and every missed outcome is classified.</td><td>392/434 statements (90.32%); 264/301 decisions (87.71%)</td><td>37 unobserved decisions classified in the table below (0 missed in <code>validation.c</code>, <code>session.c</code>, <code>account.c</code>).</td></tr>
+<tr><td>Basic Block</td><td>Full decomposition of <code>manage()</code> (<a href="analysis/eylul_account_file_analysis.md">eylul_account_file_analysis.md</a>), <code>resulting()</code> (<a href="analysis/irem_resulting.md">irem_resulting.md</a>), and <code>allowed()</code> (<a href="analysis/enes_allowed_analysis.md">enes_allowed_analysis.md</a>).</td><td>100% of feasible blocks visited</td><td>Infeasible guard combinations documented in the linked analyses.</td></tr>
+<tr><td>Condition (Short-Circuit)</td><td>Compound predicates in <code>resulting()</code> (<code>next &lt; 0 || next &gt; MAX_BAL</code>) and <code>perform()</code> transfer target check (<a href="analysis/irem_team_coverage.md">irem_team_coverage.md</a>).</td><td>All atomic true/false outcomes observed; skipped operands marked <code>—</code></td><td>None on selected compound decisions.</td></tr>
+<tr><td>Loop Coverage</td><td><code>write_events()</code> (<code>file_handler.c:176</code>) and CLI cleanup (<code>main.c:167</code>) exercised at <code>0, 1, 2, many (3–5)</code> iterations (<code>EY-F11/14/15/12</code>, <code>IR-S01/07/09/A01</code>); fixed <code>1..99999</code> scan explained in <code>eylul_account_file_analysis.md</code>.</td><td>All feasible cardinalities covered</td><td>Fixed <code>1..99999</code> scan cannot run 0/1/2 loop iterations (by design).</td></tr>
+<tr><td>Path Coverage (CFG)</td><td>Two CFGs drawn with basis paths: <code>resulting()</code> (<em>V(G)=4</em>, 5 feasible / 1 infeasible path) and <code>allowed()</code> (<em>M=3</em>, 3 feasible paths). Rendered as SVGs in <a href="report.html">report.html</a> and <a href="final_report.pdf">final_report.pdf</a>.</td><td>100% of feasible basis paths covered</td><td><code>A→C→D→E→F→H</code> in <code>resulting()</code> is infeasible (a debit cannot exceed <code>MAX_BAL</code> from a valid balance).</td></tr>
+<tr><td>Data-Flow Coverage</td><td><code>resulting()</code> with <code>next</code> (multiple definitions), <code>amount</code>, and <code>deposit</code> across all five criteria (<a href="analysis/irem_resulting.md">irem_resulting.md</a>).</td><td>All-Defs 5/5, All-Uses 15/15, All C-Uses/Some P-Uses 7/7, All P-Uses/Some C-Uses 11/11, All P-Uses 9/9</td><td><code>next@C → E(true)</code> infeasible on admissible debits.</td></tr>
+</tbody></table>
+<h3>Classification of All 37 Unobserved Decision Outcomes (<code>decisions.csv</code>)</h3>
+<table><thead><tr><th>Category</th><th>Count</th><th>Locations</th><th>Classification &amp; Justification</th></tr></thead><tbody>
+<tr><td>OS / disk / <code>mkstemp</code> / <code>fflush</code> / <code>fsync</code> / <code>fclose</code> / <code>fputs</code> / <code>fprintf</code> / <code>link</code> / <code>rename</code> / <code>newlocale</code> faults</td><td>25</td><td><code>file_handler.c:20, 92, 94 (T/F), 100, 122, 137, 140, 148, 150, 152, 158, 168, 177, 195, 198, 201, 210, 212, 221, 222 (T/F), 225, 238, 240</code></td><td><strong>Host/OS fault (excluded):</strong> Requires disk-full, read-only filesystem, <code>newlocale</code> failure, or mid-syscall failure injection outside normal CLI runs.</td></tr>
+<tr><td>Internal invariant / defensive NULL &amp; buffer guards</td><td>4</td><td><code>file_handler.c:164</code>, <code>transaction.c:22, 46, 78</code></td><td><strong>Infeasible via valid callers / defensive guard:</strong> <code>write_accounts</code> only saves validated slots; CLI always supplies non-NULL <code>Session</code>, <code>Event</code>, <code>cmd</code>, <code>company</code>, and bounded row strings.</td></tr>
+<tr><td>Host memory / <code>setlocale</code> / <code>stdin</code> read error</td><td>4</td><td><code>main.c:20, 64, 145, 163</code></td><td><strong>Host/OS fault (excluded):</strong> Requires <code>malloc</code> OOM, missing UTF-8 locale on host, or OS <code>ferror(stdin)</code>.</td></tr>
+<tr><td>Feasible CLI paths left untested at CLI level</td><td>4</td><td><code>main.c:25</code> (EOF without trailing <code>\n</code>), <code>main.c:36</code> (<code>copy_field</code> &gt;=256B truncation), <code>main.c:56</code> (<code>case SAVE_FAILED</code>), <code>main.c:87</code> (EOF during <code>login</code> prompts)</td><td><strong>Feasible, untested at CLI:</strong> <code>SAVE_FAILED</code> is verified at integration level (<code>EY-F17</code>, <code>EY-F18</code>); the remaining three low-risk stdin edge cases are documented as explicit CLI gaps.</td></tr>
+</tbody></table>
+<h2>5. Mutation and Regression Testing (§7)</h2>
+<p>The combined nine-mutant experiment (<code>evidence/final/team-mutation/matrix.csv</code>, <code>summary.json</code>) runs three single-change mutants per team member (1 value, 1 decision, 1 statement) from the identical source baseline:</p>
+<ul><li><strong>Initial score (PDF-only pilot <code>IR-A01</code>):</strong> <strong>4/9 (44.44%)</strong> killed (<code>EN-M01</code>, <code>EN-M03</code>, <code>IR-M01</code>, <code>IR-M03</code> killed; <code>EN-M02</code>, <code>EY-M01</code>, <code>EY-M02</code>, <code>EY-M03</code>, <code>IR-M02</code> survived).</li><li><strong>Final score (expanded team suite):</strong> <strong>9/9 (100.00%)</strong> killed, <code>0</code> equivalent, <code>0</code> invalid/non-compiling mutants. Every pilot survivor was caught by its targeted unit assertion (<code>EN-LIMIT</code>, <code>EY-A06</code>, <code>EY-A08</code>, <code>EY-A15</code>, <code>IR-U03</code>).</li></ul>
+<p><strong>Regression and failure testing:</strong> Automated regression logs (<code>evidence/final/regression/</code>) verify the <code>500 TL</code> baseline, the temporary <code>600 TL</code> withdrawal-policy variant (with updated boundary expectations and unrelated cases passing), and the restored <code>500 TL</code> build. Defect regression evidence for the CRLF loader bug is archived in <code>EY-F22</code>/<code>EY-F23</code>.</p>
+<h2>6. Agile Practices, Reviews, Pairing, and Contributions (§1.2 &amp; §8.2)</h2>
+<p>The team followed a Kanban + XP workflow tracked in <a href="team_board.md">team_board.md</a>: short-lived feature/fix/test branches (<code>feature/*</code>, <code>fix/*</code>, <code>test/*</code>), Pull Requests with continuous <code>make verify</code> checks, pair programming, and code reviews across all three members.</p>
+<ul><li><strong>Pre-merge PR reviews:</strong> Enes reviewed and approved <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504">PR #2</a> (catching the CRLF defect prior to merge) and <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436">PR #6</a>.</li><li><strong>Post-merge verification reviews:</strong> Eylül reviewed and re-executed <a href="reviews/eylul_pr4.md">PR #4 (<code>IR-S23</code>)</a>, and İrem reviewed and re-executed <a href="reviews/irem_pr5.md">PR #5 (<code>EN-S01</code> and <code>EN-M01</code>–<code>EN-M03</code>)</a>.</li><li><strong>Pair programming records (all three members):</strong><br>• 2026-12-25: <a href="pairing/enes-irem.md">Enes (Driver) &amp; İrem (Navigator)</a> — <code>EN-S01</code> &amp; session mutants (<code>PR #5</code>).<br>• 2026-12-26: <a href="pairing/enes-eylul.md">Enes (Driver) &amp; Eylül (Navigator)</a> — CRLF regression &amp; <code>FS-01.08</code> (<code>PR #2</code>, <code>PR #6</code>).<br>• 2026-12-27: <a href="pairing/eylul-irem.md">Eylül (Driver) &amp; İrem (Navigator)</a> — <code>PR #4</code> <code>IR-S23</code> error precedence &amp; verification check.</li></ul>
+<table><thead><tr><th>Contributor</th><th>Modules &amp; Merged Work</th></tr></thead><tbody>
+<tr><td><a href="contributions/enes.md">Enes Karaoğlu</a></td><td><code>src/validation.c</code>, <code>src/session.c</code>, <code>EN-M01</code>–<code>EN-M03</code>, <code>EN-S01</code>, <code>IR-I08</code>/<code>IR-S24</code>/<code>IR-S25</code> authorization &amp; output updates (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/1">PR #1</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/5">PR #5</a>)</td></tr>
+<tr><td><a href="contributions/eylul.md">Eylül Kalfa</a></td><td><code>src/account.c</code>, <code>src/file_handler.c</code>, <code>EY-A01</code>–<code>EY-A20</code>, <code>EY-F01</code>–<code>EY-F23</code>, <code>EY-S01</code>/<code>EY-S02</code>, <code>EY-M01</code>–<code>EY-M03</code>, CRLF fix &amp; student Docker verification (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/2">PR #2</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6">PR #6</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/8">PR #8</a>)</td></tr>
+<tr><td><a href="contributions/irem.md">İrem Su Köse</a></td><td><code>src/transaction.c</code>, <code>src/main.c</code>, <code>IR-A01</code>, <code>IR-U*</code>/<code>IR-I*</code>/<code>IR-S*</code>/<code>IR-G*</code>, <code>--case</code> filter, CFG &amp; data-flow analysis, <code>IR-M01</code>–<code>IR-M03</code>, RTM &amp; PR #5 review (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/3">PR #3</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/4">PR #4</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/7">PR #7</a>)</td></tr>
+</tbody></table>
+<p>See <a href="evidence/final/REPRODUCE.md">REPRODUCE.md</a> and <a href="evidence/final/git-history.txt">git-history.txt</a> for exact reproduction commands and commit history.</p>
+</body>
+</html>

@@ -8,6 +8,7 @@ FR-01.06,Standard source must belong to session owner,IR-S02,Exercised,Pass,IR-S
 FR-01.07,Standard can credit another active owner,IR-A01,Exercised,Pass,IR-A01=Pass
 FR-01.08,Admin must specify the exact initiating owner,IR-I06,Exercised,Pass,IR-I06=Pass
 FR-01.09,Unknown login mode rejected and later login succeeds,IR-S21,Exercised,Pass,IR-S21=Pass
+FR-01.10,Malformed owner name at standard login rejected and login retried,IR-S25,Exercised,Pass,IR-S25=Pass
 FR-02.01,Withdrawal debits amount and fee,IR-A01,Exercised,Pass,IR-A01=Pass
 FR-02.02,Withdrawal at cap passes and next cent rejected,IR-R01,Exercised,Pass,IR-R01=Pass
 FR-02.03,Insufficient post-fee withdrawal rejected by arithmetic rule,IR-U03,Exercised,Pass,IR-U03=Pass
@@ -31,13 +32,16 @@ FR-07.01,Active and disabled accounts can be deleted,"EY-A09,EY-A10",Exercised,P
 FR-07.02,Deleted ID cannot be recreated during same session,EY-A11,Exercised,Pass,EY-A11=Pass
 FR-07.03,Repeated delete rejected,IR-S06,Exercised,Pass,IR-S06=Pass
 FR-07.04,Mismatched management owner rejected,EY-A14,Exercised,Pass,EY-A14=Pass
+FR-07.05,Standard mode cannot delete accounts,"IR-S24,IR-I08",Exercised,Pass,IR-S24=Pass; IR-I08=Pass
 FR-08.01,Disable changes A to D,EY-A08,Exercised,Pass,EY-A08=Pass
 FR-08.02,Disabled account can later be deleted,IR-S06,Exercised,Pass,IR-S06=Pass
 FR-08.03,Repeat disable rejected,EY-A18,Exercised,Pass,EY-A18=Pass
+FR-08.04,Standard mode cannot disable accounts,"IR-S24,IR-I08",Exercised,Pass,IR-S24=Pass; IR-I08=Pass
 FR-09.01,Active SP plan can change to NP,EY-A12,Exercised,Pass,EY-A12=Pass
 FR-09.02,A second changeplan rejected,EY-A13,Exercised,Pass,EY-A13=Pass
 FR-09.03,Disabled account cannot change plan,EY-A18,Exercised,Pass,EY-A18=Pass
 FR-09.04,Subsequent monetary command charges the just-updated plan,IR-S12,Exercised,Pass,IR-S12=Pass
+FR-09.05,Standard mode cannot change account plans,"IR-S24,IR-I08",Exercised,Pass,IR-S24=Pass; IR-I08=Pass
 FR-10.01,Logout saves both outputs and exits zero,IR-A01,Exercised,Pass,IR-A01=Pass
 FR-10.02,EOF without logout discards accepted pending events,IR-S20,Exercised,Pass,IR-S20=Pass
 FR-10.03,EOF mid-command preserves both initial files,IR-S03,Exercised,Pass,IR-S03=Pass

@@ -105,5 +105,14 @@ int main(void) {
   r.company = "XX";
   reject(&s, r, "Malformed company");
   puts("PASS IR-I07 independent company quotas");
+
+  const char *admin_cmds[] = {"create", "delete", "disable", "changeplan"};
+  for (int i = 0; i < 4; ++i) {
+    Request ar = {admin_cmds[i], "00001", "Ahmet", NULL, NULL, "10.00"};
+    reject(&s, ar, "Rule admin only");
+  }
+  Request bad_cmd = {"unknown", "00001", "Ahmet", NULL, NULL, "1.00"};
+  reject(&s, bad_cmd, "Malformed command");
+  puts("PASS IR-I08 standard mode rejected on all four admin commands");
   return 0;
 }

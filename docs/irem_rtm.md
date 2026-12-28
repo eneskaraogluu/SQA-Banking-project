@@ -19,13 +19,13 @@ The CSV records Exercised or Not exercised, Pass/Fail/Partial/Not run and the ev
 
 ## Delivery verification
 
-The [earlier Linux verification](evidence/enes/verify.log) exercised 89/90 rules.
-On 2026-12-26 the [full test run](evidence/eylul/fs-01.08/make-test.log)
-and its [system ledger](evidence/eylul/fs-01.08/case-results.csv) produced
-[90/90 passing rules](irem_rtm_results.csv). FS-01.08 now requires both
-EY-S01 (backup retained, exit 0) and EY-S02 (restore failed, exit 1).
-Their [CLI log](evidence/eylul/fs-01.08/cli.log) includes the actual messages.
-The test executable injects backup operation errors into the real save path.
-IR-S22 covers GR-03.04, IR-S23 covers GR-06.05 and EN-S01 covers GR-04.06.
-See the isolated evidence for [GR-06.05](evidence/irem/gr-06.05.txt) and
+The final clean Linux Docker verification reproduced
+**94/94 passing rules (100.00%)** (`docs/irem_rtm_results.csv` and
+`docs/evidence/final/traceability/rtm-results.csv`), covering all functional
+commands (`FR-01`–`FR-10`, including standard-mode rejection of `create`,
+`delete`, `disable`, and `changeplan` in `IR-S24` and `IR-I08`, and malformed
+login owner rejection in `IR-S25`), business rules (`GR-01`–`GR-06`), and
+file/persistence rules (`FS-01`–`FS-03`, including `EY-S01` and `EY-S02`).
+See the full 99-case ledger in `docs/evidence/final/test-cases.csv` and the
+isolated evidence for [GR-06.05](evidence/irem/gr-06.05.txt) and
 [GR-04.06](evidence/enes/gr-04.06.md).

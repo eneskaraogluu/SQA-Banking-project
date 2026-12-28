@@ -32,6 +32,7 @@ static void test_money_parser(void) {
   assert(parse("1") == 100);
   assert(parse("1.1") == 110);
   assert(parse("1.01") == 101);
+  assert(parse("999999999") > MAX_BAL);
   assert(parse("") < 0);
   assert(parse("1.") < 0);
   assert(parse("2.000") < 0);

@@ -380,5 +380,28 @@ check("IR-S23", standard + "paybill\n00001\nXX\nabc\nlogout\n",
       std_out + "Command> Account> Company> Amount> Malformed company\n" + logout,
       accounts, history, old=history)
 
+# FR-07.05, FR-08.04, FR-09.05: standard mode rejects delete, disable and changeplan at dispatch.
+check("IR-S24", standard + "delete\ndisable\nchangeplan\nlogout\n",
+      std_out + "Command> Rule admin only\n" * 3 + logout,
+      accounts, history, old=history)
+
+# FR-01.10 & Section 5.4 output coverage: malformed login owner and remaining CLI business-rule messages.
+check("IR-S25",
+      "login\nstandard\nAli,Veli\n"
+      "login\nadmin\n"
+      "transfer\n00001\nAhmet\n00003\n10\n"
+      "create\n00001\nAhmet\n10\n"
+      "changeplan\n00002\nMehmet\n"
+      "disable\n00003\nAyse\n"
+      "logout\n",
+      "Command> Mode> Owner> Malformed owner\n"
+      "Command> Mode> OK login\n"
+      "Command> Account> Owner> Target> Amount> Rule target\n"
+      "Command> Account> Owner> Amount> Rule reserved number\n"
+      "Command> Account> Owner> Rule already NP\n"
+      "Command> Account> Owner> Rule unavailable\n"
+      + logout,
+      accounts, history, old=history)
+
 if args.case and args.case not in results:
     cli.error(f"Unknown test case: {args.case}")
