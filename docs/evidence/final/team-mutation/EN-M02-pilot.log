@@ -1,0 +1,4 @@
+$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /scratch/docker_out/team-mutation/pilot-cases/EN-M02 --pdf-only
+PASS IR-A01
+
+exit=0

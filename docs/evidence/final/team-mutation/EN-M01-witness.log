@@ -1,0 +1,4 @@
+$ ./build/enes_check
+enes_check: tests/unit/enes_validation_session_test.c:44: test_session_limits: Assertion `!allowed(0, 1, 50000)' failed.
+
+exit=-6

@@ -1,0 +1,4 @@
+$ ./build/irem_unit
+irem_unit: tests/unit/irem_transaction_test.c:6: main: Assertion `fee(&a) == 5' failed.
+
+exit=-6

@@ -1,0 +1,6 @@
+Command> Mode> Owner> OK login
+Command> Account> Amount> Malformed account ID
+Command> Account> Amount> Rule source account unavailable
+Command> Account> Amount> Rule source or owner
+Command> Account> Amount> Rule positive amount
+Command> OK logout

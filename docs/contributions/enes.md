@@ -45,3 +45,11 @@ and SP fees against the same saved CSV files. The
 [isolated evidence](../evidence/enes/gr-04.06.md),
 [combined run](../evidence/enes/verify.log), and
 [mutation results](../../mutations/enes_results.md) record the executed checks.
+
+## Final additions, 28 December 2026
+
+I added `IR-I08` and `IR-S24`, which check that a standard user cannot run any
+administrative command, and `IR-S25`, which covers an invalid owner name at login
+and four error messages that no CLI test had shown before. The production code did
+not change. The [final run](../irem_rtm_results.csv) passed all 94 rules. İrem
+and Eylül reviewed these additions on the same day.

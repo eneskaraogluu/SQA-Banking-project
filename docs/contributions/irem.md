@@ -21,8 +21,9 @@ account and file modules and their tests.
   See the [mutation results](../../mutations/irem_results.md).
 - The [test plan](../irem_test_plan.md), [RTM](../irem_rtm.md) and
   [resulting() analysis](../analysis/irem_resulting.md) describe the tests,
-  acceptance oracles and code-level evidence. On current main, all 90 RTM
-  subrules passed.
+  acceptance oracles and code-level evidence. All 90 RTM
+  subrules passed at the time of this work. The registry later grew to 94 rules,
+  and all 94 pass in the [final run](../irem_rtm_results.csv).
 
 ## Individual contributions
 

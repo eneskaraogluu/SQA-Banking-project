@@ -1,0 +1,25 @@
+2026-12-26T16:16:10+00:00
+Linux 6.8.0-117-generic aarch64
+12.15
+12.2.0
+Python 3.12.16
+GNU bash, version 5.2.15(1)-release (aarch64-unknown-linux-gnu)
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+
+This is free software; you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+GNU Make 4.3
+Built for aarch64-unknown-linux-gnu
+Copyright (C) 1988-2020 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+251ae791fa9d006d6b2cf34d24b83d1abeaf54821ed03ce14c90a6c2dca9f12c  /input.zip
+Repository: https://github.com/eneskaraogluu/SQA-Banking-project
+Branch at checkout: main
+Tested source revision: c0ec0f5deb1466fbafcd49f1216cbce63358f620
+Source commit: Merge pull request #6 from eneskaraogluu/test/eylul-cli-save-outcomes
+Delivery additions: final documentation, evidence and reproducibility helpers.
+The original production source, C headers, fixtures, tests and Makefile are
+preserved from that revision. See docs/evidence/final/git-history.txt.

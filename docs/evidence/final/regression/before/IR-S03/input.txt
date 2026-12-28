@@ -1,0 +1,8 @@
+login
+standard
+Ahmet
+deposit
+00001
+1
+transfer
+00001

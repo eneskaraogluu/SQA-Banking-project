@@ -1,0 +1,7 @@
+login
+standard
+Ahmet
+delete
+disable
+changeplan
+logout

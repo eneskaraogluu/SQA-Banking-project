@@ -1,0 +1,10 @@
+$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /scratch/docker_out/team-mutation/pilot-cases/IR-M01 --pdf-only
+Traceback (most recent call last):
+  File "/tmp/tmpgx04tvna/IR-M01/tests/system/irem_cli_test.py", line 101, in <module>
+    check("IR-A01", (fixture / "input.txt").read_text(),
+  File "/tmp/tmpgx04tvna/IR-M01/tests/system/irem_cli_test.py", line 81, in check
+    assert actual == expected, (test, name, actual, expected)
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('IR-A01', 'accounts.csv', b'account_id,owner,status,balance,plan,transaction_count\n00001,Ahmet,A,1149.82,SP,3\n00002,Mehmet,A,400.00,NP,1\n00003,Ayse,D,50.00,SP,0\n', b'account_id,owner,status,balance,plan,transaction_count\n00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n00003,Ayse,D,50.00,SP,0\n')
+
+exit=1

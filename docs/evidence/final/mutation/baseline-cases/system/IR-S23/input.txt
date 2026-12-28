@@ -1,0 +1,8 @@
+login
+standard
+Ahmet
+paybill
+00001
+XX
+abc
+logout

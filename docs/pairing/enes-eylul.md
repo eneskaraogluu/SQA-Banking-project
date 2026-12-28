@@ -1,6 +1,7 @@
 # Enes and Eylül — Pair Programming Record (`PR #2` CRLF & `PR #6` `FS-01.08`)
 
 - **Date:** 2026-12-26
+- **Written up:** 2026-12-28
 - **Participants:** Enes Karaoğlu (**Driver**), Eylül Kalfa (**Navigator**)
 - **Scope:** Review of `PR #2` LF/CRLF CSV regression tests (`EY-F22`, `EY-F23`) and verification of `PR #6` (`FS-01.08` logout backup retention `EY-S01` and restore failure `EY-S02`).
 - **Linked PRs / Commits:** [PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2) (`8b86e23`), [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6) (`6ac129f`)

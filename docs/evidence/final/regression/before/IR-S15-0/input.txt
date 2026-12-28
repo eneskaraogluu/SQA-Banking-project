@@ -1,0 +1,7 @@
+login
+admin
+create
+00004
+
+0
+logout

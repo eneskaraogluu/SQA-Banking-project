@@ -1,0 +1,6 @@
+Command> Mode> Owner> OK login
+Command> Account> Amount> Malformed owner
+Command> Account> Amount> Malformed owner
+Command> Account> Target> Amount> Malformed owner
+Command> Account> Company> Amount> Malformed owner
+Command> OK logout

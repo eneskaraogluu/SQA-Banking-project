@@ -1,0 +1,4 @@
+Command> Mode> Owner> OK login
+Command> Account> Target> Amount> OK transfer
+Command> Account> Amount> OK withdrawal
+Command> OK logout

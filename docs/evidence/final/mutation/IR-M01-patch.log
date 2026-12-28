@@ -1,0 +1,3 @@
+$ git apply mutations/IR-M01.patch
+
+exit=0

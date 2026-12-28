@@ -1,0 +1,16 @@
+login
+standard
+Ahmet
+deposit
+12X45
+1
+deposit
+99999
+1
+deposit
+00002
+1
+deposit
+00001
+0
+logout

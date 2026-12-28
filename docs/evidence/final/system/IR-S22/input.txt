@@ -1,0 +1,11 @@
+login
+standard
+Ahmet
+transfer
+00001
+00002
+100
+withdrawal
+00002
+50
+logout

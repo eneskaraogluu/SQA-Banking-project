@@ -1,0 +1,10 @@
+mutant,compiled,pilot,expanded,expanded_witness,observed_difference
+EN-M01,True,killed,killed,EN-LIMIT,Accepted a withdrawal total of 50001 kurus.
+EN-M02,True,survived,killed,EN-LIMIT,Rejected a withdrawal total of exactly 50000 kurus.
+EN-M03,True,killed,killed,EN-LOGIN,Successful login failed to store the expected owner.
+EY-M01,True,survived,killed,EY-A06,Rejected the permitted maximum opening balance.
+EY-M02,True,survived,killed,EY-A08,Rejected disabling a live account.
+EY-M03,True,survived,killed,EY-A15,The transaction count did not increment after a valid change.
+IR-M01,True,killed,killed,IR-U01,SP fee changed from 5 to 6 kurus.
+IR-M02,True,survived,killed,IR-U03,Rejected a valid debit leaving exactly zero.
+IR-M03,True,killed,killed,IR-I01,Transfer did not credit the recipient.

@@ -1,6 +1,7 @@
 # Eylül and İrem — Pair Programming Record (`PR #4` `IR-S23` & Verification)
 
 - **Date:** 2026-12-27
+- **Written up:** 2026-12-28
 - **Participants:** Eylül Kalfa (**Driver**), İrem Su Köse (**Navigator**)
 - **Scope:** `GR-06.05` — Paybill error-priority verification (`IR-S23`) and cross-module regression check ahead of final packaging.
 - **Linked PRs / Commits:** [PR #4](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4) (`a0dc2de`), [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7) (`8c6f26b`)

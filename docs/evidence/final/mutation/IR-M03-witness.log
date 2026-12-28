@@ -1,0 +1,4 @@
+$ ./build/irem_integration
+irem_integration: tests/integration/irem_transaction_integration_test.c:31: main: Assertion `accounts[1].balance == 149895 && accounts[2].balance == 30100' failed.
+
+exit=-6

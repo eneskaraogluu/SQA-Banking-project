@@ -1,0 +1,5 @@
+Command> Mode> Owner> OK login
+Command> Rule admin only
+Command> Rule admin only
+Command> Rule admin only
+Command> OK logout

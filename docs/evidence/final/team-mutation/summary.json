@@ -1,0 +1,16 @@
+{
+  "baseline_pilot": "passed",
+  "baseline_expanded": "passed",
+  "valid": 9,
+  "equivalent": 0,
+  "pilot_killed": 4,
+  "expanded_killed": 9,
+  "original_source_sha256": {
+    "account.c": "f8713a58144a2b9ff19ec8b9e3ed4a2214d182c437fd01db337a4b4e59c2b12a",
+    "file_handler.c": "bcc0aa0b3118f29a2935ec080ac90d79e8191dda29a97cef2fa3616bf9122dca",
+    "main.c": "e0558aeeaad1178913874f520aa4246a94b11f9cfcc0cefd0a1a679b857e3155",
+    "session.c": "629827eff1d3232030fe5368cc15dca3c775952a743d59532e28f6e27b2b70d5",
+    "transaction.c": "7ccb5011f2f73b0f7cc8e9c46216d853032a271675985b8618a1add1cd14faf3",
+    "validation.c": "7c0db81944a76933eb4df7a343106b9141a77e5ddefd24c67db8d198e9e6b3aa"
+  }
+}

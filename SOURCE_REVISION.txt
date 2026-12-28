@@ -1,0 +1,9 @@
+Repository: https://github.com/eneskaraogluu/SQA-Banking-project
+Branch: main
+Tested source revision: 0b1c0f9a02fea24a364305a97e2fb653902bdc09
+Source commit: Add authorization and CLI output tests, update 94/94 RTM, and finalize reports
+Production C code, headers, tests, fixtures, Makefile and mutation patches match this revision.
+Documentation was updated after it: final report (md, html, pdf), test plan, task board,
+pairing and contribution notes, REPRODUCE.md and test-cases.csv.
+Delivery additions include scripts/delivery/ and execution evidence under docs/evidence/final/.
+See docs/evidence/final/git-history.txt for the main branch history up to this revision.
