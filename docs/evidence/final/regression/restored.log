@@ -1,4 +1,4 @@
-$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /tmp/b/build/final/regression/restored --withdrawal-cap 500
+$ /usr/bin/python3 tests/system/irem_cli_test.py build/bank /tmp/sqa-final/SQA-Banking-Submission/build/final/regression/restored --withdrawal-cap 500
 PASS IR-A01
 PASS IR-S01
 PASS IR-S02

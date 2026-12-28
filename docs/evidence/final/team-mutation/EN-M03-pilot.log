@@ -1,8 +1,15 @@
-$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /scratch/docker_out/team-mutation/pilot-cases/EN-M03 --pdf-only
+$ /usr/bin/python3 tests/system/irem_cli_test.py build/bank /tmp/sqa-final/SQA-Banking-Submission/build/final/team-mutation/pilot-cases/EN-M03 --pdf-only
 Traceback (most recent call last):
-  File "/tmp/tmpjhyt2t8e/EN-M03/tests/system/irem_cli_test.py", line 101, in <module>
+  File "/tmp/tmp5nsxbfxo/EN-M03/tests/system/irem_cli_test.py", line 101, in <module>
     check("IR-A01", (fixture / "input.txt").read_text(),
-  File "/tmp/tmpjhyt2t8e/EN-M03/tests/system/irem_cli_test.py", line 81, in check
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          (fixture / "expected-console.txt").read_text(),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          (fixture / "expected-accounts.csv").read_bytes(),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          (fixture / "expected-transactions.csv").read_bytes())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp5nsxbfxo/EN-M03/tests/system/irem_cli_test.py", line 81, in check
     assert actual == expected, (test, name, actual, expected)
            ^^^^^^^^^^^^^^^^^^
 AssertionError: ('IR-A01', 'accounts.csv', b'account_id,owner,status,balance,plan,transaction_count\n00001,Ahmet,A,1500.00,SP,0\n00002,Mehmet,A,300.00,NP,0\n00003,Ayse,D,50.00,SP,0\n', b'account_id,owner,status,balance,plan,transaction_count\n00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n00003,Ayse,D,50.00,SP,0\n')

@@ -1,7 +1,7 @@
 $ make test
 "build/enes_check"
 Enes validation/session tests passed.
-TEAM_CC="cc" CC="/tmp/tmpjhyt2t8e/IR-M01/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
+TEAM_CC="cc" CC="/tmp/tmp5nsxbfxo/IR-M01/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
 Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
 COMPILED: both Eylul test binaries
 PASS EY-A01 lookup existing
@@ -57,13 +57,16 @@ stdout=b'Command> Mode> Owner> OK login\nCommand> Account> Amount> OK deposit\nC
 stderr=b''
 exit=0
 Traceback (most recent call last):
-  File "/tmp/tmpjhyt2t8e/IR-M01/tests/system/eylul_cli_save_test.py", line 64, in <module>
+  File "/tmp/tmp5nsxbfxo/IR-M01/tests/system/eylul_cli_save_test.py", line 64, in <module>
     case(bank, data)
-  File "/tmp/tmpjhyt2t8e/IR-M01/tests/system/eylul_cli_save_test.py", line 41, in backup_retained
+    ~~~~^^^^^^^^^^^^
+  File "/tmp/tmp5nsxbfxo/IR-M01/tests/system/eylul_cli_save_test.py", line 41, in backup_retained
     logout(bank, data, b"OK logout (backup retained)", 0)
-  File "/tmp/tmpjhyt2t8e/IR-M01/tests/system/eylul_cli_save_test.py", line 35, in logout
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp5nsxbfxo/IR-M01/tests/system/eylul_cli_save_test.py", line 35, in logout
     expect("published accounts", (data / "accounts.csv").read_bytes(), UPDATED)
-  File "/tmp/tmpjhyt2t8e/IR-M01/tests/system/eylul_cli_save_test.py", line 21, in expect
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp5nsxbfxo/IR-M01/tests/system/eylul_cli_save_test.py", line 21, in expect
     raise AssertionError(f"{label}: expected {expected!r}, got {actual!r}")
 AssertionError: published accounts: expected b'account_id,owner,status,balance,plan,transaction_count\n00001,Ali,A,10.95,SP,1\n', got b'account_id,owner,status,balance,plan,transaction_count\n00001,Ali,A,10.94,SP,1\n'
 make: *** [Makefile:52: test-eylul-cli] Error 1

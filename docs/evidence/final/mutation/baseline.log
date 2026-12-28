@@ -1,12 +1,12 @@
-$ make test-irem CC=cc EVIDENCE=/tmp/b/build/final/mutation/baseline-cases
-make[1]: Entering directory '/tmp/tmpifq6sk0v/original'
+$ make test-irem CC=cc EVIDENCE=/tmp/sqa-final/SQA-Banking-Submission/build/final/mutation/baseline-cases
+make[1]: Entering directory '/tmp/tmpo2p3vxnq/original'
 mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c src/main.c -o "build/bank"
 mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/unit/irem_transaction_test.c -o "build/irem_unit"
 mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/integration/irem_transaction_integration_test.c -o "build/irem_integration"
-sh scripts/test_irem.sh "build" "/tmp/b/build/final/mutation/baseline-cases/system"
+sh scripts/test_irem.sh "build" "/tmp/sqa-final/SQA-Banking-Submission/build/final/mutation/baseline-cases/system"
 PASS IR-U01 SP fee
 PASS IR-U02 NP fee
 PASS IR-U03 debit lower boundary
@@ -62,6 +62,6 @@ PASS IR-S26
 PASS IR-S27
 PASS IR-S28
 PASS EN-S02
-make[1]: Leaving directory '/tmp/tmpifq6sk0v/original'
+make[1]: Leaving directory '/tmp/tmpo2p3vxnq/original'
 
 exit=0

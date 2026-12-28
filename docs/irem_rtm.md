@@ -19,7 +19,7 @@ The CSV records Exercised or Not exercised, Pass/Fail/Partial/Not run and the ev
 
 ## Delivery verification
 
-The final clean Linux Docker verification reproduced
+The final clean Linux verification reproduced
 **94/94 passing rules (100.00%)** (`docs/irem_rtm_results.csv` and
 `docs/evidence/final/traceability/rtm-results.csv`), covering all functional
 commands (`FR-01`–`FR-10`, including standard-mode rejection of `create`,

@@ -1,9 +1,9 @@
 $ make test-irem CC=cc
-make[1]: Entering directory '/tmp/tmpifq6sk0v/IR-M02'
+make[1]: Entering directory '/tmp/tmpo2p3vxnq/IR-M02'
 sh scripts/test_irem.sh "build" "build/evidence/system"
-make[1]: Leaving directory '/tmp/tmpifq6sk0v/IR-M02'
+make[1]: Leaving directory '/tmp/tmpo2p3vxnq/IR-M02'
 irem_unit: tests/unit/irem_transaction_test.c:12: main: Assertion `resulting(105, 100, 5, false) == 0' failed.
-Aborted (core dumped)
+Aborted
 make[1]: *** [Makefile:40: test-irem] Error 134
 
 exit=2
