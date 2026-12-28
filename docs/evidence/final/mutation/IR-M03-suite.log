@@ -1,14 +1,14 @@
 $ make test-irem CC=cc
-make[1]: Entering directory '/tmp/tmpifq6sk0v/IR-M03'
+make[1]: Entering directory '/tmp/tmpo2p3vxnq/IR-M03'
 sh scripts/test_irem.sh "build" "build/evidence/system"
 PASS IR-U01 SP fee
 PASS IR-U02 NP fee
 PASS IR-U03 debit lower boundary
 PASS IR-U04 deposit lower boundary
 PASS IR-U05 upper boundary and wide intermediate
-make[1]: Leaving directory '/tmp/tmpifq6sk0v/IR-M03'
+make[1]: Leaving directory '/tmp/tmpo2p3vxnq/IR-M03'
 irem_integration: tests/integration/irem_transaction_integration_test.c:31: main: Assertion `accounts[1].balance == 149895 && accounts[2].balance == 30100' failed.
-Aborted (core dumped)
+Aborted
 make[1]: *** [Makefile:40: test-irem] Error 134
 
 exit=2

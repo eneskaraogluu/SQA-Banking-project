@@ -1,7 +1,7 @@
 Module,Function,Line,AST kind,Decision,Outcome,Processes observed
 account.c,lookup,6,IfStmt,!id || !id_ok(id),true,1
-account.c,lookup,6,IfStmt,!id || !id_ok(id),false,25
-account.c,lookup,9,ConditionalOperator,(a->status == 'A' || a->status == 'D'),true,25
+account.c,lookup,6,IfStmt,!id || !id_ok(id),false,26
+account.c,lookup,9,ConditionalOperator,(a->status == 'A' || a->status == 'D'),true,26
 account.c,lookup,9,ConditionalOperator,(a->status == 'A' || a->status == 'D'),false,3
 account.c,manage,13,IfStmt,!r.cmd || !r.id || !r.owner || !id_ok(r.id) || !name_ok(r.owner),true,1
 account.c,manage,13,IfStmt,!r.cmd || !r.id || !r.owner || !id_ok(r.id) || !name_ok(r.owner),false,9
@@ -30,273 +30,273 @@ account.c,manage,40,IfStmt,"EQ(r.cmd, ""delete"")",false,3
 account.c,manage,42,IfStmt,"EQ(r.cmd, ""disable"")",true,2
 account.c,manage,42,IfStmt,"EQ(r.cmd, ""disable"")",false,3
 file_handler.c,utf8_locale,20,IfStmt,!locale,true,0
-file_handler.c,utf8_locale,20,IfStmt,!locale,false,39
+file_handler.c,utf8_locale,20,IfStmt,!locale,false,41
 file_handler.c,count_value,26,IfStmt,"!*s || strspn(s, ""0123456789"") != strlen(s)",true,1
-file_handler.c,count_value,26,IfStmt,"!*s || strspn(s, ""0123456789"") != strlen(s)",false,38
+file_handler.c,count_value,26,IfStmt,"!*s || strspn(s, ""0123456789"") != strlen(s)",false,40
 file_handler.c,count_value,31,IfStmt,errno || *end || value > INT_MAX,true,1
-file_handler.c,count_value,31,IfStmt,errno || *end || value > INT_MAX,false,38
-file_handler.c,decode_row,40,ForStmt,i < 6,true,38
-file_handler.c,decode_row,40,ForStmt,i < 6,false,38
-file_handler.c,decode_row,43,IfStmt,i == 5,true,38
-file_handler.c,decode_row,43,IfStmt,i == 5,false,38
+file_handler.c,count_value,31,IfStmt,errno || *end || value > INT_MAX,false,40
+file_handler.c,decode_row,40,ForStmt,i < 6,true,40
+file_handler.c,decode_row,40,ForStmt,i < 6,false,40
+file_handler.c,decode_row,43,IfStmt,i == 5,true,40
+file_handler.c,decode_row,43,IfStmt,i == 5,false,40
 file_handler.c,decode_row,44,IfStmt,comma,true,1
-file_handler.c,decode_row,44,IfStmt,comma,false,38
+file_handler.c,decode_row,44,IfStmt,comma,false,40
 file_handler.c,decode_row,47,IfStmt,!comma,true,1
-file_handler.c,decode_row,47,IfStmt,!comma,false,38
+file_handler.c,decode_row,47,IfStmt,!comma,false,40
 file_handler.c,decode_row,53,IfStmt,"!id_ok(fields[0]) || !name_ok(fields[1]) || (!EQ(fields[2], ""A"") && !EQ(fields[2], ""D"")) || (!EQ(fields[4], ""SP"") && !EQ(fields[4], ""NP""))",true,1
-file_handler.c,decode_row,53,IfStmt,"!id_ok(fields[0]) || !name_ok(fields[1]) || (!EQ(fields[2], ""A"") && !EQ(fields[2], ""D"")) || (!EQ(fields[4], ""SP"") && !EQ(fields[4], ""NP""))",false,38
+file_handler.c,decode_row,53,IfStmt,"!id_ok(fields[0]) || !name_ok(fields[1]) || (!EQ(fields[2], ""A"") && !EQ(fields[2], ""D"")) || (!EQ(fields[4], ""SP"") && !EQ(fields[4], ""NP""))",false,40
 file_handler.c,decode_row,58,IfStmt,"n < 4 || fields[3][n - 3] != '.' || strspn(fields[3], ""0123456789"") != n - 3 || strspn(fields[3] + n - 2, ""0123456789"") != 2",true,1
-file_handler.c,decode_row,58,IfStmt,"n < 4 || fields[3][n - 3] != '.' || strspn(fields[3], ""0123456789"") != n - 3 || strspn(fields[3] + n - 2, ""0123456789"") != 2",false,38
+file_handler.c,decode_row,58,IfStmt,"n < 4 || fields[3][n - 3] != '.' || strspn(fields[3], ""0123456789"") != n - 3 || strspn(fields[3] + n - 2, ""0123456789"") != 2",false,40
 file_handler.c,decode_row,63,IfStmt,"balance < 0 || balance > MAX_BAL || !count_value(fields[5], &count)",true,1
-file_handler.c,decode_row,63,IfStmt,"balance < 0 || balance > MAX_BAL || !count_value(fields[5], &count)",false,38
+file_handler.c,decode_row,63,IfStmt,"balance < 0 || balance > MAX_BAL || !count_value(fields[5], &count)",false,40
 file_handler.c,decode_row,66,IfStmt,a->status,true,1
-file_handler.c,decode_row,66,IfStmt,a->status,false,38
+file_handler.c,decode_row,66,IfStmt,a->status,false,40
 file_handler.c,read_account_line,77,IfStmt,length >= 2 && (*line)[length - 2] == '\r' && (*line)[length - 1] == '\n',true,1
-file_handler.c,read_account_line,77,IfStmt,length >= 2 && (*line)[length - 2] == '\r' && (*line)[length - 1] == '\n',false,39
+file_handler.c,read_account_line,77,IfStmt,length >= 2 && (*line)[length - 2] == '\r' && (*line)[length - 1] == '\n',false,41
 file_handler.c,load,88,IfStmt,!input,true,2
-file_handler.c,load,88,IfStmt,!input,false,39
+file_handler.c,load,88,IfStmt,!input,false,41
 file_handler.c,load,92,IfStmt,!next || !locale,true,0
-file_handler.c,load,92,IfStmt,!next || !locale,false,39
+file_handler.c,load,92,IfStmt,!next || !locale,false,41
 file_handler.c,load,94,IfStmt,locale,true,0
 file_handler.c,load,94,IfStmt,locale,false,0
 file_handler.c,load,100,IfStmt,!previous,true,0
-file_handler.c,load,100,IfStmt,!previous,false,39
-file_handler.c,load,111,WhileStmt,"ok && (length = read_account_line(&line, &capacity, input)) >= 0",true,38
-file_handler.c,load,111,WhileStmt,"ok && (length = read_account_line(&line, &capacity, input)) >= 0",false,39
+file_handler.c,load,100,IfStmt,!previous,false,41
+file_handler.c,load,111,WhileStmt,"ok && (length = read_account_line(&line, &capacity, input)) >= 0",true,40
+file_handler.c,load,111,WhileStmt,"ok && (length = read_account_line(&line, &capacity, input)) >= 0",false,41
 file_handler.c,load,112,IfStmt,"memchr(line, '\0', (size_t)length)",true,1
-file_handler.c,load,112,IfStmt,"memchr(line, '\0', (size_t)length)",false,38
-file_handler.c,load,116,IfStmt,length && line[length - 1] == '\n',true,38
+file_handler.c,load,112,IfStmt,"memchr(line, '\0', (size_t)length)",false,40
+file_handler.c,load,116,IfStmt,length && line[length - 1] == '\n',true,40
 file_handler.c,load,116,IfStmt,length && line[length - 1] == '\n',false,1
 file_handler.c,load,120,IfStmt,ferror(input) || !feof(input),true,2
-file_handler.c,load,120,IfStmt,ferror(input) || !feof(input),false,38
+file_handler.c,load,120,IfStmt,ferror(input) || !feof(input),false,40
 file_handler.c,load,122,IfStmt,fclose(input),true,0
-file_handler.c,load,122,IfStmt,fclose(input),false,39
-file_handler.c,load,127,IfStmt,ok,true,38
+file_handler.c,load,122,IfStmt,fclose(input),false,41
+file_handler.c,load,127,IfStmt,ok,true,40
 file_handler.c,load,127,IfStmt,ok,false,2
 file_handler.c,stage,137,IfStmt,fd < 0,true,0
-file_handler.c,stage,137,IfStmt,fd < 0,false,35
+file_handler.c,stage,137,IfStmt,fd < 0,false,37
 file_handler.c,stage,140,IfStmt,!stream,true,0
-file_handler.c,stage,140,IfStmt,!stream,false,35
+file_handler.c,stage,140,IfStmt,!stream,false,37
 file_handler.c,finish,148,IfStmt,fflush(stream) || ferror(stream),true,0
-file_handler.c,finish,148,IfStmt,fflush(stream) || ferror(stream),false,35
+file_handler.c,finish,148,IfStmt,fflush(stream) || ferror(stream),false,37
 file_handler.c,finish,150,IfStmt,ok && fsync(fileno(stream)),true,0
-file_handler.c,finish,150,IfStmt,ok && fsync(fileno(stream)),false,35
+file_handler.c,finish,150,IfStmt,ok && fsync(fileno(stream)),false,37
 file_handler.c,finish,152,IfStmt,fclose(stream),true,0
-file_handler.c,finish,152,IfStmt,fclose(stream),false,35
+file_handler.c,finish,152,IfStmt,fclose(stream),false,37
 file_handler.c,write_accounts,158,IfStmt,"fputs(ACCOUNT_HEADER, stream) == EOF",true,0
-file_handler.c,write_accounts,158,IfStmt,"fputs(ACCOUNT_HEADER, stream) == EOF",false,35
-file_handler.c,write_accounts,160,ForStmt,id <= 99999,true,35
-file_handler.c,write_accounts,160,ForStmt,id <= 99999,false,35
-file_handler.c,write_accounts,162,IfStmt,!a->status || a->status == 'X',true,35
-file_handler.c,write_accounts,162,IfStmt,!a->status || a->status == 'X',false,35
+file_handler.c,write_accounts,158,IfStmt,"fputs(ACCOUNT_HEADER, stream) == EOF",false,37
+file_handler.c,write_accounts,160,ForStmt,id <= 99999,true,37
+file_handler.c,write_accounts,160,ForStmt,id <= 99999,false,37
+file_handler.c,write_accounts,162,IfStmt,!a->status || a->status == 'X',true,37
+file_handler.c,write_accounts,162,IfStmt,!a->status || a->status == 'X',false,37
 file_handler.c,write_accounts,164,IfStmt,"(a->status != 'A' && a->status != 'D') || !memchr(a->owner, '\0', sizeof a->owner) || !name_ok(a->owner) || a->balance < 0 || a->balance > MAX_BAL || a->count < 0",true,0
-file_handler.c,write_accounts,164,IfStmt,"(a->status != 'A' && a->status != 'D') || !memchr(a->owner, '\0', sizeof a->owner) || !name_ok(a->owner) || a->balance < 0 || a->balance > MAX_BAL || a->count < 0",false,35
+file_handler.c,write_accounts,164,IfStmt,"(a->status != 'A' && a->status != 'D') || !memchr(a->owner, '\0', sizeof a->owner) || !name_ok(a->owner) || a->balance < 0 || a->balance > MAX_BAL || a->count < 0",false,37
 file_handler.c,write_accounts,168,IfStmt,"fprintf(stream, ""%05d,%s,%c,%d.%02d,%s,%d\n"", id, a->owner, a->status, a->balance / 100, a->balance % 100, a->np ? ""NP"" : ""SP"", a->count) < 0",true,0
-file_handler.c,write_accounts,168,IfStmt,"fprintf(stream, ""%05d,%s,%c,%d.%02d,%s,%d\n"", id, a->owner, a->status, a->balance / 100, a->balance % 100, a->np ? ""NP"" : ""SP"", a->count) < 0",false,35
-file_handler.c,write_accounts,170,ConditionalOperator,a->np,true,33
-file_handler.c,write_accounts,170,ConditionalOperator,a->np,false,35
+file_handler.c,write_accounts,168,IfStmt,"fprintf(stream, ""%05d,%s,%c,%d.%02d,%s,%d\n"", id, a->owner, a->status, a->balance / 100, a->balance % 100, a->np ? ""NP"" : ""SP"", a->count) < 0",false,37
+file_handler.c,write_accounts,170,ConditionalOperator,a->np,true,35
+file_handler.c,write_accounts,170,ConditionalOperator,a->np,false,37
 file_handler.c,write_events,177,IfStmt,"fputs(EVENT_HEADER, stream) == EOF",true,0
-file_handler.c,write_events,177,IfStmt,"fputs(EVENT_HEADER, stream) == EOF",false,35
-file_handler.c,write_events,179,ForStmt,event,true,24
-file_handler.c,write_events,179,ForStmt,event,false,35
+file_handler.c,write_events,177,IfStmt,"fputs(EVENT_HEADER, stream) == EOF",false,37
+file_handler.c,write_events,179,ForStmt,event,true,25
+file_handler.c,write_events,179,ForStmt,event,false,37
 file_handler.c,write_events,181,IfStmt,"!n || n == sizeof event->row || event->row[n - 1] != '\n' || memchr(event->row, '\n', n - 1) || memchr(event->row, '\r', n) || fputs(event->row, stream) == EOF",true,1
-file_handler.c,write_events,181,IfStmt,"!n || n == sizeof event->row || event->row[n - 1] != '\n' || memchr(event->row, '\n', n - 1) || memchr(event->row, '\r', n) || fputs(event->row, stream) == EOF",false,24
+file_handler.c,write_events,181,IfStmt,"!n || n == sizeof event->row || event->row[n - 1] != '\n' || memchr(event->row, '\n', n - 1) || memchr(event->row, '\r', n) || fputs(event->row, stream) == EOF",false,25
 file_handler.c,save,190,IfStmt,!loaded,true,1
-file_handler.c,save,190,IfStmt,!loaded,false,36
+file_handler.c,save,190,IfStmt,!loaded,false,38
 file_handler.c,save,193,IfStmt,"lstat(BACKUP, &info) == 0",true,2
-file_handler.c,save,193,IfStmt,"lstat(BACKUP, &info) == 0",false,35
+file_handler.c,save,193,IfStmt,"lstat(BACKUP, &info) == 0",false,37
 file_handler.c,save,195,IfStmt,"errno != ENOENT || lstat(ACCOUNTS, &info) || !S_ISREG(info.st_mode)",true,0
-file_handler.c,save,195,IfStmt,"errno != ENOENT || lstat(ACCOUNTS, &info) || !S_ISREG(info.st_mode)",false,35
+file_handler.c,save,195,IfStmt,"errno != ENOENT || lstat(ACCOUNTS, &info) || !S_ISREG(info.st_mode)",false,37
 file_handler.c,save,198,IfStmt,!locale,true,0
-file_handler.c,save,198,IfStmt,!locale,false,35
+file_handler.c,save,198,IfStmt,!locale,false,37
 file_handler.c,save,201,IfStmt,!previous,true,0
-file_handler.c,save,201,IfStmt,!previous,false,35
-file_handler.c,save,210,IfStmt,a,true,35
+file_handler.c,save,201,IfStmt,!previous,false,37
+file_handler.c,save,210,IfStmt,a,true,37
 file_handler.c,save,210,IfStmt,a,false,0
-file_handler.c,save,212,IfStmt,e,true,35
+file_handler.c,save,212,IfStmt,e,true,37
 file_handler.c,save,212,IfStmt,e,false,0
 file_handler.c,save,217,IfStmt,!ok,true,1
-file_handler.c,save,217,IfStmt,!ok,false,35
+file_handler.c,save,217,IfStmt,!ok,false,37
 file_handler.c,save,221,IfStmt,"link(ACCOUNTS, BACKUP)",true,0
-file_handler.c,save,221,IfStmt,"link(ACCOUNTS, BACKUP)",false,35
+file_handler.c,save,221,IfStmt,"link(ACCOUNTS, BACKUP)",false,37
 file_handler.c,save,222,ConditionalOperator,errno == EEXIST,true,0
 file_handler.c,save,222,ConditionalOperator,errno == EEXIST,false,0
 file_handler.c,save,225,IfStmt,"rename(account_stage, ACCOUNTS)",true,0
-file_handler.c,save,225,IfStmt,"rename(account_stage, ACCOUNTS)",false,35
+file_handler.c,save,225,IfStmt,"rename(account_stage, ACCOUNTS)",false,37
 file_handler.c,save,230,IfStmt,"rename(event_stage, HISTORY)",true,2
-file_handler.c,save,230,IfStmt,"rename(event_stage, HISTORY)",false,34
+file_handler.c,save,230,IfStmt,"rename(event_stage, HISTORY)",false,36
 file_handler.c,save,231,IfStmt,"rename(BACKUP, ACCOUNTS)",true,1
 file_handler.c,save,231,IfStmt,"rename(BACKUP, ACCOUNTS)",false,1
 file_handler.c,save,235,ConditionalOperator,unlink(BACKUP),true,1
-file_handler.c,save,235,ConditionalOperator,unlink(BACKUP),false,33
-file_handler.c,save,238,IfStmt,a,true,35
+file_handler.c,save,235,ConditionalOperator,unlink(BACKUP),false,35
+file_handler.c,save,238,IfStmt,a,true,37
 file_handler.c,save,238,IfStmt,a,false,0
-file_handler.c,save,240,IfStmt,e,true,35
+file_handler.c,save,240,IfStmt,e,true,37
 file_handler.c,save,240,IfStmt,e,false,0
 main.c,read_field,14,IfStmt,input->result != FIELD_OK,true,1
-main.c,read_field,14,IfStmt,input->result != FIELD_OK,false,40
+main.c,read_field,14,IfStmt,input->result != FIELD_OK,false,42
 main.c,read_field,19,IfStmt,n < 0,true,3
-main.c,read_field,19,IfStmt,n < 0,false,40
+main.c,read_field,19,IfStmt,n < 0,false,42
 main.c,read_field,20,ConditionalOperator,feof(stdin),true,3
 main.c,read_field,20,ConditionalOperator,feof(stdin),false,0
 main.c,read_field,23,IfStmt,"memchr(input->line, '\0', (size_t)n)",true,1
-main.c,read_field,23,IfStmt,"memchr(input->line, '\0', (size_t)n)",false,40
-main.c,read_field,25,IfStmt,n && input->line[n - 1] == '\n',true,40
+main.c,read_field,23,IfStmt,"memchr(input->line, '\0', (size_t)n)",false,42
+main.c,read_field,25,IfStmt,n && input->line[n - 1] == '\n',true,42
 main.c,read_field,25,IfStmt,n && input->line[n - 1] == '\n',false,1
 main.c,read_field,27,IfStmt,n && input->line[n - 1] == '\r',true,1
-main.c,read_field,27,IfStmt,n && input->line[n - 1] == '\r',false,39
+main.c,read_field,27,IfStmt,n && input->line[n - 1] == '\r',false,41
 main.c,copy_field,36,IfStmt,length >= size,true,1
-main.c,copy_field,36,IfStmt,length >= size,false,40
-main.c,report_save,44,CaseStmt,case SAVED,case,32
+main.c,copy_field,36,IfStmt,length >= size,false,42
+main.c,report_save,44,CaseStmt,case SAVED,case,34
 main.c,report_save,47,CaseStmt,case BACKUP_RETAINED,case,1
 main.c,report_save,50,CaseStmt,case BACKUP_BUSY,case,1
 main.c,report_save,53,CaseStmt,case RESTORE_FAILED,case,1
 main.c,report_save,56,CaseStmt,case SAVE_FAILED,case,0
 main.c,main,64,IfStmt,"!setlocale(LC_CTYPE, ""C.UTF-8"") && !setlocale(LC_CTYPE, ""en_US.UTF-8"")",true,0
-main.c,main,64,IfStmt,"!setlocale(LC_CTYPE, ""C.UTF-8"") && !setlocale(LC_CTYPE, ""en_US.UTF-8"")",false,40
+main.c,main,64,IfStmt,"!setlocale(LC_CTYPE, ""C.UTF-8"") && !setlocale(LC_CTYPE, ""en_US.UTF-8"")",false,42
 main.c,main,76,IfStmt,input.result != FIELD_OK,true,1
-main.c,main,76,IfStmt,input.result != FIELD_OK,false,40
-main.c,main,78,IfStmt,"EQ(cmd, ""login"")",true,40
-main.c,main,78,IfStmt,"EQ(cmd, ""login"")",false,37
+main.c,main,76,IfStmt,input.result != FIELD_OK,false,42
+main.c,main,78,IfStmt,"EQ(cmd, ""login"")",true,42
+main.c,main,78,IfStmt,"EQ(cmd, ""login"")",false,39
 main.c,main,79,IfStmt,active,true,1
-main.c,main,79,IfStmt,active,false,40
-main.c,main,85,IfStmt,"EQ(mode, ""standard"")",true,27
-main.c,main,85,IfStmt,"EQ(mode, ""standard"")",false,15
+main.c,main,79,IfStmt,active,false,42
+main.c,main,85,IfStmt,"EQ(mode, ""standard"")",true,28
+main.c,main,85,IfStmt,"EQ(mode, ""standard"")",false,16
 main.c,main,87,IfStmt,input.result != FIELD_OK,true,1
-main.c,main,87,IfStmt,input.result != FIELD_OK,false,39
+main.c,main,87,IfStmt,input.result != FIELD_OK,false,41
 main.c,main,89,IfStmt,"!EQ(mode, ""standard"") && !EQ(mode, ""admin"")",true,1
-main.c,main,89,IfStmt,"!EQ(mode, ""standard"") && !EQ(mode, ""admin"")",false,39
+main.c,main,89,IfStmt,"!EQ(mode, ""standard"") && !EQ(mode, ""admin"")",false,41
 main.c,main,93,IfStmt,"EQ(mode, ""standard"") && !name_ok(owner)",true,1
-main.c,main,93,IfStmt,"EQ(mode, ""standard"") && !name_ok(owner)",false,39
+main.c,main,93,IfStmt,"EQ(mode, ""standard"") && !name_ok(owner)",false,41
 main.c,main,97,IfStmt,!load(),true,2
-main.c,main,97,IfStmt,!load(),false,37
-main.c,main,101,IfStmt,"EQ(mode, ""admin"")",true,12
-main.c,main,101,IfStmt,"EQ(mode, ""admin"")",false,25
-main.c,main,107,ConditionalOperator,active,true,37
+main.c,main,97,IfStmt,!load(),false,39
+main.c,main,101,IfStmt,"EQ(mode, ""admin"")",true,13
+main.c,main,101,IfStmt,"EQ(mode, ""admin"")",false,26
+main.c,main,107,ConditionalOperator,active,true,39
 main.c,main,107,ConditionalOperator,active,false,1
 main.c,main,110,IfStmt,!active,true,2
-main.c,main,110,IfStmt,!active,false,37
-main.c,main,114,IfStmt,"EQ(cmd, ""logout"")",true,35
-main.c,main,114,IfStmt,"EQ(cmd, ""logout"")",false,33
+main.c,main,110,IfStmt,!active,false,39
+main.c,main,114,IfStmt,"EQ(cmd, ""logout"")",true,37
+main.c,main,114,IfStmt,"EQ(cmd, ""logout"")",false,35
 main.c,main,124,IfStmt,admin && !session.admin,true,2
-main.c,main,124,IfStmt,admin && !session.admin,false,32
+main.c,main,124,IfStmt,admin && !session.admin,false,34
 main.c,main,128,IfStmt,"!admin && !transfer && !bill && !EQ(cmd, ""deposit"") && !EQ(cmd, ""withdrawal"")",true,2
-main.c,main,128,IfStmt,"!admin && !transfer && !bill && !EQ(cmd, ""deposit"") && !EQ(cmd, ""withdrawal"")",false,30
-main.c,main,134,IfStmt,session.admin,true,10
-main.c,main,134,IfStmt,session.admin,false,20
+main.c,main,128,IfStmt,"!admin && !transfer && !bill && !EQ(cmd, ""deposit"") && !EQ(cmd, ""withdrawal"")",false,32
+main.c,main,134,IfStmt,session.admin,true,11
+main.c,main,134,IfStmt,session.admin,false,21
 main.c,main,136,IfStmt,transfer,true,5
-main.c,main,136,IfStmt,transfer,false,29
-main.c,main,138,IfStmt,bill,true,5
-main.c,main,138,IfStmt,bill,false,28
-main.c,main,140,ConditionalOperator,!admin || create,true,30
+main.c,main,136,IfStmt,transfer,false,31
+main.c,main,138,IfStmt,bill,true,7
+main.c,main,138,IfStmt,bill,false,29
+main.c,main,140,ConditionalOperator,!admin || create,true,32
 main.c,main,140,ConditionalOperator,!admin || create,false,3
 main.c,main,141,IfStmt,input.result != FIELD_OK,true,1
-main.c,main,141,IfStmt,input.result != FIELD_OK,false,30
+main.c,main,141,IfStmt,input.result != FIELD_OK,false,32
 main.c,main,145,IfStmt,!event,true,0
-main.c,main,145,IfStmt,!event,false,30
-main.c,main,151,IfStmt,error,true,14
-main.c,main,151,IfStmt,error,false,25
+main.c,main,145,IfStmt,!event,false,32
+main.c,main,151,IfStmt,error,true,15
+main.c,main,151,IfStmt,error,false,26
 main.c,main,160,IfStmt,input.result == FIELD_EOF,true,3
-main.c,main,160,IfStmt,input.result == FIELD_EOF,false,37
+main.c,main,160,IfStmt,input.result == FIELD_EOF,false,39
 main.c,main,163,IfStmt,input.result == FIELD_ERROR,true,0
-main.c,main,163,IfStmt,input.result == FIELD_ERROR,false,37
-main.c,main,167,WhileStmt,head,true,25
-main.c,main,167,WhileStmt,head,false,40
-session.c,login,3,ForStmt,i <= 99999,true,27
+main.c,main,163,IfStmt,input.result == FIELD_ERROR,false,39
+main.c,main,167,WhileStmt,head,true,26
+main.c,main,167,WhileStmt,head,false,42
+session.c,login,3,ForStmt,i <= 99999,true,28
 session.c,login,3,ForStmt,i <= 99999,false,2
-session.c,login,4,IfStmt,"accounts[i].status == 'A' && EQ(accounts[i].owner, owner)",true,27
+session.c,login,4,IfStmt,"accounts[i].status == 'A' && EQ(accounts[i].owner, owner)",true,28
 session.c,login,4,IfStmt,"accounts[i].status == 'A' && EQ(accounts[i].owner, owner)",false,2
 session.c,allowed,14,IfStmt,slot == 0,true,9
 session.c,allowed,14,IfStmt,slot == 0,false,7
 session.c,allowed,16,IfStmt,slot == 1,true,5
 session.c,allowed,16,IfStmt,slot == 1,false,5
 transaction.c,fee,3,ConditionalOperator,a->np,true,4
-transaction.c,fee,3,ConditionalOperator,a->np,false,22
+transaction.c,fee,3,ConditionalOperator,a->np,false,23
 transaction.c,resulting,7,IfStmt,deposit,true,11
-transaction.c,resulting,7,IfStmt,deposit,false,14
+transaction.c,resulting,7,IfStmt,deposit,false,15
 transaction.c,resulting,11,IfStmt,next < 0 || next > MAX_BAL,true,2
-transaction.c,resulting,11,IfStmt,next < 0 || next > MAX_BAL,false,22
+transaction.c,resulting,11,IfStmt,next < 0 || next > MAX_BAL,false,23
 transaction.c,bill_slot,22,IfStmt,!company,true,0
-transaction.c,bill_slot,22,IfStmt,!company,false,6
-transaction.c,bill_slot,24,IfStmt,"EQ(company, ""EC"")",true,5
-transaction.c,bill_slot,24,IfStmt,"EQ(company, ""EC"")",false,3
+transaction.c,bill_slot,22,IfStmt,!company,false,8
+transaction.c,bill_slot,24,IfStmt,"EQ(company, ""EC"")",true,7
+transaction.c,bill_slot,24,IfStmt,"EQ(company, ""EC"")",false,4
 transaction.c,bill_slot,26,IfStmt,"EQ(company, ""CQ"")",true,2
-transaction.c,bill_slot,26,IfStmt,"EQ(company, ""CQ"")",false,2
+transaction.c,bill_slot,26,IfStmt,"EQ(company, ""CQ"")",false,3
 transaction.c,bill_slot,28,IfStmt,"EQ(company, ""FI"")",true,1
-transaction.c,bill_slot,28,IfStmt,"EQ(company, ""FI"")",false,2
-transaction.c,format_event,37,IfStmt,has_amount,true,28
+transaction.c,bill_slot,28,IfStmt,"EQ(company, ""FI"")",false,3
+transaction.c,format_event,37,IfStmt,has_amount,true,29
 transaction.c,format_event,37,IfStmt,has_amount,false,3
 transaction.c,format_event,40,ConditionalOperator,transfer,true,5
-transaction.c,format_event,40,ConditionalOperator,transfer,false,27
+transaction.c,format_event,40,ConditionalOperator,transfer,false,28
 transaction.c,format_event,41,ConditionalOperator,create,true,6
-transaction.c,format_event,41,ConditionalOperator,create,false,24
-transaction.c,format_event,41,ConditionalOperator,bill,true,5
-transaction.c,format_event,41,ConditionalOperator,bill,false,27
+transaction.c,format_event,41,ConditionalOperator,create,false,25
+transaction.c,format_event,41,ConditionalOperator,bill,true,6
+transaction.c,format_event,41,ConditionalOperator,bill,false,28
 transaction.c,perform,46,IfStmt,!s || !e || !r.cmd,true,0
-transaction.c,perform,46,IfStmt,!s || !e || !r.cmd,false,31
+transaction.c,perform,46,IfStmt,!s || !e || !r.cmd,false,33
 transaction.c,perform,52,IfStmt,"!admin_command && !deposit && !transfer && !bill && !EQ(r.cmd, ""withdrawal"")",true,1
-transaction.c,perform,52,IfStmt,"!admin_command && !deposit && !transfer && !bill && !EQ(r.cmd, ""withdrawal"")",false,31
+transaction.c,perform,52,IfStmt,"!admin_command && !deposit && !transfer && !bill && !EQ(r.cmd, ""withdrawal"")",false,33
 transaction.c,perform,54,IfStmt,admin_command && !s->admin,true,1
-transaction.c,perform,54,IfStmt,admin_command && !s->admin,false,31
+transaction.c,perform,54,IfStmt,admin_command && !s->admin,false,33
 transaction.c,perform,57,IfStmt,!r.id || !id_ok(r.id) || (transfer && (!r.target || !id_ok(r.target))),true,2
-transaction.c,perform,57,IfStmt,!r.id || !id_ok(r.id) || (transfer && (!r.target || !id_ok(r.target))),false,31
-transaction.c,perform,59,ConditionalOperator,s->admin,true,11
-transaction.c,perform,59,ConditionalOperator,s->admin,false,21
+transaction.c,perform,57,IfStmt,!r.id || !id_ok(r.id) || (transfer && (!r.target || !id_ok(r.target))),false,33
+transaction.c,perform,59,ConditionalOperator,s->admin,true,12
+transaction.c,perform,59,ConditionalOperator,s->admin,false,22
 transaction.c,perform,60,IfStmt,!owner || !name_ok(owner),true,2
-transaction.c,perform,60,IfStmt,!owner || !name_ok(owner),false,29
+transaction.c,perform,60,IfStmt,!owner || !name_ok(owner),false,31
 transaction.c,perform,64,ConditionalOperator,transfer,true,5
-transaction.c,perform,64,ConditionalOperator,transfer,false,28
-transaction.c,perform,65,IfStmt,bill,true,6
-transaction.c,perform,65,IfStmt,bill,false,27
-transaction.c,perform,67,IfStmt,slot < 0,true,2
-transaction.c,perform,67,IfStmt,slot < 0,false,5
-transaction.c,perform,71,ConditionalOperator,has_amount && r.amount,true,28
+transaction.c,perform,64,ConditionalOperator,transfer,false,30
+transaction.c,perform,65,IfStmt,bill,true,8
+transaction.c,perform,65,IfStmt,bill,false,28
+transaction.c,perform,67,IfStmt,slot < 0,true,3
+transaction.c,perform,67,IfStmt,slot < 0,false,7
+transaction.c,perform,71,ConditionalOperator,has_amount && r.amount,true,30
 transaction.c,perform,71,ConditionalOperator,has_amount && r.amount,false,3
-transaction.c,perform,72,IfStmt,has_amount && amount < 0,true,3
-transaction.c,perform,72,IfStmt,has_amount && amount < 0,false,28
+transaction.c,perform,72,IfStmt,has_amount && amount < 0,true,4
+transaction.c,perform,72,IfStmt,has_amount && amount < 0,false,29
 transaction.c,perform,74,IfStmt,!admin_command && amount == 0,true,3
-transaction.c,perform,74,IfStmt,!admin_command && amount == 0,false,28
+transaction.c,perform,74,IfStmt,!admin_command && amount == 0,false,29
 transaction.c,perform,78,IfStmt,"!format_event(&candidate, r, create, transfer, bill, has_amount, amount)",true,0
-transaction.c,perform,78,IfStmt,"!format_event(&candidate, r, create, transfer, bill, has_amount, amount)",false,28
+transaction.c,perform,78,IfStmt,"!format_event(&candidate, r, create, transfer, bill, has_amount, amount)",false,29
 transaction.c,perform,80,IfStmt,admin_command,true,7
-transaction.c,perform,80,IfStmt,admin_command,false,24
+transaction.c,perform,80,IfStmt,admin_command,false,25
 transaction.c,perform,82,IfStmt,error,true,2
 transaction.c,perform,82,IfStmt,error,false,6
 transaction.c,perform,89,IfStmt,!source,true,2
-transaction.c,perform,89,IfStmt,!source,false,24
+transaction.c,perform,89,IfStmt,!source,false,25
 transaction.c,perform,91,IfStmt,"source->status != 'A' || source->fresh || !EQ(source->owner, owner)",true,3
-transaction.c,perform,91,IfStmt,"source->status != 'A' || source->fresh || !EQ(source->owner, owner)",false,22
+transaction.c,perform,91,IfStmt,"source->status != 'A' || source->fresh || !EQ(source->owner, owner)",false,23
 transaction.c,perform,93,ConditionalOperator,transfer,true,5
-transaction.c,perform,93,ConditionalOperator,transfer,false,20
+transaction.c,perform,93,ConditionalOperator,transfer,false,21
 transaction.c,perform,94,IfStmt,transfer && (!target || target == source || target->status != 'A' || target->fresh),true,2
-transaction.c,perform,94,IfStmt,transfer && (!target || target == source || target->status != 'A' || target->fresh),false,21
+transaction.c,perform,94,IfStmt,transfer && (!target || target == source || target->status != 'A' || target->fresh),false,22
 transaction.c,perform,99,IfStmt,"limited && (s->totals[slot] < 0 || amount > INT_MAX - s->totals[slot] || !allowed(slot, s->totals[slot], amount))",true,6
-transaction.c,perform,99,IfStmt,"limited && (s->totals[slot] < 0 || amount > INT_MAX - s->totals[slot] || !allowed(slot, s->totals[slot], amount))",false,21
+transaction.c,perform,99,IfStmt,"limited && (s->totals[slot] < 0 || amount > INT_MAX - s->totals[slot] || !allowed(slot, s->totals[slot], amount))",false,22
 transaction.c,perform,104,IfStmt,next < 0 || (target && (int64_t)target->balance + amount > MAX_BAL),true,3
-transaction.c,perform,104,IfStmt,next < 0 || (target && (int64_t)target->balance + amount > MAX_BAL),false,21
+transaction.c,perform,104,IfStmt,next < 0 || (target && (int64_t)target->balance + amount > MAX_BAL),false,22
 transaction.c,perform,106,IfStmt,source->count == INT_MAX || (target && target->count == INT_MAX),true,1
-transaction.c,perform,106,IfStmt,source->count == INT_MAX || (target && target->count == INT_MAX),false,21
+transaction.c,perform,106,IfStmt,source->count == INT_MAX || (target && target->count == INT_MAX),false,22
 transaction.c,perform,111,IfStmt,target,true,4
-transaction.c,perform,111,IfStmt,target,false,20
+transaction.c,perform,111,IfStmt,target,false,21
 transaction.c,perform,115,IfStmt,limited,true,11
-transaction.c,perform,115,IfStmt,limited,false,13
-validation.c,name_ok,9,WhileStmt,*s,true,41
-validation.c,name_ok,9,WhileStmt,*s,false,41
+transaction.c,perform,115,IfStmt,limited,false,14
+validation.c,name_ok,9,WhileStmt,*s,true,43
+validation.c,name_ok,9,WhileStmt,*s,false,43
 validation.c,name_ok,12,IfStmt,"k > 4 || ++n > 20 || wcschr(L"",\""\r\n\v\f\x85\x2028\x2029"", c)",true,5
-validation.c,name_ok,12,IfStmt,"k > 4 || ++n > 20 || wcschr(L"",\""\r\n\v\f\x85\x2028\x2029"", c)",false,41
-validation.c,name_ok,14,IfStmt,!iswspace(c),true,41
+validation.c,name_ok,12,IfStmt,"k > 4 || ++n > 20 || wcschr(L"",\""\r\n\v\f\x85\x2028\x2029"", c)",false,43
+validation.c,name_ok,14,IfStmt,!iswspace(c),true,43
 validation.c,name_ok,14,IfStmt,!iswspace(c),false,4
-validation.c,parse,24,IfStmt,!isdigit((unsigned char)*s),true,3
-validation.c,parse,24,IfStmt,!isdigit((unsigned char)*s),false,41
-validation.c,parse,27,WhileStmt,isdigit((unsigned char)*s),true,41
-validation.c,parse,27,WhileStmt,isdigit((unsigned char)*s),false,41
-validation.c,parse,29,IfStmt,v <= 100000,true,41
+validation.c,parse,24,IfStmt,!isdigit((unsigned char)*s),true,4
+validation.c,parse,24,IfStmt,!isdigit((unsigned char)*s),false,43
+validation.c,parse,27,WhileStmt,isdigit((unsigned char)*s),true,43
+validation.c,parse,27,WhileStmt,isdigit((unsigned char)*s),false,43
+validation.c,parse,29,IfStmt,v <= 100000,true,43
 validation.c,parse,29,IfStmt,v <= 100000,false,1
-validation.c,parse,34,IfStmt,*s == '.',true,40
+validation.c,parse,34,IfStmt,*s == '.',true,42
 validation.c,parse,34,IfStmt,*s == '.',false,20
 validation.c,parse,36,IfStmt,!isdigit((unsigned char)*s),true,2
-validation.c,parse,36,IfStmt,!isdigit((unsigned char)*s),false,40
-validation.c,parse,39,IfStmt,isdigit((unsigned char)*s),true,40
+validation.c,parse,36,IfStmt,!isdigit((unsigned char)*s),false,42
+validation.c,parse,39,IfStmt,isdigit((unsigned char)*s),true,42
 validation.c,parse,39,IfStmt,isdigit((unsigned char)*s),false,2
 validation.c,parse,42,ConditionalOperator,*s,true,5
-validation.c,parse,42,ConditionalOperator,*s,false,41
+validation.c,parse,42,ConditionalOperator,*s,false,43

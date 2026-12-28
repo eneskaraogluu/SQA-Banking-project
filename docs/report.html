@@ -23,7 +23,7 @@
   .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 16px 0; page-break-inside: avoid; }
   .cfg-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin: 0; background: #ffffff; }
   .cfg-card figcaption { font-size: 11.5px; margin-bottom: 6px; text-align: center; color: #1e293b; }
-section{break-inside:avoid} td{overflow-wrap:anywhere} pre{white-space:pre-wrap} @media print{body{padding:0} thead{display:table-header-group}}</style>
+</style>
 </head>
 <body>
 <h1>Banking System — SQA Final Report</h1>
@@ -129,6 +129,9 @@ all 103 test cases with their inputs, expected results, evidence and verdicts.</
   (<code>IR-S14</code>, <code>EY-F21</code>), CRLF input (<code>IR-S16</code>, <code>EY-F22</code>, <code>EY-F23</code>), overlong CLI
   commands and a final line without a trailing newline (<code>IR-S26</code>), and input that
   ends too early during login or mid-session (<code>IR-S03</code>, <code>IR-S20</code>, <code>IR-S27</code>).</li>
+<li><strong>Error order (§3.3):</strong> When a request breaks several rules, the README defines
+  which error comes first. <code>IR-S23</code> and <code>IR-S28</code> check that an invalid company is
+  reported before an invalid amount.</li>
 <li><strong>Outputs (§5.4):</strong> The CLI tests produce the success message of all ten commands
   and the <code>Malformed</code> and <code>Rule</code> errors. They also cover the incomplete session
   message and the file errors for a missing or bad accounts file, a busy backup and
@@ -142,7 +145,8 @@ all 103 test cases with their inputs, expected results, evidence and verdicts.</
 and both CSV files match the expected files byte for byte. Ahmet ends with
 1149.85 TL and count 3, Mehmet with 400.00 TL and count 1, and Ayse is unchanged.</p>
 <h2>3. Clean-Copy Runs and Demo</h2>
-<p>We repeated the full verification in Linux Docker containers without network access:</p>
+<p>We repeated the full verification on clean copies. The first two runs used Linux Docker
+containers without network access, and the last one used Ubuntu 24.04:</p>
 <table>
 <thead>
 <tr>
@@ -167,9 +171,9 @@ and both CSV files match the expected files byte for byte. Ahmet ends with
 </tr>
 <tr>
 <td>2026-12-28</td>
-<td>After adding <code>IR-I08</code>, <code>IR-S24</code>–<code>IR-S27</code></td>
-<td><a href="evidence/final/verify-101.log">verify-101.log</a></td>
-<td>Passed, 94/94 rules, 101 tests</td>
+<td>After PR #13, commit <code>39883b6</code></td>
+<td><a href="evidence/final/verify.log">verify.log</a></td>
+<td>Passed, 94/94 rules, 103 tests</td>
 </tr>
 </tbody>
 </table>
@@ -471,6 +475,11 @@ passed (<code>evidence/final/regression/</code>).</p>
 <td>Added automated CLI tests closing all three gaps. The code was correct.</td>
 <td><code>IR-S26</code>, <code>IR-S27</code></td>
 </tr>
+<tr>
+<td>Error order and admin limits each had only one CLI case</td>
+<td>Planned and added one more case for each. The code was correct.</td>
+<td><code>IR-S28</code>, <code>EN-S02</code></td>
+</tr>
 </tbody>
 </table>
 <h2>7. Limitations</h2>
@@ -481,13 +490,19 @@ passed (<code>evidence/final/regression/</code>).</p>
   with a UTF-8 byte order mark.</li>
 <li>The random tests cover deposits, withdrawals and bill payments, but not transfers.</li>
 <li><strong>Process timing (§1.2, §1.3, §5):</strong> The team agreed on the shared C interfaces
-  (<code>include/*.h</code>) and module boundaries before coding (<code>8789a6c</code>), but the written
-  test plan (<code>docs/irem_test_plan.md</code>) was committed during PR #3 and expanded to
-  all three members on 28 December rather than written in full prior to PR #1.</li>
+  (<code>include/*.h</code>) and module boundaries before coding (<code>8789a6c</code>). Enes and Eylül
+  committed their unit and file tests together with their modules on 23 and 24
+  December (<code>28ba951</code>, <code>ec5d938</code>). Before that, İrem had shared a prototype with its
+  own <a href="early_test_plan.md">test plan</a>. Our copies are dated 20 and 22 December. We
+  used it as a design reference but did not commit it until 28 December. The
+  <a href="early_plan_comparison.md">comparison</a> shows what we kept and changed. The plan for
+  the final project was committed with PR #3 on 25 December and expanded to all
+  three members on 28 December.</li>
 <li><strong>Review timing (§1.2):</strong> PR #2 and PR #6 were reviewed before merging; PR #4,
-  PR #5 and the tests added on 28 December were checked after they were already
-  on <code>main</code>. <code>IR-S26</code> and <code>IR-S27</code> were the last addition. They passed the full
-  test suite but have no separate review record.</li>
+  PR #5 and the tests <code>IR-I08</code> and <code>IR-S24</code>–<code>IR-S27</code> were already on <code>main</code> before
+  any check. <code>IR-S26</code> and <code>IR-S27</code> passed the full test suite but have no separate
+  review record. For the next three pull requests (#11 to #13) we reviewed first and
+  merged afterwards. This does not change the earlier timeline.</li>
 </ul>
 <h2>8. Teamwork (§1.2 and §8.2)</h2>
 <p>We used a <a href="team_board.md">Kanban board</a>, short-lived Git branches and pull requests,
@@ -495,7 +510,9 @@ and ran the tests before merging.</p>
 <ul>
 <li><strong>Reviews before merging:</strong> Enes reviewed
   <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504">PR #2</a> and
-  <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436">PR #6</a>.</li>
+  <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436">PR #6</a>.
+  Eylül approved the follow-up plan (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/11#pullrequestreview-6528173539">PR #11</a>), <code>IR-S28</code>
+  (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/12#pullrequestreview-6528266666">PR #12</a>) and <code>EN-S02</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/13#pullrequestreview-6528313223">PR #13</a>).</li>
 <li><strong>Checks after merging:</strong> <a href="reviews/eylul_pr4.md">PR #4</a> and
   <a href="reviews/irem_pr5.md">PR #5</a> each have a written technical check. İrem and Eylül
   also reviewed <code>IR-I08</code>, <code>IR-S24</code> and <code>IR-S25</code> before submission.</li>
@@ -536,7 +553,7 @@ and ran the tests before merging.</p>
 <tbody>
 <tr>
 <td><a href="contributions/enes.md">Enes Karaoğlu</a></td>
-<td>Validation and session modules with their tests, <code>EN-S01</code>, <code>EN-M01</code>–<code>EN-M03</code>, <code>IR-I08</code>, <code>IR-S24</code>–<code>IR-S27</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/1">PR #1</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/5">PR #5</a>)</td>
+<td>Validation and session modules with their tests, <code>EN-S01</code>, <code>EN-M01</code>–<code>EN-M03</code>, <code>IR-I08</code>, <code>IR-S24</code>–<code>IR-S28</code>, <code>EN-S02</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/1">PR #1</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/5">PR #5</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/11">PR #11</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/12">PR #12</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/13">PR #13</a>)</td>
 </tr>
 <tr>
 <td><a href="contributions/eylul.md">Eylül Kalfa</a></td>
@@ -544,9 +561,9 @@ and ran the tests before merging.</p>
 </tr>
 <tr>
 <td><a href="contributions/irem.md">İrem Su Köse</a></td>
-<td>Transaction and CLI modules, system and random tests, control and data flow analysis, RTM, <code>IR-M01</code>–<code>IR-M03</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/3">PR #3</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/4">PR #4</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/7">PR #7</a>)</td>
+<td>Early prototype and its test plan, transaction and CLI modules, system and random tests, control and data flow analysis, RTM, <code>IR-M01</code>–<code>IR-M03</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/3">PR #3</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/4">PR #4</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/7">PR #7</a>)</td>
 </tr>
 </tbody>
 </table>
-<section><h2>9. Corrective actions and review evidence</h2><p>The original written plan was incomplete when coding began. Checks for #4 and #5 followed their merges. The team prepared the follow-up plan and test drafts together, then merged the plan before integrating either test. Eylül Kalfa approved each revision below before merge on 28 December 2026. Times are UTC.</p><table><tr><th>Status</th><th>Scope</th><th>Reviewed</th><th>Approval</th><th>Merge</th></tr><tr><td>Done</td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/11">PR #11</a> · Test plan</td><td>b3e134d</td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/11#pullrequestreview-6528173539">09:06:14</a></td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/commit/a28aa5d">a28aa5d</a> · 09:08:41</td></tr><tr><td>Done</td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/12">PR #12</a> · IR-S28</td><td>aad20a7</td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/12#pullrequestreview-6528266666">09:14:31</a></td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/commit/cd79f06">cd79f06</a> · 09:15:42</td></tr><tr><td>Done</td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/13">PR #13</a> · EN-S02</td><td>4d412e4</td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/13#pullrequestreview-6528313223">09:18:59</a></td><td><a href="https://github.com/eneskaraogluu/SQA-Banking-project/commit/39883b6">39883b6</a> · 09:20:25</td></tr></table><p>IR-S28 holds the amount at abc and changes only the company from XX to EC. The error changes from Malformed company to Malformed amount. Neither CSV changes.</p><p>EN-S02 crosses the withdrawal and EC payment limits by 0.01 each. Four accepted transactions and four 0.05 fees reduce the balance from 6000.00 to 3499.78.</p><p>After merge 39883b6, make verify passed on Linux. The ledger contains 103 passing cases. All 94 rules passed, including GR-06.05 and GR-04.06. The sanitizer run also passed. Earlier coverage and team mutation figures describe the prior run.</p></section></body>
+</body>
 </html>

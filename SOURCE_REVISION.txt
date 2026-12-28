@@ -1,4 +1,9 @@
 Repository: https://github.com/eneskaraogluu/SQA-Banking-project
 Branch: main
 Tested source revision: 39883b61a8863a6f9f1ebc893e3f37a232ed4e7a
-Delivery copy includes updated reports, board, ledger and local verification evidence.
+Source commit: Merge pull request #13 from eneskaraogluu/test/admin-cumulative
+Production C code, headers, tests, fixtures, Makefile, mutation patches and scripts match this revision.
+The reports, test ledger, traceability results, task board, contribution notes and
+docs/evidence/final/ were updated after it from the run on this revision.
+docs/early_test_plan.md and docs/early_plan_comparison.md were added after it.
+See docs/evidence/final/git-history.txt for the main branch history up to this revision.

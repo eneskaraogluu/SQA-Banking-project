@@ -1,8 +1,8 @@
 Module,Function,Line,Column,AST kind,Mapped count,Source line
-account.c,lookup,6,3,IfStmt,258,if (!id || !id_ok(id))
+account.c,lookup,6,3,IfStmt,262,if (!id || !id_ok(id))
 account.c,lookup,7,5,ReturnStmt,6,return NULL;
-account.c,lookup,8,3,DeclStmt,252,Account *a = &accounts[atoi(id)];
-account.c,lookup,9,3,ReturnStmt,252,return (a->status == 'A' || a->status == 'D') ? a : NULL;
+account.c,lookup,8,3,DeclStmt,256,Account *a = &accounts[atoi(id)];
+account.c,lookup,9,3,ReturnStmt,256,return (a->status == 'A' || a->status == 'D') ? a : NULL;
 account.c,manage,13,3,IfStmt,68,if (!r.cmd || !r.id || !r.owner || !id_ok(r.id) || !name_ok(r.owner))
 account.c,manage,14,5,ReturnStmt,6,"return ""Malformed account or name"";"
 account.c,manage,15,3,DeclStmt,62,Account *a = &accounts[atoi(r.id)];
@@ -34,188 +34,188 @@ account.c,manage,43,5,BinaryOperator,4,a->status = 'D';
 account.c,manage,45,5,BinaryOperator,5,a->np = true;
 account.c,manage,46,3,UnaryOperator,16,a->count++;
 account.c,manage,47,3,ReturnStmt,16,return NULL;
-file_handler.c,utf8_locale,19,3,DeclStmt,131,"locale_t locale = newlocale(LC_CTYPE_MASK, ""C.UTF-8"", (locale_t)0);"
-file_handler.c,utf8_locale,20,3,IfStmt,131,if (!locale)
+file_handler.c,utf8_locale,19,3,DeclStmt,135,"locale_t locale = newlocale(LC_CTYPE_MASK, ""C.UTF-8"", (locale_t)0);"
+file_handler.c,utf8_locale,20,3,IfStmt,135,if (!locale)
 file_handler.c,utf8_locale,21,5,BinaryOperator,0,"locale = newlocale(LC_CTYPE_MASK, ""en_US.UTF-8"", (locale_t)0);"
-file_handler.c,utf8_locale,22,3,ReturnStmt,131,return locale;
-file_handler.c,count_value,26,3,IfStmt,140,"if (!*s || strspn(s, ""0123456789"") != strlen(s))"
+file_handler.c,utf8_locale,22,3,ReturnStmt,135,return locale;
+file_handler.c,count_value,26,3,IfStmt,146,"if (!*s || strspn(s, ""0123456789"") != strlen(s))"
 file_handler.c,count_value,27,5,ReturnStmt,6,return false;
-file_handler.c,count_value,28,3,BinaryOperator,140,errno = 0;
-file_handler.c,count_value,30,3,DeclStmt,134,"long value = strtol(s, &end, 10);"
-file_handler.c,count_value,31,3,IfStmt,134,if (errno || *end || value > INT_MAX)
+file_handler.c,count_value,28,3,BinaryOperator,146,errno = 0;
+file_handler.c,count_value,30,3,DeclStmt,140,"long value = strtol(s, &end, 10);"
+file_handler.c,count_value,31,3,IfStmt,140,if (errno || *end || value > INT_MAX)
 file_handler.c,count_value,32,5,ReturnStmt,2,return false;
-file_handler.c,count_value,33,3,BinaryOperator,132,*result = (int)value;
-file_handler.c,count_value,34,3,ReturnStmt,132,return true;
-file_handler.c,decode_row,39,3,DeclStmt,159,char *cursor = line;
-file_handler.c,decode_row,40,3,ForStmt,159,for (int i = 0; i < 6; i++) {
-file_handler.c,decode_row,41,5,BinaryOperator,953,fields[i] = cursor;
-file_handler.c,decode_row,42,5,DeclStmt,953,"char *comma = strchr(cursor, ',');"
-file_handler.c,decode_row,43,5,IfStmt,953,if (i == 5) {
-file_handler.c,decode_row,44,7,IfStmt,158,if (comma)
+file_handler.c,count_value,33,3,BinaryOperator,138,*result = (int)value;
+file_handler.c,count_value,34,3,ReturnStmt,138,return true;
+file_handler.c,decode_row,39,3,DeclStmt,165,char *cursor = line;
+file_handler.c,decode_row,40,3,ForStmt,165,for (int i = 0; i < 6; i++) {
+file_handler.c,decode_row,41,5,BinaryOperator,989,fields[i] = cursor;
+file_handler.c,decode_row,42,5,DeclStmt,989,"char *comma = strchr(cursor, ',');"
+file_handler.c,decode_row,43,5,IfStmt,989,if (i == 5) {
+file_handler.c,decode_row,44,7,IfStmt,164,if (comma)
 file_handler.c,decode_row,45,9,ReturnStmt,1,return false;
-file_handler.c,decode_row,47,7,IfStmt,795,if (!comma)
+file_handler.c,decode_row,47,7,IfStmt,825,if (!comma)
 file_handler.c,decode_row,48,9,ReturnStmt,1,return false;
-file_handler.c,decode_row,49,7,BinaryOperator,794,*comma = '\0';
-file_handler.c,decode_row,50,7,BinaryOperator,794,cursor = comma + 1;
-file_handler.c,decode_row,53,3,IfStmt,157,if (!id_ok(fields[0]) || !name_ok(fields[1]) ||
+file_handler.c,decode_row,49,7,BinaryOperator,824,*comma = '\0';
+file_handler.c,decode_row,50,7,BinaryOperator,824,cursor = comma + 1;
+file_handler.c,decode_row,53,3,IfStmt,163,if (!id_ok(fields[0]) || !name_ok(fields[1]) ||
 file_handler.c,decode_row,56,5,ReturnStmt,10,return false;
-file_handler.c,decode_row,57,3,DeclStmt,147,size_t n = strlen(fields[3]);
-file_handler.c,decode_row,58,3,IfStmt,147,if (n < 4 || fields[3][n - 3] != '.' ||
+file_handler.c,decode_row,57,3,DeclStmt,153,size_t n = strlen(fields[3]);
+file_handler.c,decode_row,58,3,IfStmt,153,if (n < 4 || fields[3][n - 3] != '.' ||
 file_handler.c,decode_row,61,5,ReturnStmt,6,return false;
-file_handler.c,decode_row,62,3,DeclStmt,141,"int balance = parse(fields[3]), count;"
-file_handler.c,decode_row,63,3,IfStmt,141,"if (balance < 0 || balance > MAX_BAL || !count_value(fields[5], &count))"
+file_handler.c,decode_row,62,3,DeclStmt,147,"int balance = parse(fields[3]), count;"
+file_handler.c,decode_row,63,3,IfStmt,147,"if (balance < 0 || balance > MAX_BAL || !count_value(fields[5], &count))"
 file_handler.c,decode_row,64,5,ReturnStmt,9,return false;
-file_handler.c,decode_row,65,3,DeclStmt,132,Account *a = &next[atoi(fields[0])];
-file_handler.c,decode_row,66,3,IfStmt,132,if (a->status)
+file_handler.c,decode_row,65,3,DeclStmt,138,Account *a = &next[atoi(fields[0])];
+file_handler.c,decode_row,66,3,IfStmt,138,if (a->status)
 file_handler.c,decode_row,67,5,ReturnStmt,1,return false;
-file_handler.c,decode_row,68,3,BinaryOperator,131,"*a = (Account){.status = fields[2][0], .balance = balance,"
-file_handler.c,decode_row,70,3,CallExpr,131,"strcpy(a->owner, fields[1]);"
-file_handler.c,decode_row,71,3,ReturnStmt,131,return true;
-file_handler.c,read_account_line,76,3,DeclStmt,301,"ssize_t length = getline(line, capacity, input);"
-file_handler.c,read_account_line,77,3,IfStmt,301,if (length >= 2 && (*line)[length - 2] == '\r' &&
+file_handler.c,decode_row,68,3,BinaryOperator,137,"*a = (Account){.status = fields[2][0], .balance = balance,"
+file_handler.c,decode_row,70,3,CallExpr,137,"strcpy(a->owner, fields[1]);"
+file_handler.c,decode_row,71,3,ReturnStmt,137,return true;
+file_handler.c,read_account_line,76,3,DeclStmt,311,"ssize_t length = getline(line, capacity, input);"
+file_handler.c,read_account_line,77,3,IfStmt,311,if (length >= 2 && (*line)[length - 2] == '\r' &&
 file_handler.c,read_account_line,79,5,BinaryOperator,7,(*line)[length - 2] = '\n';
 file_handler.c,read_account_line,80,5,BinaryOperator,7,(*line)[--length] = '\0';
-file_handler.c,read_account_line,82,3,ReturnStmt,301,return length;
-file_handler.c,load,86,3,BinaryOperator,90,loaded = false;
-file_handler.c,load,87,3,DeclStmt,90,"FILE *input = fopen(ACCOUNTS, ""rb"");"
-file_handler.c,load,88,3,IfStmt,90,if (!input)
+file_handler.c,read_account_line,82,3,ReturnStmt,311,return length;
+file_handler.c,load,86,3,BinaryOperator,92,loaded = false;
+file_handler.c,load,87,3,DeclStmt,92,"FILE *input = fopen(ACCOUNTS, ""rb"");"
+file_handler.c,load,88,3,IfStmt,92,if (!input)
 file_handler.c,load,89,5,ReturnStmt,2,return false;
-file_handler.c,load,90,3,DeclStmt,88,"Account *next = calloc(100000, sizeof *next);"
-file_handler.c,load,91,3,DeclStmt,88,locale_t locale = utf8_locale();
-file_handler.c,load,92,3,IfStmt,88,if (!next || !locale) {
+file_handler.c,load,90,3,DeclStmt,90,"Account *next = calloc(100000, sizeof *next);"
+file_handler.c,load,91,3,DeclStmt,90,locale_t locale = utf8_locale();
+file_handler.c,load,92,3,IfStmt,90,if (!next || !locale) {
 file_handler.c,load,93,5,CallExpr,0,free(next);
 file_handler.c,load,94,5,IfStmt,0,if (locale)
 file_handler.c,load,95,7,CallExpr,0,freelocale(locale);
 file_handler.c,load,96,5,CallExpr,0,fclose(input);
 file_handler.c,load,97,5,ReturnStmt,0,return false;
-file_handler.c,load,99,3,DeclStmt,88,locale_t previous = uselocale(locale);
-file_handler.c,load,100,3,IfStmt,88,if (!previous) {
+file_handler.c,load,99,3,DeclStmt,90,locale_t previous = uselocale(locale);
+file_handler.c,load,100,3,IfStmt,90,if (!previous) {
 file_handler.c,load,101,5,CallExpr,0,free(next);
 file_handler.c,load,102,5,CallExpr,0,freelocale(locale);
 file_handler.c,load,103,5,CallExpr,0,fclose(input);
 file_handler.c,load,104,5,ReturnStmt,0,return false;
-file_handler.c,load,106,3,DeclStmt,88,char *line = NULL;
-file_handler.c,load,107,3,DeclStmt,88,size_t capacity = 0;
-file_handler.c,load,108,3,DeclStmt,88,"ssize_t length = read_account_line(&line, &capacity, input);"
-file_handler.c,load,109,3,DeclStmt,88,bool ok = length == (ssize_t)strlen(ACCOUNT_HEADER) &&
-file_handler.c,load,111,3,WhileStmt,88,"while (ok && (length = read_account_line(&line, &capacity, input)) >= 0) {"
-file_handler.c,load,112,5,IfStmt,160,"if (memchr(line, '\0', (size_t)length)) {"
+file_handler.c,load,106,3,DeclStmt,90,char *line = NULL;
+file_handler.c,load,107,3,DeclStmt,90,size_t capacity = 0;
+file_handler.c,load,108,3,DeclStmt,90,"ssize_t length = read_account_line(&line, &capacity, input);"
+file_handler.c,load,109,3,DeclStmt,90,bool ok = length == (ssize_t)strlen(ACCOUNT_HEADER) &&
+file_handler.c,load,111,3,WhileStmt,90,"while (ok && (length = read_account_line(&line, &capacity, input)) >= 0) {"
+file_handler.c,load,112,5,IfStmt,166,"if (memchr(line, '\0', (size_t)length)) {"
 file_handler.c,load,113,7,BinaryOperator,1,ok = false;
 file_handler.c,load,114,7,BreakStmt,1,break;
-file_handler.c,load,116,5,IfStmt,159,if (length && line[length - 1] == '\n')
-file_handler.c,load,117,7,BinaryOperator,157,line[--length] = '\0';
-file_handler.c,load,118,5,BinaryOperator,159,"ok = decode_row(line, next);"
-file_handler.c,load,120,3,IfStmt,88,if (ferror(input) || !feof(input))
+file_handler.c,load,116,5,IfStmt,165,if (length && line[length - 1] == '\n')
+file_handler.c,load,117,7,BinaryOperator,163,line[--length] = '\0';
+file_handler.c,load,118,5,BinaryOperator,165,"ok = decode_row(line, next);"
+file_handler.c,load,120,3,IfStmt,90,if (ferror(input) || !feof(input))
 file_handler.c,load,121,5,BinaryOperator,32,ok = false;
-file_handler.c,load,122,3,IfStmt,88,if (fclose(input))
+file_handler.c,load,122,3,IfStmt,90,if (fclose(input))
 file_handler.c,load,123,5,BinaryOperator,0,ok = false;
-file_handler.c,load,124,3,CallExpr,88,uselocale(previous);
-file_handler.c,load,125,3,CallExpr,88,freelocale(locale);
-file_handler.c,load,126,3,CallExpr,88,free(line);
-file_handler.c,load,127,3,IfStmt,88,if (ok) {
-file_handler.c,load,128,5,CallExpr,53,"memcpy(accounts, next, sizeof accounts);"
-file_handler.c,load,129,5,BinaryOperator,53,loaded = true;
-file_handler.c,load,131,3,CallExpr,88,free(next);
-file_handler.c,load,132,3,ReturnStmt,88,return ok;
-file_handler.c,stage,136,3,DeclStmt,86,int fd = mkstemp(path); /* Exclusive creation in the destination directory. */
-file_handler.c,stage,137,3,IfStmt,86,if (fd < 0)
+file_handler.c,load,124,3,CallExpr,90,uselocale(previous);
+file_handler.c,load,125,3,CallExpr,90,freelocale(locale);
+file_handler.c,load,126,3,CallExpr,90,free(line);
+file_handler.c,load,127,3,IfStmt,90,if (ok) {
+file_handler.c,load,128,5,CallExpr,55,"memcpy(accounts, next, sizeof accounts);"
+file_handler.c,load,129,5,BinaryOperator,55,loaded = true;
+file_handler.c,load,131,3,CallExpr,90,free(next);
+file_handler.c,load,132,3,ReturnStmt,90,return ok;
+file_handler.c,stage,136,3,DeclStmt,90,int fd = mkstemp(path); /* Exclusive creation in the destination directory. */
+file_handler.c,stage,137,3,IfStmt,90,if (fd < 0)
 file_handler.c,stage,138,5,ReturnStmt,0,return NULL;
-file_handler.c,stage,139,3,DeclStmt,86,"FILE *stream = fdopen(fd, ""w"");"
-file_handler.c,stage,140,3,IfStmt,86,if (!stream) {
+file_handler.c,stage,139,3,DeclStmt,90,"FILE *stream = fdopen(fd, ""w"");"
+file_handler.c,stage,140,3,IfStmt,90,if (!stream) {
 file_handler.c,stage,141,5,CallExpr,0,close(fd);
 file_handler.c,stage,142,5,CallExpr,0,unlink(path);
-file_handler.c,stage,144,3,ReturnStmt,86,return stream;
-file_handler.c,finish,148,3,IfStmt,86,if (fflush(stream) || ferror(stream))
+file_handler.c,stage,144,3,ReturnStmt,90,return stream;
+file_handler.c,finish,148,3,IfStmt,90,if (fflush(stream) || ferror(stream))
 file_handler.c,finish,149,5,BinaryOperator,0,ok = false;
-file_handler.c,finish,150,3,IfStmt,86,if (ok && fsync(fileno(stream)))
+file_handler.c,finish,150,3,IfStmt,90,if (ok && fsync(fileno(stream)))
 file_handler.c,finish,151,5,BinaryOperator,0,ok = false;
-file_handler.c,finish,152,3,IfStmt,86,if (fclose(stream))
+file_handler.c,finish,152,3,IfStmt,90,if (fclose(stream))
 file_handler.c,finish,153,5,BinaryOperator,0,ok = false;
-file_handler.c,finish,154,3,ReturnStmt,86,return ok;
-file_handler.c,write_accounts,158,3,IfStmt,43,"if (fputs(ACCOUNT_HEADER, stream) == EOF)"
+file_handler.c,finish,154,3,ReturnStmt,90,return ok;
+file_handler.c,write_accounts,158,3,IfStmt,45,"if (fputs(ACCOUNT_HEADER, stream) == EOF)"
 file_handler.c,write_accounts,159,5,ReturnStmt,0,return false;
-file_handler.c,write_accounts,160,3,ForStmt,43,for (int id = 1; id <= 99999; id++) {
-file_handler.c,write_accounts,161,5,DeclStmt,4299957,const Account *a = &accounts[id];
-file_handler.c,write_accounts,162,5,IfStmt,4299957,if (!a->status || a->status == 'X')
-file_handler.c,write_accounts,163,7,ContinueStmt,4299845,continue;
-file_handler.c,write_accounts,164,5,IfStmt,112,if ((a->status != 'A' && a->status != 'D') ||
+file_handler.c,write_accounts,160,3,ForStmt,45,for (int id = 1; id <= 99999; id++) {
+file_handler.c,write_accounts,161,5,DeclStmt,4499955,const Account *a = &accounts[id];
+file_handler.c,write_accounts,162,5,IfStmt,4499955,if (!a->status || a->status == 'X')
+file_handler.c,write_accounts,163,7,ContinueStmt,4499837,continue;
+file_handler.c,write_accounts,164,5,IfStmt,118,if ((a->status != 'A' && a->status != 'D') ||
 file_handler.c,write_accounts,167,7,ReturnStmt,0,return false;
-file_handler.c,write_accounts,168,5,IfStmt,112,"if (fprintf(stream, ""%05d,%s,%c,%d.%02d,%s,%d\n"", id, a->owner,"
+file_handler.c,write_accounts,168,5,IfStmt,118,"if (fprintf(stream, ""%05d,%s,%c,%d.%02d,%s,%d\n"", id, a->owner,"
 file_handler.c,write_accounts,171,7,ReturnStmt,0,return false;
-file_handler.c,write_accounts,173,3,ReturnStmt,43,return true;
-file_handler.c,write_events,177,3,IfStmt,43,"if (fputs(EVENT_HEADER, stream) == EOF)"
+file_handler.c,write_accounts,173,3,ReturnStmt,45,return true;
+file_handler.c,write_events,177,3,IfStmt,45,"if (fputs(EVENT_HEADER, stream) == EOF)"
 file_handler.c,write_events,178,5,ReturnStmt,0,return false;
-file_handler.c,write_events,179,3,ForStmt,43,for (const Event *event = head; event; event = event->next) {
-file_handler.c,write_events,180,5,DeclStmt,172,"size_t n = strnlen(event->row, sizeof event->row);"
-file_handler.c,write_events,181,5,IfStmt,172,if (!n || n == sizeof event->row || event->row[n - 1] != '\n' ||
+file_handler.c,write_events,179,3,ForStmt,45,for (const Event *event = head; event; event = event->next) {
+file_handler.c,write_events,180,5,DeclStmt,176,"size_t n = strnlen(event->row, sizeof event->row);"
+file_handler.c,write_events,181,5,IfStmt,176,if (!n || n == sizeof event->row || event->row[n - 1] != '\n' ||
 file_handler.c,write_events,184,7,ReturnStmt,1,return false;
-file_handler.c,write_events,186,3,ReturnStmt,42,return true;
-file_handler.c,save,190,3,IfStmt,81,if (!loaded)
+file_handler.c,write_events,186,3,ReturnStmt,44,return true;
+file_handler.c,save,190,3,IfStmt,83,if (!loaded)
 file_handler.c,save,191,5,ReturnStmt,35,return SAVE_FAILED;
-file_handler.c,save,193,3,IfStmt,46,"if (lstat(BACKUP, &info) == 0)"
+file_handler.c,save,193,3,IfStmt,48,"if (lstat(BACKUP, &info) == 0)"
 file_handler.c,save,194,5,ReturnStmt,3,return BACKUP_BUSY;
-file_handler.c,save,195,3,IfStmt,43,"if (errno != ENOENT || lstat(ACCOUNTS, &info) || !S_ISREG(info.st_mode))"
+file_handler.c,save,195,3,IfStmt,45,"if (errno != ENOENT || lstat(ACCOUNTS, &info) || !S_ISREG(info.st_mode))"
 file_handler.c,save,196,5,ReturnStmt,0,return SAVE_FAILED;
-file_handler.c,save,197,3,DeclStmt,43,locale_t locale = utf8_locale();
-file_handler.c,save,198,3,IfStmt,43,if (!locale)
+file_handler.c,save,197,3,DeclStmt,45,locale_t locale = utf8_locale();
+file_handler.c,save,198,3,IfStmt,45,if (!locale)
 file_handler.c,save,199,5,ReturnStmt,0,return SAVE_FAILED;
-file_handler.c,save,200,3,DeclStmt,43,locale_t previous = uselocale(locale);
-file_handler.c,save,201,3,IfStmt,43,if (!previous) {
+file_handler.c,save,200,3,DeclStmt,45,locale_t previous = uselocale(locale);
+file_handler.c,save,201,3,IfStmt,45,if (!previous) {
 file_handler.c,save,202,5,CallExpr,0,freelocale(locale);
 file_handler.c,save,203,5,ReturnStmt,0,return SAVE_FAILED;
-file_handler.c,save,205,3,DeclStmt,43,"char account_stage[] = ACCOUNTS "".tmp.XXXXXX"";"
-file_handler.c,save,206,3,DeclStmt,43,"char event_stage[] = HISTORY "".tmp.XXXXXX"";"
-file_handler.c,save,207,3,DeclStmt,43,FILE *a = stage(account_stage);
-file_handler.c,save,208,3,DeclStmt,43,FILE *e = stage(event_stage);
-file_handler.c,save,209,3,DeclStmt,43,bool ok = a && e;
-file_handler.c,save,210,3,IfStmt,43,if (a)
-file_handler.c,save,211,5,BinaryOperator,43,"ok = finish(a, ok && write_accounts(a)) && ok;"
-file_handler.c,save,212,3,IfStmt,43,if (e)
-file_handler.c,save,213,5,BinaryOperator,43,"ok = finish(e, ok && write_events(e, head)) && ok;"
-file_handler.c,save,214,3,CallExpr,43,uselocale(previous);
-file_handler.c,save,215,3,CallExpr,43,freelocale(locale);
-file_handler.c,save,216,3,DeclStmt,43,SaveResult result = SAVE_FAILED;
-file_handler.c,save,217,3,IfStmt,43,if (!ok)
+file_handler.c,save,205,3,DeclStmt,45,"char account_stage[] = ACCOUNTS "".tmp.XXXXXX"";"
+file_handler.c,save,206,3,DeclStmt,45,"char event_stage[] = HISTORY "".tmp.XXXXXX"";"
+file_handler.c,save,207,3,DeclStmt,45,FILE *a = stage(account_stage);
+file_handler.c,save,208,3,DeclStmt,45,FILE *e = stage(event_stage);
+file_handler.c,save,209,3,DeclStmt,45,bool ok = a && e;
+file_handler.c,save,210,3,IfStmt,45,if (a)
+file_handler.c,save,211,5,BinaryOperator,45,"ok = finish(a, ok && write_accounts(a)) && ok;"
+file_handler.c,save,212,3,IfStmt,45,if (e)
+file_handler.c,save,213,5,BinaryOperator,45,"ok = finish(e, ok && write_events(e, head)) && ok;"
+file_handler.c,save,214,3,CallExpr,45,uselocale(previous);
+file_handler.c,save,215,3,CallExpr,45,freelocale(locale);
+file_handler.c,save,216,3,DeclStmt,45,SaveResult result = SAVE_FAILED;
+file_handler.c,save,217,3,IfStmt,45,if (!ok)
 file_handler.c,save,218,5,GotoStmt,1,goto cleanup;
-file_handler.c,save,221,3,IfStmt,42,"if (link(ACCOUNTS, BACKUP)) {"
+file_handler.c,save,221,3,IfStmt,44,"if (link(ACCOUNTS, BACKUP)) {"
 file_handler.c,save,222,5,BinaryOperator,0,result = errno == EEXIST ? BACKUP_BUSY : SAVE_FAILED;
 file_handler.c,save,223,5,GotoStmt,0,goto cleanup;
-file_handler.c,save,225,3,IfStmt,42,"if (rename(account_stage, ACCOUNTS)) {"
+file_handler.c,save,225,3,IfStmt,44,"if (rename(account_stage, ACCOUNTS)) {"
 file_handler.c,save,227,5,CallExpr,0,unlink(BACKUP);
 file_handler.c,save,228,5,GotoStmt,0,goto cleanup;
-file_handler.c,save,230,3,IfStmt,42,"if (rename(event_stage, HISTORY)) {"
+file_handler.c,save,230,3,IfStmt,44,"if (rename(event_stage, HISTORY)) {"
 file_handler.c,save,231,5,IfStmt,2,"if (rename(BACKUP, ACCOUNTS))"
 file_handler.c,save,232,7,BinaryOperator,1,result = RESTORE_FAILED;
 file_handler.c,save,233,5,GotoStmt,2,goto cleanup;
-file_handler.c,save,235,3,BinaryOperator,40,result = unlink(BACKUP) ? BACKUP_RETAINED : SAVED;
-file_handler.c,save,238,3,IfStmt,43,if (a)
-file_handler.c,save,239,5,CallExpr,43,unlink(account_stage);
-file_handler.c,save,240,3,IfStmt,43,if (e)
-file_handler.c,save,241,5,CallExpr,43,unlink(event_stage);
-file_handler.c,save,242,3,ReturnStmt,43,return result;
-main.c,read_field,14,3,IfStmt,1152,if (input->result != FIELD_OK)
+file_handler.c,save,235,3,BinaryOperator,42,result = unlink(BACKUP) ? BACKUP_RETAINED : SAVED;
+file_handler.c,save,238,3,IfStmt,45,if (a)
+file_handler.c,save,239,5,CallExpr,45,unlink(account_stage);
+file_handler.c,save,240,3,IfStmt,45,if (e)
+file_handler.c,save,241,5,CallExpr,45,unlink(event_stage);
+file_handler.c,save,242,3,ReturnStmt,45,return result;
+main.c,read_field,14,3,IfStmt,1185,if (input->result != FIELD_OK)
 main.c,read_field,15,5,ReturnStmt,1,"return """";"
-main.c,read_field,16,3,CallExpr,1151,"printf(""%s> "", label);"
-main.c,read_field,17,3,CallExpr,1151,fflush(stdout);
-main.c,read_field,18,3,DeclStmt,1151,"ssize_t n = getline(&input->line, &input->capacity, stdin);"
-main.c,read_field,19,3,IfStmt,1151,if (n < 0) {
+main.c,read_field,16,3,CallExpr,1184,"printf(""%s> "", label);"
+main.c,read_field,17,3,CallExpr,1184,fflush(stdout);
+main.c,read_field,18,3,DeclStmt,1184,"ssize_t n = getline(&input->line, &input->capacity, stdin);"
+main.c,read_field,19,3,IfStmt,1184,if (n < 0) {
 main.c,read_field,20,5,BinaryOperator,3,input->result = feof(stdin) ? FIELD_EOF : FIELD_ERROR;
 main.c,read_field,21,5,ReturnStmt,3,"return """";"
-main.c,read_field,23,3,IfStmt,1148,"if (memchr(input->line, '\0', (size_t)n))"
+main.c,read_field,23,3,IfStmt,1181,"if (memchr(input->line, '\0', (size_t)n))"
 main.c,read_field,24,5,ReturnStmt,1,"return "",invalid"";"
-main.c,read_field,25,3,IfStmt,1147,if (n && input->line[n - 1] == '\n') {
-main.c,read_field,26,5,BinaryOperator,1146,input->line[--n] = '\0';
-main.c,read_field,27,5,IfStmt,1146,if (n && input->line[n - 1] == '\r')
+main.c,read_field,25,3,IfStmt,1180,if (n && input->line[n - 1] == '\n') {
+main.c,read_field,26,5,BinaryOperator,1179,input->line[--n] = '\0';
+main.c,read_field,27,5,IfStmt,1179,if (n && input->line[n - 1] == '\r')
 main.c,read_field,28,7,BinaryOperator,4,input->line[--n] = '\0';
-main.c,read_field,30,3,ReturnStmt,1147,return input->line;
-main.c,copy_field,34,3,DeclStmt,855,"const char *value = read_field(input, label);"
-main.c,copy_field,35,3,DeclStmt,855,size_t length = strlen(value);
-main.c,copy_field,36,3,IfStmt,855,if (length >= size)
+main.c,read_field,30,3,ReturnStmt,1180,return input->line;
+main.c,copy_field,34,3,DeclStmt,882,"const char *value = read_field(input, label);"
+main.c,copy_field,35,3,DeclStmt,882,size_t length = strlen(value);
+main.c,copy_field,36,3,IfStmt,882,if (length >= size)
 main.c,copy_field,37,5,CallExpr,1,"strcpy(dest, "",invalid"");"
-main.c,copy_field,39,5,CallExpr,854,"memcpy(dest, value, length + 1);"
-main.c,report_save,43,3,SwitchStmt,35,switch (save(events)) {
-main.c,report_save,45,5,CallExpr,32,"puts(""OK logout"");"
-main.c,report_save,46,5,ReturnStmt,32,return 0;
+main.c,copy_field,39,5,CallExpr,881,"memcpy(dest, value, length + 1);"
+main.c,report_save,43,3,SwitchStmt,37,switch (save(events)) {
+main.c,report_save,45,5,CallExpr,34,"puts(""OK logout"");"
+main.c,report_save,46,5,ReturnStmt,34,return 0;
 main.c,report_save,48,5,CallExpr,1,"puts(""OK logout (backup retained)"");"
 main.c,report_save,49,5,ReturnStmt,1,return 0;
 main.c,report_save,51,5,CallExpr,1,"puts(""File error backup unavailable; check data/accounts.csv.bak"");"
@@ -225,96 +225,96 @@ main.c,report_save,55,5,BreakStmt,1,break;
 main.c,report_save,57,5,CallExpr,0,"puts(""File error save"");"
 main.c,report_save,58,5,BreakStmt,0,break;
 main.c,report_save,60,3,ReturnStmt,2,return 1;
-main.c,main,64,3,IfStmt,40,"if (!setlocale(LC_CTYPE, ""C.UTF-8"") && !setlocale(LC_CTYPE, ""en_US.UTF-8"")) {"
+main.c,main,64,3,IfStmt,42,"if (!setlocale(LC_CTYPE, ""C.UTF-8"") && !setlocale(LC_CTYPE, ""en_US.UTF-8"")) {"
 main.c,main,65,5,CallExpr,0,"puts(""Environment error: UTF-8 locale unavailable"");"
 main.c,main,66,5,ReturnStmt,0,return 1;
-main.c,main,68,3,DeclStmt,40,Input input = {0};
-main.c,main,69,3,DeclStmt,40,Session session = {0};
-main.c,main,70,3,DeclStmt,40,"Event *head = NULL, **tail = &head;"
-main.c,main,71,3,DeclStmt,40,bool active = false;
-main.c,main,72,3,DeclStmt,40,int status = 1;
-main.c,main,73,3,ForStmt,40,for (;;) {
-main.c,main,74,5,DeclStmt,400,"char cmd[32], id[16], owner[81] = """", target[16] = """", company[16] = """";"
-main.c,main,75,5,CallExpr,400,"copy_field(&input, ""Command"", cmd, sizeof cmd);"
-main.c,main,76,5,IfStmt,400,if (input.result != FIELD_OK)
+main.c,main,68,3,DeclStmt,42,Input input = {0};
+main.c,main,69,3,DeclStmt,42,Session session = {0};
+main.c,main,70,3,DeclStmt,42,"Event *head = NULL, **tail = &head;"
+main.c,main,71,3,DeclStmt,42,bool active = false;
+main.c,main,72,3,DeclStmt,42,int status = 1;
+main.c,main,73,3,ForStmt,42,for (;;) {
+main.c,main,74,5,DeclStmt,410,"char cmd[32], id[16], owner[81] = """", target[16] = """", company[16] = """";"
+main.c,main,75,5,CallExpr,410,"copy_field(&input, ""Command"", cmd, sizeof cmd);"
+main.c,main,76,5,IfStmt,410,if (input.result != FIELD_OK)
 main.c,main,77,7,BreakStmt,1,break;
-main.c,main,78,5,IfStmt,399,"if (EQ(cmd, ""login"")) {"
-main.c,main,79,7,IfStmt,44,if (active) {
+main.c,main,78,5,IfStmt,409,"if (EQ(cmd, ""login"")) {"
+main.c,main,79,7,IfStmt,46,if (active) {
 main.c,main,80,9,CallExpr,1,"puts(""Rule already logged in"");"
 main.c,main,81,9,ContinueStmt,1,continue;
-main.c,main,84,7,CallExpr,43,"copy_field(&input, ""Mode"", mode, sizeof mode);"
-main.c,main,85,7,IfStmt,43,"if (EQ(mode, ""standard""))"
-main.c,main,86,9,CallExpr,28,"copy_field(&input, ""Owner"", owner, sizeof owner);"
-main.c,main,87,7,IfStmt,43,if (input.result != FIELD_OK)
+main.c,main,84,7,CallExpr,45,"copy_field(&input, ""Mode"", mode, sizeof mode);"
+main.c,main,85,7,IfStmt,45,"if (EQ(mode, ""standard""))"
+main.c,main,86,9,CallExpr,29,"copy_field(&input, ""Owner"", owner, sizeof owner);"
+main.c,main,87,7,IfStmt,45,if (input.result != FIELD_OK)
 main.c,main,88,9,BreakStmt,1,break;
-main.c,main,89,7,IfStmt,42,"if (!EQ(mode, ""standard"") && !EQ(mode, ""admin"")) {"
+main.c,main,89,7,IfStmt,44,"if (!EQ(mode, ""standard"") && !EQ(mode, ""admin"")) {"
 main.c,main,90,9,CallExpr,1,"puts(""Malformed mode"");"
 main.c,main,91,9,ContinueStmt,1,continue;
-main.c,main,93,7,IfStmt,41,"if (EQ(mode, ""standard"") && !name_ok(owner)) {"
+main.c,main,93,7,IfStmt,43,"if (EQ(mode, ""standard"") && !name_ok(owner)) {"
 main.c,main,94,9,CallExpr,1,"puts(""Malformed owner"");"
 main.c,main,95,9,ContinueStmt,1,continue;
-main.c,main,97,7,IfStmt,40,if (!load()) {
+main.c,main,97,7,IfStmt,42,if (!load()) {
 main.c,main,98,9,CallExpr,2,"puts(""File error accounts"");"
 main.c,main,99,9,BreakStmt,2,break;
-main.c,main,101,7,IfStmt,38,"if (EQ(mode, ""admin"")) {"
-main.c,main,102,9,BinaryOperator,12,session = (Session){.admin = true};
-main.c,main,103,9,BinaryOperator,12,active = true;
-main.c,main,105,9,BinaryOperator,26,"active = login(&session, owner);"
-main.c,main,107,7,CallExpr,38,"puts(active ? ""OK login"" : ""Rule no active account"");"
-main.c,main,108,7,ContinueStmt,38,continue;
-main.c,main,110,5,IfStmt,355,if (!active) {
+main.c,main,101,7,IfStmt,40,"if (EQ(mode, ""admin"")) {"
+main.c,main,102,9,BinaryOperator,13,session = (Session){.admin = true};
+main.c,main,103,9,BinaryOperator,13,active = true;
+main.c,main,105,9,BinaryOperator,27,"active = login(&session, owner);"
+main.c,main,107,7,CallExpr,40,"puts(active ? ""OK login"" : ""Rule no active account"");"
+main.c,main,108,7,ContinueStmt,40,continue;
+main.c,main,110,5,IfStmt,363,if (!active) {
 main.c,main,111,7,CallExpr,10,"puts(""Rule login required"");"
 main.c,main,112,7,ContinueStmt,10,continue;
-main.c,main,114,5,IfStmt,345,"if (EQ(cmd, ""logout"")) {"
-main.c,main,115,7,BinaryOperator,35,status = report_save(head);
-main.c,main,116,7,BinaryOperator,35,session = (Session){0};
-main.c,main,117,7,BreakStmt,35,break;
-main.c,main,120,5,DeclStmt,345,"bool create = EQ(cmd, ""create""), transfer = EQ(cmd, ""transfer"");"
-main.c,main,121,5,DeclStmt,310,"bool bill = EQ(cmd, ""paybill"");"
-main.c,main,122,5,DeclStmt,310,"bool admin = create || EQ(cmd, ""delete"") || EQ(cmd, ""disable"") ||"
-main.c,main,124,5,IfStmt,310,if (admin && !session.admin) {
+main.c,main,114,5,IfStmt,353,"if (EQ(cmd, ""logout"")) {"
+main.c,main,115,7,BinaryOperator,37,status = report_save(head);
+main.c,main,116,7,BinaryOperator,37,session = (Session){0};
+main.c,main,117,7,BreakStmt,37,break;
+main.c,main,120,5,DeclStmt,353,"bool create = EQ(cmd, ""create""), transfer = EQ(cmd, ""transfer"");"
+main.c,main,121,5,DeclStmt,316,"bool bill = EQ(cmd, ""paybill"");"
+main.c,main,122,5,DeclStmt,316,"bool admin = create || EQ(cmd, ""delete"") || EQ(cmd, ""disable"") ||"
+main.c,main,124,5,IfStmt,316,if (admin && !session.admin) {
 main.c,main,125,7,CallExpr,4,"puts(""Rule admin only"");"
 main.c,main,126,7,ContinueStmt,4,continue;
-main.c,main,128,5,IfStmt,306,"if (!admin && !transfer && !bill && !EQ(cmd, ""deposit"") &&"
+main.c,main,128,5,IfStmt,312,"if (!admin && !transfer && !bill && !EQ(cmd, ""deposit"") &&"
 main.c,main,130,7,CallExpr,2,"puts(""Malformed command"");"
 main.c,main,131,7,ContinueStmt,2,continue;
-main.c,main,133,5,CallExpr,304,"copy_field(&input, ""Account"", id, sizeof id);"
-main.c,main,134,5,IfStmt,304,if (session.admin)
-main.c,main,135,7,CallExpr,21,"copy_field(&input, ""Owner"", owner, sizeof owner);"
-main.c,main,136,5,IfStmt,304,if (transfer)
+main.c,main,133,5,CallExpr,310,"copy_field(&input, ""Account"", id, sizeof id);"
+main.c,main,134,5,IfStmt,310,if (session.admin)
+main.c,main,135,7,CallExpr,25,"copy_field(&input, ""Owner"", owner, sizeof owner);"
+main.c,main,136,5,IfStmt,310,if (transfer)
 main.c,main,137,7,CallExpr,6,"copy_field(&input, ""Target"", target, sizeof target);"
-main.c,main,138,5,IfStmt,304,if (bill)
-main.c,main,139,7,CallExpr,53,"copy_field(&input, ""Company"", company, sizeof company);"
-main.c,main,140,5,DeclStmt,304,"const char *amount = !admin || create ? read_field(&input, ""Amount"") : """";"
-main.c,main,141,5,IfStmt,304,if (input.result != FIELD_OK)
+main.c,main,138,5,IfStmt,310,if (bill)
+main.c,main,139,7,CallExpr,57,"copy_field(&input, ""Company"", company, sizeof company);"
+main.c,main,140,5,DeclStmt,310,"const char *amount = !admin || create ? read_field(&input, ""Amount"") : """";"
+main.c,main,141,5,IfStmt,310,if (input.result != FIELD_OK)
 main.c,main,142,7,BreakStmt,1,break;
-main.c,main,144,5,DeclStmt,303,Event *event = malloc(sizeof *event);
-main.c,main,145,5,IfStmt,303,if (!event) {
+main.c,main,144,5,DeclStmt,309,Event *event = malloc(sizeof *event);
+main.c,main,145,5,IfStmt,309,if (!event) {
 main.c,main,146,7,CallExpr,0,"puts(""Insufficient memory - session discarded"");"
 main.c,main,147,7,BreakStmt,0,break;
-main.c,main,149,5,DeclStmt,303,"const char *error = perform(&session, (Request){cmd, id, owner, target, company,"
-main.c,main,151,5,IfStmt,303,if (error) {
-main.c,main,152,7,CallExpr,138,puts(error);
-main.c,main,153,7,CallExpr,138,free(event);
-main.c,main,155,7,BinaryOperator,165,*tail = event;
-main.c,main,156,7,BinaryOperator,165,tail = &event->next;
-main.c,main,157,7,CallExpr,165,"printf(""OK %s\n"", cmd);"
-main.c,main,160,3,IfStmt,40,if (input.result == FIELD_EOF) {
+main.c,main,149,5,DeclStmt,309,"const char *error = perform(&session, (Request){cmd, id, owner, target, company,"
+main.c,main,151,5,IfStmt,309,if (error) {
+main.c,main,152,7,CallExpr,140,puts(error);
+main.c,main,153,7,CallExpr,140,free(event);
+main.c,main,155,7,BinaryOperator,169,*tail = event;
+main.c,main,156,7,BinaryOperator,169,tail = &event->next;
+main.c,main,157,7,CallExpr,169,"printf(""OK %s\n"", cmd);"
+main.c,main,160,3,IfStmt,42,if (input.result == FIELD_EOF) {
 main.c,main,161,5,CallExpr,3,"puts(""Incomplete session"");"
 main.c,main,162,5,BinaryOperator,3,status = 2;
-main.c,main,163,10,IfStmt,37,} else if (input.result == FIELD_ERROR) {
+main.c,main,163,10,IfStmt,39,} else if (input.result == FIELD_ERROR) {
 main.c,main,164,5,CallExpr,0,"puts(""Input error or insufficient memory"");"
-main.c,main,166,3,CallExpr,40,free(input.line);
-main.c,main,167,3,WhileStmt,40,while (head) {
-main.c,main,168,5,DeclStmt,165,Event *next = head->next;
-main.c,main,169,5,CallExpr,165,free(head);
-main.c,main,170,5,BinaryOperator,165,head = next;
-main.c,main,172,3,ReturnStmt,40,return status;
-session.c,login,3,3,ForStmt,30,for (int i = 1; i <= 99999; i++) {
-session.c,login,4,5,IfStmt,200026,"if (accounts[i].status == 'A' && EQ(accounts[i].owner, owner)) {"
-session.c,login,5,7,BinaryOperator,28,*s = (Session){0};
-session.c,login,6,7,CallExpr,28,"strcpy(s->owner, owner);"
-session.c,login,7,7,ReturnStmt,28,return true;
+main.c,main,166,3,CallExpr,42,free(input.line);
+main.c,main,167,3,WhileStmt,42,while (head) {
+main.c,main,168,5,DeclStmt,169,Event *next = head->next;
+main.c,main,169,5,CallExpr,169,free(head);
+main.c,main,170,5,BinaryOperator,169,head = next;
+main.c,main,172,3,ReturnStmt,42,return status;
+session.c,login,3,3,ForStmt,31,for (int i = 1; i <= 99999; i++) {
+session.c,login,4,5,IfStmt,200027,"if (accounts[i].status == 'A' && EQ(accounts[i].owner, owner)) {"
+session.c,login,5,7,BinaryOperator,29,*s = (Session){0};
+session.c,login,6,7,CallExpr,29,"strcpy(s->owner, owner);"
+session.c,login,7,7,ReturnStmt,29,return true;
 session.c,login,10,3,ReturnStmt,2,return false;
 session.c,allowed,13,3,DeclStmt,91,int limit = 200000;
 session.c,allowed,14,3,IfStmt,91,if (slot == 0)
@@ -322,114 +322,114 @@ session.c,allowed,15,5,BinaryOperator,32,limit = 50000;
 session.c,allowed,16,8,IfStmt,59,else if (slot == 1)
 session.c,allowed,17,5,BinaryOperator,12,limit = 100000;
 session.c,allowed,18,3,ReturnStmt,91,return used + value <= limit;
-transaction.c,fee,3,29,ReturnStmt,193,int fee(const Account *a) { return a->np ? 10 : 5; }
-transaction.c,resulting,6,3,DeclStmt,201,int64_t next = (int64_t)balance - cost;
-transaction.c,resulting,7,3,IfStmt,201,if (deposit)
+transaction.c,fee,3,29,ReturnStmt,197,int fee(const Account *a) { return a->np ? 10 : 5; }
+transaction.c,resulting,6,3,DeclStmt,205,int64_t next = (int64_t)balance - cost;
+transaction.c,resulting,7,3,IfStmt,205,if (deposit)
 transaction.c,resulting,8,5,CompoundAssignOperator,136,next += amount;
-transaction.c,resulting,10,5,CompoundAssignOperator,65,next -= amount;
-transaction.c,resulting,11,3,IfStmt,201,if (next < 0 || next > MAX_BAL)
+transaction.c,resulting,10,5,CompoundAssignOperator,69,next -= amount;
+transaction.c,resulting,11,3,IfStmt,205,if (next < 0 || next > MAX_BAL)
 transaction.c,resulting,12,5,ReturnStmt,29,return -1;
-transaction.c,resulting,13,3,ReturnStmt,172,return (int)next;
-transaction.c,management,17,3,ReturnStmt,331,"return EQ(cmd, ""create"") || EQ(cmd, ""delete"") || EQ(cmd, ""disable"") ||"
-transaction.c,bill_slot,22,3,IfStmt,60,if (!company)
+transaction.c,resulting,13,3,ReturnStmt,176,return (int)next;
+transaction.c,management,17,3,ReturnStmt,337,"return EQ(cmd, ""create"") || EQ(cmd, ""delete"") || EQ(cmd, ""disable"") ||"
+transaction.c,bill_slot,22,3,IfStmt,64,if (!company)
 transaction.c,bill_slot,23,5,ReturnStmt,0,return -1;
-transaction.c,bill_slot,24,3,IfStmt,60,"if (EQ(company, ""EC""))"
-transaction.c,bill_slot,25,5,ReturnStmt,53,return 2;
-transaction.c,bill_slot,26,3,IfStmt,7,"if (EQ(company, ""CQ""))"
+transaction.c,bill_slot,24,3,IfStmt,64,"if (EQ(company, ""EC""))"
+transaction.c,bill_slot,25,5,ReturnStmt,56,return 2;
+transaction.c,bill_slot,26,3,IfStmt,8,"if (EQ(company, ""CQ""))"
 transaction.c,bill_slot,27,5,ReturnStmt,3,return 3;
-transaction.c,bill_slot,28,3,IfStmt,4,"if (EQ(company, ""FI""))"
+transaction.c,bill_slot,28,3,IfStmt,5,"if (EQ(company, ""FI""))"
 transaction.c,bill_slot,29,5,ReturnStmt,2,return 4;
-transaction.c,bill_slot,30,3,ReturnStmt,2,return -1;
-transaction.c,format_event,36,3,DeclStmt,244,"char decimal[32] = """";"
-transaction.c,format_event,37,3,IfStmt,244,if (has_amount)
-transaction.c,format_event,38,5,CallExpr,237,"snprintf(decimal, sizeof decimal, ""%d.%02d"", amount / 100, amount % 100);"
-transaction.c,format_event,39,3,DeclStmt,244,"int length = snprintf(event->row, sizeof event->row, ""%s,%s,%s,%s,%s,%s\n"","
-transaction.c,format_event,42,3,ReturnStmt,244,return length >= 0 && (size_t)length < sizeof event->row;
-transaction.c,perform,46,3,IfStmt,331,if (!s || !e || !r.cmd)
+transaction.c,bill_slot,30,3,ReturnStmt,3,return -1;
+transaction.c,format_event,36,3,DeclStmt,248,"char decimal[32] = """";"
+transaction.c,format_event,37,3,IfStmt,248,if (has_amount)
+transaction.c,format_event,38,5,CallExpr,241,"snprintf(decimal, sizeof decimal, ""%d.%02d"", amount / 100, amount % 100);"
+transaction.c,format_event,39,3,DeclStmt,248,"int length = snprintf(event->row, sizeof event->row, ""%s,%s,%s,%s,%s,%s\n"","
+transaction.c,format_event,42,3,ReturnStmt,248,return length >= 0 && (size_t)length < sizeof event->row;
+transaction.c,perform,46,3,IfStmt,337,if (!s || !e || !r.cmd)
 transaction.c,perform,47,5,ReturnStmt,0,"return ""Malformed request"";"
 transaction.c,perform,49,3,DeclStmt,unmapped,bool admin_command = management(r.cmd);
-transaction.c,perform,50,3,DeclStmt,331,"bool create = EQ(r.cmd, ""create""), deposit = EQ(r.cmd, ""deposit"");"
-transaction.c,perform,51,3,DeclStmt,331,"bool transfer = EQ(r.cmd, ""transfer""), bill = EQ(r.cmd, ""paybill"");"
-transaction.c,perform,52,3,IfStmt,331,"if (!admin_command && !deposit && !transfer && !bill && !EQ(r.cmd, ""withdrawal""))"
+transaction.c,perform,50,3,DeclStmt,337,"bool create = EQ(r.cmd, ""create""), deposit = EQ(r.cmd, ""deposit"");"
+transaction.c,perform,51,3,DeclStmt,337,"bool transfer = EQ(r.cmd, ""transfer""), bill = EQ(r.cmd, ""paybill"");"
+transaction.c,perform,52,3,IfStmt,337,"if (!admin_command && !deposit && !transfer && !bill && !EQ(r.cmd, ""withdrawal""))"
 transaction.c,perform,53,5,ReturnStmt,1,"return ""Malformed command"";"
-transaction.c,perform,54,3,IfStmt,330,if (admin_command && !s->admin)
+transaction.c,perform,54,3,IfStmt,336,if (admin_command && !s->admin)
 transaction.c,perform,55,5,ReturnStmt,4,"return ""Rule admin only"";"
-transaction.c,perform,57,3,IfStmt,326,if (!r.id || !id_ok(r.id) || (transfer && (!r.target || !id_ok(r.target))))
+transaction.c,perform,57,3,IfStmt,332,if (!r.id || !id_ok(r.id) || (transfer && (!r.target || !id_ok(r.target))))
 transaction.c,perform,58,5,ReturnStmt,2,"return ""Malformed account ID"";"
-transaction.c,perform,59,3,DeclStmt,324,const char *owner = s->admin ? r.owner : s->owner;
-transaction.c,perform,60,3,IfStmt,324,if (!owner || !name_ok(owner))
+transaction.c,perform,59,3,DeclStmt,330,const char *owner = s->admin ? r.owner : s->owner;
+transaction.c,perform,60,3,IfStmt,330,if (!owner || !name_ok(owner))
 transaction.c,perform,61,5,ReturnStmt,2,"return ""Malformed owner"";"
-transaction.c,perform,62,3,BinaryOperator,322,r.owner = owner;
-transaction.c,perform,64,3,DeclStmt,322,int slot = transfer ? 1 : 0;
-transaction.c,perform,65,3,IfStmt,322,if (bill) {
-transaction.c,perform,66,5,BinaryOperator,60,slot = bill_slot(r.company);
-transaction.c,perform,67,5,IfStmt,60,if (slot < 0)
-transaction.c,perform,68,7,ReturnStmt,2,"return ""Malformed company"";"
-transaction.c,perform,70,3,DeclStmt,322,bool has_amount = !admin_command || create;
-transaction.c,perform,71,3,DeclStmt,320,int amount = has_amount && r.amount ? parse(r.amount) : -1;
-transaction.c,perform,72,3,IfStmt,320,if (has_amount && amount < 0)
-transaction.c,perform,73,5,ReturnStmt,37,"return ""Malformed amount"";"
-transaction.c,perform,74,3,IfStmt,283,if (!admin_command && amount == 0)
+transaction.c,perform,62,3,BinaryOperator,328,r.owner = owner;
+transaction.c,perform,64,3,DeclStmt,328,int slot = transfer ? 1 : 0;
+transaction.c,perform,65,3,IfStmt,328,if (bill) {
+transaction.c,perform,66,5,BinaryOperator,64,slot = bill_slot(r.company);
+transaction.c,perform,67,5,IfStmt,64,if (slot < 0)
+transaction.c,perform,68,7,ReturnStmt,3,"return ""Malformed company"";"
+transaction.c,perform,70,3,DeclStmt,328,bool has_amount = !admin_command || create;
+transaction.c,perform,71,3,DeclStmt,325,int amount = has_amount && r.amount ? parse(r.amount) : -1;
+transaction.c,perform,72,3,IfStmt,325,if (has_amount && amount < 0)
+transaction.c,perform,73,5,ReturnStmt,38,"return ""Malformed amount"";"
+transaction.c,perform,74,3,IfStmt,287,if (!admin_command && amount == 0)
 transaction.c,perform,75,5,ReturnStmt,39,"return ""Rule positive amount"";"
-transaction.c,perform,77,3,DeclStmt,244,Event candidate = {0};
-transaction.c,perform,78,3,IfStmt,244,"if (!format_event(&candidate, r, create, transfer, bill, has_amount, amount))"
+transaction.c,perform,77,3,DeclStmt,248,Event candidate = {0};
+transaction.c,perform,78,3,IfStmt,248,"if (!format_event(&candidate, r, create, transfer, bill, has_amount, amount))"
 transaction.c,perform,79,5,ReturnStmt,0,"return ""Event encoding error"";"
-transaction.c,perform,80,3,IfStmt,244,if (admin_command) {
+transaction.c,perform,80,3,IfStmt,248,if (admin_command) {
 transaction.c,perform,81,5,DeclStmt,13,const char *error = manage(r);
 transaction.c,perform,82,5,IfStmt,13,if (error)
 transaction.c,perform,83,7,ReturnStmt,4,return error;
 transaction.c,perform,84,5,BinaryOperator,9,*e = candidate;
 transaction.c,perform,85,5,ReturnStmt,9,return NULL;
-transaction.c,perform,88,3,DeclStmt,231,Account *source = lookup(r.id);
-transaction.c,perform,89,3,IfStmt,231,if (!source)
+transaction.c,perform,88,3,DeclStmt,235,Account *source = lookup(r.id);
+transaction.c,perform,89,3,IfStmt,235,if (!source)
 transaction.c,perform,90,5,ReturnStmt,2,"return ""Rule source account unavailable"";"
-transaction.c,perform,91,3,IfStmt,229,"if (source->status != 'A' || source->fresh || !EQ(source->owner, owner))"
+transaction.c,perform,91,3,IfStmt,233,"if (source->status != 'A' || source->fresh || !EQ(source->owner, owner))"
 transaction.c,perform,92,5,ReturnStmt,5,"return ""Rule source or owner"";"
-transaction.c,perform,93,3,DeclStmt,224,Account *target = transfer ? lookup(r.target) : NULL;
-transaction.c,perform,94,3,IfStmt,224,if (transfer && (!target || target == source || target->status != 'A' ||
+transaction.c,perform,93,3,DeclStmt,228,Account *target = transfer ? lookup(r.target) : NULL;
+transaction.c,perform,94,3,IfStmt,228,if (transfer && (!target || target == source || target->status != 'A' ||
 transaction.c,perform,96,5,ReturnStmt,5,"return ""Rule target"";"
-transaction.c,perform,98,3,DeclStmt,224,bool limited = !s->admin && !deposit;
-transaction.c,perform,99,3,IfStmt,219,if (limited && (s->totals[slot] < 0 ||
+transaction.c,perform,98,3,DeclStmt,228,bool limited = !s->admin && !deposit;
+transaction.c,perform,99,3,IfStmt,223,if (limited && (s->totals[slot] < 0 ||
 transaction.c,perform,102,5,ReturnStmt,28,"return ""Rule limit"";"
-transaction.c,perform,103,3,DeclStmt,191,"int next = resulting(source->balance, amount, fee(source), deposit);"
-transaction.c,perform,104,3,IfStmt,191,if (next < 0 || (target && (int64_t)target->balance + amount > MAX_BAL))
+transaction.c,perform,103,3,DeclStmt,195,"int next = resulting(source->balance, amount, fee(source), deposit);"
+transaction.c,perform,104,3,IfStmt,195,if (next < 0 || (target && (int64_t)target->balance + amount > MAX_BAL))
 transaction.c,perform,105,5,ReturnStmt,27,"return ""Rule balance"";"
-transaction.c,perform,106,3,IfStmt,164,if (source->count == INT_MAX || (target && target->count == INT_MAX))
+transaction.c,perform,106,3,IfStmt,168,if (source->count == INT_MAX || (target && target->count == INT_MAX))
 transaction.c,perform,107,5,ReturnStmt,2,"return ""Rule counter overflow"";"
-transaction.c,perform,109,3,BinaryOperator,162,source->balance = next;
-transaction.c,perform,110,3,UnaryOperator,162,source->count++;
-transaction.c,perform,111,3,IfStmt,162,if (target) {
+transaction.c,perform,109,3,BinaryOperator,166,source->balance = next;
+transaction.c,perform,110,3,UnaryOperator,166,source->count++;
+transaction.c,perform,111,3,IfStmt,166,if (target) {
 transaction.c,perform,112,5,CompoundAssignOperator,6,target->balance += amount;
 transaction.c,perform,113,5,UnaryOperator,6,target->count++;
-transaction.c,perform,115,3,IfStmt,162,if (limited)
+transaction.c,perform,115,3,IfStmt,166,if (limited)
 transaction.c,perform,116,5,CompoundAssignOperator,53,s->totals[slot] += amount;
-transaction.c,perform,117,3,BinaryOperator,162,*e = candidate;
-transaction.c,perform,118,3,ReturnStmt,162,return NULL;
-validation.c,name_ok,6,3,DeclStmt,689,mbstate_t state = {0};
-validation.c,name_ok,7,3,DeclStmt,689,int n = 0;
-validation.c,name_ok,8,3,DeclStmt,689,bool visible = false;
-validation.c,name_ok,9,3,WhileStmt,689,while (*s) {
-validation.c,name_ok,11,5,DeclStmt,4026,"size_t k = mbrtowc(&c, s, MB_CUR_MAX, &state);"
-validation.c,name_ok,12,5,IfStmt,4026,"if (k > 4 || ++n > 20 || wcschr(L"",\""\r\n\v\f\x85\x2028\x2029"", c))"
+transaction.c,perform,117,3,BinaryOperator,166,*e = candidate;
+transaction.c,perform,118,3,ReturnStmt,166,return NULL;
+validation.c,name_ok,6,3,DeclStmt,708,mbstate_t state = {0};
+validation.c,name_ok,7,3,DeclStmt,708,int n = 0;
+validation.c,name_ok,8,3,DeclStmt,708,bool visible = false;
+validation.c,name_ok,9,3,WhileStmt,708,while (*s) {
+validation.c,name_ok,11,5,DeclStmt,4121,"size_t k = mbrtowc(&c, s, MB_CUR_MAX, &state);"
+validation.c,name_ok,12,5,IfStmt,4121,"if (k > 4 || ++n > 20 || wcschr(L"",\""\r\n\v\f\x85\x2028\x2029"", c))"
 validation.c,name_ok,13,7,ReturnStmt,10,return false;
-validation.c,name_ok,14,5,IfStmt,4016,if (!iswspace(c))
-validation.c,name_ok,15,7,BinaryOperator,3917,visible = true;
-validation.c,name_ok,16,5,CompoundAssignOperator,4016,s += k;
-validation.c,name_ok,18,3,ReturnStmt,679,return visible;
-validation.c,id_ok,21,3,ReturnStmt,831,"return strlen(s) == 5 && strspn(s, ""0123456789"") == 5 && !EQ(s, ""00000"");"
-validation.c,parse,24,3,IfStmt,481,if (!isdigit((unsigned char)*s))
-validation.c,parse,25,5,ReturnStmt,10,return -1;
-validation.c,parse,26,3,DeclStmt,471,int v = 0;
-validation.c,parse,27,3,WhileStmt,471,while (isdigit((unsigned char)*s)) {
-validation.c,parse,29,5,IfStmt,5129,if (v <= 100000)
-validation.c,parse,30,7,BinaryOperator,5126,v = v * 10 + (*s - '0');
-validation.c,parse,31,5,UnaryOperator,5129,s++;
-validation.c,parse,33,3,CompoundAssignOperator,471,v *= 100;
-validation.c,parse,34,3,IfStmt,471,if (*s == '.') {
-validation.c,parse,35,5,UnaryOperator,415,s++;
-validation.c,parse,36,5,IfStmt,415,if (!isdigit((unsigned char)*s))
+validation.c,name_ok,14,5,IfStmt,4111,if (!iswspace(c))
+validation.c,name_ok,15,7,BinaryOperator,4012,visible = true;
+validation.c,name_ok,16,5,CompoundAssignOperator,4111,s += k;
+validation.c,name_ok,18,3,ReturnStmt,698,return visible;
+validation.c,id_ok,21,3,ReturnStmt,847,"return strlen(s) == 5 && strspn(s, ""0123456789"") == 5 && !EQ(s, ""00000"");"
+validation.c,parse,24,3,IfStmt,492,if (!isdigit((unsigned char)*s))
+validation.c,parse,25,5,ReturnStmt,11,return -1;
+validation.c,parse,26,3,DeclStmt,481,int v = 0;
+validation.c,parse,27,3,WhileStmt,481,while (isdigit((unsigned char)*s)) {
+validation.c,parse,29,5,IfStmt,5156,if (v <= 100000)
+validation.c,parse,30,7,BinaryOperator,5153,v = v * 10 + (*s - '0');
+validation.c,parse,31,5,UnaryOperator,5156,s++;
+validation.c,parse,33,3,CompoundAssignOperator,481,v *= 100;
+validation.c,parse,34,3,IfStmt,481,if (*s == '.') {
+validation.c,parse,35,5,UnaryOperator,425,s++;
+validation.c,parse,36,5,IfStmt,425,if (!isdigit((unsigned char)*s))
 validation.c,parse,37,7,ReturnStmt,2,return -1;
-validation.c,parse,38,5,CompoundAssignOperator,413,v += 10 * (*s++ - '0');
-validation.c,parse,39,5,IfStmt,413,if (isdigit((unsigned char)*s))
-validation.c,parse,40,7,CompoundAssignOperator,411,v += *s++ - '0';
-validation.c,parse,42,3,ReturnStmt,469,return *s ? -1 : v;
+validation.c,parse,38,5,CompoundAssignOperator,423,v += 10 * (*s++ - '0');
+validation.c,parse,39,5,IfStmt,423,if (isdigit((unsigned char)*s))
+validation.c,parse,40,7,CompoundAssignOperator,421,v += *s++ - '0';
+validation.c,parse,42,3,ReturnStmt,479,return *s ? -1 : v;

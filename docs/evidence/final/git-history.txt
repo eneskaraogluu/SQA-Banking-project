@@ -1,19 +1,25 @@
-* 39883b6 2026-12-28T12:20:25+03:00 Enes Karaoğlu Merge pull request #13 from eneskaraogluu/test/admin-cumulative
-* 4d412e4 2026-12-28T12:16:33+03:00 Enes Karaoglu Cover cumulative admin withdrawal and EC payment limits (#5)
-* cd79f06 2026-12-28T12:15:42+03:00 Enes Karaoğlu Merge pull request #12 from eneskaraogluu/test/paybill-priority
-* aad20a7 2026-12-28T12:09:39+03:00 Enes Karaoglu Check paybill diagnostic order after correcting company (#4)
-* a28aa5d 2026-12-28T12:08:41+03:00 Enes Karaoğlu Merge pull request #11 from eneskaraogluu/docs/followup-plan
-* b3e134d 2026-12-28T11:11:17+03:00 Enes Karaoglu Document follow-up acceptance criteria for #4 and #5
+*   39883b6 2026-12-28T12:20:25+03:00 Enes Karaoğlu Merge pull request #13 from eneskaraogluu/test/admin-cumulative
+|\  
+| * 4d412e4 2026-12-28T12:16:33+03:00 Enes Karaoglu Cover cumulative admin withdrawal and EC payment limits (#5)
+|/  
+*   cd79f06 2026-12-28T12:15:42+03:00 Enes Karaoğlu Merge pull request #12 from eneskaraogluu/test/paybill-priority
+|\  
+| * aad20a7 2026-12-28T12:09:39+03:00 Enes Karaoglu Check paybill diagnostic order after correcting company (#4)
+|/  
+*   a28aa5d 2026-12-28T12:08:41+03:00 Enes Karaoğlu Merge pull request #11 from eneskaraogluu/docs/followup-plan
+|\  
+| * b3e134d 2026-12-28T11:11:17+03:00 Enes Karaoglu Document follow-up acceptance criteria for #4 and #5
+|/  
 * d8edc4b 2026-12-28T10:54:27+03:00 Enes Karaoglu Add CLI stdin edge-case tests IR-S26 and IR-S27 and refresh verification evidence
 * d5191ab 2026-12-28T10:41:22+03:00 Enes Karaoglu Remove outdated snapshot links from Irem contribution record
 *   311024a 2026-12-28T10:28:01+03:00 Enes Karaoğlu Merge pull request #10 from eneskaraogluu/docs/report-wording
-|\
+|\  
 | * a440adf 2026-12-28T10:27:11+03:00 Enes Karaoglu Correct review and mutation wording in the report
-|/
+|/  
 *   921b8ec 2026-12-28T10:18:01+03:00 Enes Karaoğlu Merge pull request #9 from eneskaraogluu/docs/final-delivery
-|\
+|\  
 | * 1c9ae5a 2026-12-28T10:15:13+03:00 Enes Karaoglu Finalize report, test ledger and delivery evidence
-|/
+|/  
 * 0b1c0f9 2026-12-28T09:47:43+03:00 Enes Karaoglu Add authorization and CLI output tests, update 94/94 RTM, and finalize reports
 * 024d7dc 2026-12-27T16:31:03+03:00 Enes Karaoglu Finalize documentation links and contribution notes
 *   32fb417 2026-12-27T16:29:46+03:00 Enes Karaoğlu Merge pull request #8 from eneskaraogluu/docs/eylul-final-cleanup

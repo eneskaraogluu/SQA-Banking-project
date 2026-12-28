@@ -1,7 +1,7 @@
 $ make test
 "build/enes_check"
 Enes validation/session tests passed.
-TEAM_CC="cc" CC="/tmp/tmpjhyt2t8e/IR-M02/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
+TEAM_CC="cc" CC="/tmp/tmp5nsxbfxo/IR-M02/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
 Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
 COMPILED: both Eylul test binaries
 PASS EY-A01 lookup existing
@@ -64,7 +64,7 @@ exit=1
 PASS EY-S02
 sh scripts/test_irem.sh "build" "build/evidence/system"
 irem_unit: tests/unit/irem_transaction_test.c:12: main: Assertion `resulting(105, 100, 5, false) == 0' failed.
-Aborted (core dumped)
+Aborted
 make: *** [Makefile:40: test-irem] Error 134
 
 exit=2
