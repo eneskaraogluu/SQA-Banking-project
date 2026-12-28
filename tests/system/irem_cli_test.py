@@ -403,5 +403,17 @@ check("IR-S25",
       + logout,
       accounts, history, old=history)
 
+# Robustness CLI edge cases: overlong field truncation (copy_field) and final line without trailing LF.
+check("IR-S26",
+      standard + ("a" * 40) + "\nlogout",
+      std_out + "Command> Malformed command\n" + logout,
+      accounts, history, old=history)
+
+# Robustness CLI edge case: EOF mid-login (before Owner input) exits 2 without modifying files.
+check("IR-S27",
+      "login\nstandard\n",
+      "Command> Mode> Owner> Incomplete session\n",
+      accounts, previous, status=2)
+
 if args.case and args.case not in results:
     cli.error(f"Unknown test case: {args.case}")

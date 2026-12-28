@@ -2,7 +2,7 @@ mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c tests/unit/enes_validation_session_test.c -o "build/enes_check"
 "build/enes_check"
 Enes validation/session tests passed.
-TEAM_CC="cc" CC="/tmp/tmp3wu__4if/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
+TEAM_CC="cc" CC="/tmp/tmpzg_hxjs3/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
 Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
 COMPILED: both Eylul test binaries
 PASS EY-A01 lookup existing
@@ -124,3 +124,5 @@ PASS IR-S21
 PASS IR-S23
 PASS IR-S24
 PASS IR-S25
+PASS IR-S26
+PASS IR-S27

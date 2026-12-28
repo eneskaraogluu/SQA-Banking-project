@@ -124,6 +124,8 @@ PASS IR-S21
 PASS IR-S23
 PASS IR-S24
 PASS IR-S25
+PASS IR-S26
+PASS IR-S27
 python3 scripts/irem_experiments.py mutation "/scratch/docker_out/mutation" --cc "cc"
 baseline exit=0
 baseline-pdf-only exit=0

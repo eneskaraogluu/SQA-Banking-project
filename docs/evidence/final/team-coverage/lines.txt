@@ -365,76 +365,76 @@
     2|       |#include <ctype.h>
     3|       |#include <wchar.h>
     4|       |#include <wctype.h>
-    5|    682|bool name_ok(const char *s) {
-    6|    682|  mbstate_t state = {0};
-    7|    682|  int n = 0;
-    8|    682|  bool visible = false;
-    9|  4.66k|  while (*s) {
+    5|    689|bool name_ok(const char *s) {
+    6|    689|  mbstate_t state = {0};
+    7|    689|  int n = 0;
+    8|    689|  bool visible = false;
+    9|  4.70k|  while (*s) {
   ------------------
-  |  Branch (9:10): [True: 3.99k, False: 672]
+  |  Branch (9:10): [True: 4.02k, False: 679]
   ------------------
-   10|  3.99k|    wchar_t c;
-   11|  3.99k|    size_t k = mbrtowc(&c, s, MB_CUR_MAX, &state);
-   12|  3.99k|    if (k > 4 || ++n > 20 || wcschr(L",\"\r\n\v\f\x85\x2028\x2029", c))
+   10|  4.02k|    wchar_t c;
+   11|  4.02k|    size_t k = mbrtowc(&c, s, MB_CUR_MAX, &state);
+   12|  4.02k|    if (k > 4 || ++n > 20 || wcschr(L",\"\r\n\v\f\x85\x2028\x2029", c))
   ------------------
-  |  Branch (12:9): [True: 1, False: 3.99k]
-  |  Branch (12:18): [True: 2, False: 3.98k]
-  |  Branch (12:30): [True: 7, False: 3.98k]
+  |  Branch (12:9): [True: 1, False: 4.02k]
+  |  Branch (12:18): [True: 2, False: 4.02k]
+  |  Branch (12:30): [True: 7, False: 4.01k]
   ------------------
    13|     10|      return false;
-   14|  3.98k|    if (!iswspace(c))
+   14|  4.01k|    if (!iswspace(c))
   ------------------
-  |  Branch (14:9): [True: 3.88k, False: 99]
+  |  Branch (14:9): [True: 3.91k, False: 99]
   ------------------
-   15|  3.88k|      visible = true;
-   16|  3.98k|    s += k;
-   17|  3.98k|  }
-   18|    672|  return visible;
-   19|    682|}
-   20|    828|bool id_ok(const char *s) {
-   21|    828|  return strlen(s) == 5 && strspn(s, "0123456789") == 5 && !EQ(s, "00000");
+   15|  3.91k|      visible = true;
+   16|  4.01k|    s += k;
+   17|  4.01k|  }
+   18|    679|  return visible;
+   19|    689|}
+   20|    831|bool id_ok(const char *s) {
+   21|    831|  return strlen(s) == 5 && strspn(s, "0123456789") == 5 && !EQ(s, "00000");
   ------------------
-  |  Branch (21:10): [True: 822, False: 6]
-  |  Branch (21:28): [True: 818, False: 4]
-  |  Branch (21:60): [True: 814, False: 4]
+  |  Branch (21:10): [True: 825, False: 6]
+  |  Branch (21:28): [True: 821, False: 4]
+  |  Branch (21:60): [True: 817, False: 4]
   ------------------
-   22|    828|}
-   23|    478|int parse(const char *s) {
-   24|    478|  if (!isdigit((unsigned char)*s))
+   22|    831|}
+   23|    481|int parse(const char *s) {
+   24|    481|  if (!isdigit((unsigned char)*s))
   ------------------
-  |  Branch (24:7): [True: 10, False: 468]
+  |  Branch (24:7): [True: 10, False: 471]
   ------------------
    25|     10|    return -1;
-   26|    468|  int v = 0;
+   26|    471|  int v = 0;
    27|  5.12k|  while (isdigit((unsigned char)*s)) {
    28|       |    // Saturate beyond every feasible balance, but still validate the suffix.
    29|  5.12k|    if (v <= 100000)
   ------------------
-  |  Branch (29:9): [True: 5.11k, False: 3]
+  |  Branch (29:9): [True: 5.12k, False: 3]
   ------------------
-   30|  5.11k|      v = v * 10 + (*s - '0');
+   30|  5.12k|      v = v * 10 + (*s - '0');
    31|  5.12k|    s++;
    32|  5.12k|  }
-   33|    468|  v *= 100;
-   34|    468|  if (*s == '.') {
+   33|    471|  v *= 100;
+   34|    471|  if (*s == '.') {
   ------------------
-  |  Branch (34:7): [True: 412, False: 56]
+  |  Branch (34:7): [True: 415, False: 56]
   ------------------
-   35|    412|    s++;
-   36|    412|    if (!isdigit((unsigned char)*s))
+   35|    415|    s++;
+   36|    415|    if (!isdigit((unsigned char)*s))
   ------------------
-  |  Branch (36:9): [True: 2, False: 410]
+  |  Branch (36:9): [True: 2, False: 413]
   ------------------
    37|      2|      return -1;
-   38|    410|    v += 10 * (*s++ - '0');
-   39|    410|    if (isdigit((unsigned char)*s))
-   40|    408|      v += *s++ - '0';
-   41|    410|  }
-   42|    466|  return *s ? -1 : v;
+   38|    413|    v += 10 * (*s++ - '0');
+   39|    413|    if (isdigit((unsigned char)*s))
+   40|    411|      v += *s++ - '0';
+   41|    413|  }
+   42|    469|  return *s ? -1 : v;
   ------------------
-  |  Branch (42:10): [True: 33, False: 433]
+  |  Branch (42:10): [True: 33, False: 436]
   ------------------
-   43|    468|}
+   43|    471|}
 
 /tmp/run/src/file_handler.c:
     1|       |#define _POSIX_C_SOURCE 200809L
@@ -445,156 +445,156 @@
     6|       |#include <sys/stat.h>
     7|       |#include <unistd.h>
     8|       |
-    9|    384|#define ACCOUNTS "data/accounts.csv"
-   10|     83|#define HISTORY "data/transactions.csv"
-   11|    127|#define BACKUP ACCOUNTS ".bak"
-   12|    293|#define ACCOUNT_HEADER "account_id,owner,status,balance,plan,transaction_count\n"
-   13|     42|#define EVENT_HEADER "command,account_id,target_id,owner,amount,company\n"
+    9|    392|#define ACCOUNTS "data/accounts.csv"
+   10|     85|#define HISTORY "data/transactions.csv"
+   11|    130|#define BACKUP ACCOUNTS ".bak"
+   12|    297|#define ACCOUNT_HEADER "account_id,owner,status,balance,plan,transaction_count\n"
+   13|     43|#define EVENT_HEADER "command,account_id,target_id,owner,amount,company\n"
    14|       |
    15|       |static bool loaded;
    16|       |
    17|       |/* Do not change the application's process-wide locale. */
-   18|    129|static locale_t utf8_locale(void) {
-   19|    129|  locale_t locale = newlocale(LC_CTYPE_MASK, "C.UTF-8", (locale_t)0);
-   20|    129|  if (!locale)
+   18|    131|static locale_t utf8_locale(void) {
+   19|    131|  locale_t locale = newlocale(LC_CTYPE_MASK, "C.UTF-8", (locale_t)0);
+   20|    131|  if (!locale)
   ------------------
-  |  Branch (20:7): [True: 0, False: 129]
+  |  Branch (20:7): [True: 0, False: 131]
   ------------------
    21|      0|    locale = newlocale(LC_CTYPE_MASK, "en_US.UTF-8", (locale_t)0);
-   22|    129|  return locale;
-   23|    129|}
+   22|    131|  return locale;
+   23|    131|}
    24|       |
-   25|    137|static bool count_value(const char *s, int *result) {
-   26|    137|  if (!*s || strspn(s, "0123456789") != strlen(s))
+   25|    140|static bool count_value(const char *s, int *result) {
+   26|    140|  if (!*s || strspn(s, "0123456789") != strlen(s))
   ------------------
-  |  Branch (26:7): [True: 1, False: 136]
-  |  Branch (26:14): [True: 5, False: 131]
+  |  Branch (26:7): [True: 1, False: 139]
+  |  Branch (26:14): [True: 5, False: 134]
   ------------------
    27|      6|    return false;
-   28|    131|  errno = 0;
-   29|    131|  char *end;
-   30|    131|  long value = strtol(s, &end, 10);
-   31|    131|  if (errno || *end || value > INT_MAX)
+   28|    134|  errno = 0;
+   29|    134|  char *end;
+   30|    134|  long value = strtol(s, &end, 10);
+   31|    134|  if (errno || *end || value > INT_MAX)
   ------------------
-  |  Branch (31:16): [True: 0, False: 130]
-  |  Branch (31:24): [True: 1, False: 129]
+  |  Branch (31:16): [True: 0, False: 133]
+  |  Branch (31:24): [True: 1, False: 132]
   ------------------
    32|      2|    return false;
-   33|    129|  *result = (int)value;
-   34|    129|  return true;
-   35|    131|}
+   33|    132|  *result = (int)value;
+   34|    132|  return true;
+   35|    134|}
    36|       |
-   37|    156|static bool decode_row(char *line, Account *next) {
-   38|    156|  char *fields[6];
-   39|    156|  char *cursor = line;
-   40|  1.08k|  for (int i = 0; i < 6; i++) {
+   37|    159|static bool decode_row(char *line, Account *next) {
+   38|    159|  char *fields[6];
+   39|    159|  char *cursor = line;
+   40|  1.11k|  for (int i = 0; i < 6; i++) {
   ------------------
-  |  Branch (40:19): [True: 935, False: 154]
+  |  Branch (40:19): [True: 953, False: 157]
   ------------------
-   41|    935|    fields[i] = cursor;
-   42|    935|    char *comma = strchr(cursor, ',');
-   43|    935|    if (i == 5) {
+   41|    953|    fields[i] = cursor;
+   42|    953|    char *comma = strchr(cursor, ',');
+   43|    953|    if (i == 5) {
   ------------------
-  |  Branch (43:9): [True: 155, False: 780]
+  |  Branch (43:9): [True: 158, False: 795]
   ------------------
-   44|    155|      if (comma)
+   44|    158|      if (comma)
   ------------------
-  |  Branch (44:11): [True: 1, False: 154]
+  |  Branch (44:11): [True: 1, False: 157]
   ------------------
    45|      1|        return false;
-   46|    780|    } else {
-   47|    780|      if (!comma)
+   46|    795|    } else {
+   47|    795|      if (!comma)
   ------------------
-  |  Branch (47:11): [True: 1, False: 779]
+  |  Branch (47:11): [True: 1, False: 794]
   ------------------
    48|      1|        return false;
-   49|    779|      *comma = '\0';
-   50|    779|      cursor = comma + 1;
-   51|    779|    }
-   52|    935|  }
-   53|    154|  if (!id_ok(fields[0]) || !name_ok(fields[1]) ||
+   49|    794|      *comma = '\0';
+   50|    794|      cursor = comma + 1;
+   51|    794|    }
+   52|    953|  }
+   53|    157|  if (!id_ok(fields[0]) || !name_ok(fields[1]) ||
   ------------------
-  |  Branch (53:7): [True: 2, False: 152]
-  |  Branch (53:28): [True: 5, False: 147]
+  |  Branch (53:7): [True: 2, False: 155]
+  |  Branch (53:28): [True: 5, False: 150]
   ------------------
-   54|    154|      (!EQ(fields[2], "A") && !EQ(fields[2], "D")) ||
+   54|    157|      (!EQ(fields[2], "A") && !EQ(fields[2], "D")) ||
   ------------------
-  |  Branch (54:8): [True: 41, False: 106]
-  |  Branch (54:31): [True: 2, False: 39]
+  |  Branch (54:8): [True: 42, False: 108]
+  |  Branch (54:31): [True: 2, False: 40]
   ------------------
-   55|    154|      (!EQ(fields[4], "SP") && !EQ(fields[4], "NP")))
+   55|    157|      (!EQ(fields[4], "SP") && !EQ(fields[4], "NP")))
   ------------------
-  |  Branch (55:8): [True: 40, False: 105]
-  |  Branch (55:32): [True: 1, False: 39]
+  |  Branch (55:8): [True: 41, False: 107]
+  |  Branch (55:32): [True: 1, False: 40]
   ------------------
    56|     10|    return false;
-   57|    144|  size_t n = strlen(fields[3]);
-   58|    144|  if (n < 4 || fields[3][n - 3] != '.' ||
+   57|    147|  size_t n = strlen(fields[3]);
+   58|    147|  if (n < 4 || fields[3][n - 3] != '.' ||
   ------------------
-  |  Branch (58:7): [True: 3, False: 141]
-  |  Branch (58:16): [True: 2, False: 139]
+  |  Branch (58:7): [True: 3, False: 144]
+  |  Branch (58:16): [True: 2, False: 142]
   ------------------
-   59|    144|      strspn(fields[3], "0123456789") != n - 3 ||
+   59|    147|      strspn(fields[3], "0123456789") != n - 3 ||
   ------------------
-  |  Branch (59:7): [True: 1, False: 138]
+  |  Branch (59:7): [True: 1, False: 141]
   ------------------
-   60|    144|      strspn(fields[3] + n - 2, "0123456789") != 2)
+   60|    147|      strspn(fields[3] + n - 2, "0123456789") != 2)
   ------------------
-  |  Branch (60:7): [True: 0, False: 138]
+  |  Branch (60:7): [True: 0, False: 141]
   ------------------
    61|      6|    return false;
-   62|    138|  int balance = parse(fields[3]), count;
-   63|    138|  if (balance < 0 || balance > MAX_BAL || !count_value(fields[5], &count))
+   62|    141|  int balance = parse(fields[3]), count;
+   63|    141|  if (balance < 0 || balance > MAX_BAL || !count_value(fields[5], &count))
   ------------------
-  |  Branch (63:7): [True: 0, False: 138]
-  |  Branch (63:22): [True: 1, False: 137]
-  |  Branch (63:43): [True: 8, False: 129]
+  |  Branch (63:7): [True: 0, False: 141]
+  |  Branch (63:22): [True: 1, False: 140]
+  |  Branch (63:43): [True: 8, False: 132]
   ------------------
    64|      9|    return false;
-   65|    129|  Account *a = &next[atoi(fields[0])];
-   66|    129|  if (a->status)
+   65|    132|  Account *a = &next[atoi(fields[0])];
+   66|    132|  if (a->status)
   ------------------
-  |  Branch (66:7): [True: 1, False: 128]
+  |  Branch (66:7): [True: 1, False: 131]
   ------------------
    67|      1|    return false;
-   68|    128|  *a = (Account){.status = fields[2][0], .balance = balance,
-   69|    128|                 .count = count, .np = EQ(fields[4], "NP")};
-   70|    128|  strcpy(a->owner, fields[1]);
-   71|    128|  return true;
-   72|    129|}
+   68|    131|  *a = (Account){.status = fields[2][0], .balance = balance,
+   69|    131|                 .count = count, .np = EQ(fields[4], "NP")};
+   70|    131|  strcpy(a->owner, fields[1]);
+   71|    131|  return true;
+   72|    132|}
    73|       |
    74|       |/* Normalize only a terminal CRLF pair; leave field content and bare CR intact. */
-   75|    296|static ssize_t read_account_line(char **line, size_t *capacity, FILE *input) {
-   76|    296|  ssize_t length = getline(line, capacity, input);
-   77|    296|  if (length >= 2 && (*line)[length - 2] == '\r' &&
+   75|    301|static ssize_t read_account_line(char **line, size_t *capacity, FILE *input) {
+   76|    301|  ssize_t length = getline(line, capacity, input);
+   77|    301|  if (length >= 2 && (*line)[length - 2] == '\r' &&
   ------------------
-  |  Branch (77:7): [True: 243, False: 53]
-  |  Branch (77:22): [True: 7, False: 236]
+  |  Branch (77:7): [True: 247, False: 54]
+  |  Branch (77:22): [True: 7, False: 240]
   ------------------
-   78|    296|      (*line)[length - 1] == '\n') {
+   78|    301|      (*line)[length - 1] == '\n') {
   ------------------
   |  Branch (78:7): [True: 7, False: 0]
   ------------------
    79|      7|    (*line)[length - 2] = '\n';
    80|      7|    (*line)[--length] = '\0';
    81|      7|  }
-   82|    296|  return length;
-   83|    296|}
+   82|    301|  return length;
+   83|    301|}
    84|       |
-   85|     89|bool load(void) {
-   86|     89|  loaded = false;
-   87|     89|  FILE *input = fopen(ACCOUNTS, "rb");
-   88|     89|  if (!input)
+   85|     90|bool load(void) {
+   86|     90|  loaded = false;
+   87|     90|  FILE *input = fopen(ACCOUNTS, "rb");
+   88|     90|  if (!input)
   ------------------
-  |  Branch (88:7): [True: 2, False: 87]
+  |  Branch (88:7): [True: 2, False: 88]
   ------------------
    89|      2|    return false;
-   90|     87|  Account *next = calloc(100000, sizeof *next);
-   91|     87|  locale_t locale = utf8_locale();
-   92|     87|  if (!next || !locale) {
+   90|     88|  Account *next = calloc(100000, sizeof *next);
+   91|     88|  locale_t locale = utf8_locale();
+   92|     88|  if (!next || !locale) {
   ------------------
-  |  Branch (92:7): [True: 0, False: 87]
-  |  Branch (92:16): [True: 0, False: 87]
+  |  Branch (92:7): [True: 0, False: 88]
+  |  Branch (92:16): [True: 0, False: 88]
   ------------------
    93|      0|    free(next);
    94|      0|    if (locale)
@@ -605,168 +605,168 @@
    96|      0|    fclose(input);
    97|      0|    return false;
    98|      0|  }
-   99|     87|  locale_t previous = uselocale(locale);
-  100|     87|  if (!previous) {
+   99|     88|  locale_t previous = uselocale(locale);
+  100|     88|  if (!previous) {
   ------------------
-  |  Branch (100:7): [True: 0, False: 87]
+  |  Branch (100:7): [True: 0, False: 88]
   ------------------
   101|      0|    free(next);
   102|      0|    freelocale(locale);
   103|      0|    fclose(input);
   104|      0|    return false;
   105|      0|  }
-  106|     87|  char *line = NULL;
-  107|     87|  size_t capacity = 0;
-  108|     87|  ssize_t length = read_account_line(&line, &capacity, input);
-  109|     87|  bool ok = length == (ssize_t)strlen(ACCOUNT_HEADER) &&
+  106|     88|  char *line = NULL;
+  107|     88|  size_t capacity = 0;
+  108|     88|  ssize_t length = read_account_line(&line, &capacity, input);
+  109|     88|  bool ok = length == (ssize_t)strlen(ACCOUNT_HEADER) &&
   ------------------
-  |  Branch (109:13): [True: 82, False: 5]
+  |  Branch (109:13): [True: 83, False: 5]
   ------------------
-  110|     87|            memcmp(line, ACCOUNT_HEADER, strlen(ACCOUNT_HEADER)) == 0;
+  110|     88|            memcmp(line, ACCOUNT_HEADER, strlen(ACCOUNT_HEADER)) == 0;
   ------------------
-  |  Branch (110:13): [True: 81, False: 1]
+  |  Branch (110:13): [True: 82, False: 1]
   ------------------
-  111|    243|  while (ok && (length = read_account_line(&line, &capacity, input)) >= 0) {
+  111|    247|  while (ok && (length = read_account_line(&line, &capacity, input)) >= 0) {
   ------------------
-  |  Branch (111:10): [True: 209, False: 34]
-  |  Branch (111:16): [True: 157, False: 52]
+  |  Branch (111:10): [True: 213, False: 34]
+  |  Branch (111:16): [True: 160, False: 53]
   ------------------
-  112|    157|    if (memchr(line, '\0', (size_t)length)) {
+  112|    160|    if (memchr(line, '\0', (size_t)length)) {
   ------------------
-  |  Branch (112:9): [True: 1, False: 156]
+  |  Branch (112:9): [True: 1, False: 159]
   ------------------
   113|      1|      ok = false;
   114|      1|      break;
   115|      1|    }
-  116|    156|    if (length && line[length - 1] == '\n')
+  116|    159|    if (length && line[length - 1] == '\n')
   ------------------
-  |  Branch (116:9): [True: 156, False: 0]
-  |  Branch (116:19): [True: 154, False: 2]
+  |  Branch (116:9): [True: 159, False: 0]
+  |  Branch (116:19): [True: 157, False: 2]
   ------------------
-  117|    154|      line[--length] = '\0';
-  118|    156|    ok = decode_row(line, next);
-  119|    156|  }
-  120|     87|  if (ferror(input) || !feof(input))
+  117|    157|      line[--length] = '\0';
+  118|    159|    ok = decode_row(line, next);
+  119|    159|  }
+  120|     88|  if (ferror(input) || !feof(input))
   ------------------
-  |  Branch (120:7): [True: 0, False: 87]
-  |  Branch (120:24): [True: 32, False: 55]
+  |  Branch (120:7): [True: 0, False: 88]
+  |  Branch (120:24): [True: 32, False: 56]
   ------------------
   121|     32|    ok = false;
-  122|     87|  if (fclose(input))
+  122|     88|  if (fclose(input))
   ------------------
-  |  Branch (122:7): [True: 0, False: 87]
+  |  Branch (122:7): [True: 0, False: 88]
   ------------------
   123|      0|    ok = false;
-  124|     87|  uselocale(previous);
-  125|     87|  freelocale(locale);
-  126|     87|  free(line);
-  127|     87|  if (ok) {
+  124|     88|  uselocale(previous);
+  125|     88|  freelocale(locale);
+  126|     88|  free(line);
+  127|     88|  if (ok) {
   ------------------
-  |  Branch (127:7): [True: 52, False: 35]
+  |  Branch (127:7): [True: 53, False: 35]
   ------------------
-  128|     52|    memcpy(accounts, next, sizeof accounts);
-  129|     52|    loaded = true;
-  130|     52|  }
-  131|     87|  free(next);
-  132|     87|  return ok;
-  133|     87|}
+  128|     53|    memcpy(accounts, next, sizeof accounts);
+  129|     53|    loaded = true;
+  130|     53|  }
+  131|     88|  free(next);
+  132|     88|  return ok;
+  133|     88|}
   134|       |
-  135|     84|static FILE *stage(char *path) {
-  136|     84|  int fd = mkstemp(path); /* Exclusive creation in the destination directory. */
-  137|     84|  if (fd < 0)
+  135|     86|static FILE *stage(char *path) {
+  136|     86|  int fd = mkstemp(path); /* Exclusive creation in the destination directory. */
+  137|     86|  if (fd < 0)
   ------------------
-  |  Branch (137:7): [True: 0, False: 84]
+  |  Branch (137:7): [True: 0, False: 86]
   ------------------
   138|      0|    return NULL;
-  139|     84|  FILE *stream = fdopen(fd, "w");
-  140|     84|  if (!stream) {
+  139|     86|  FILE *stream = fdopen(fd, "w");
+  140|     86|  if (!stream) {
   ------------------
-  |  Branch (140:7): [True: 0, False: 84]
+  |  Branch (140:7): [True: 0, False: 86]
   ------------------
   141|      0|    close(fd);
   142|      0|    unlink(path);
   143|      0|  }
-  144|     84|  return stream;
-  145|     84|}
+  144|     86|  return stream;
+  145|     86|}
   146|       |
-  147|     84|static bool finish(FILE *stream, bool ok) {
-  148|     84|  if (fflush(stream) || ferror(stream))
+  147|     86|static bool finish(FILE *stream, bool ok) {
+  148|     86|  if (fflush(stream) || ferror(stream))
   ------------------
-  |  Branch (148:7): [True: 0, False: 84]
-  |  Branch (148:25): [True: 0, False: 84]
+  |  Branch (148:7): [True: 0, False: 86]
+  |  Branch (148:25): [True: 0, False: 86]
   ------------------
   149|      0|    ok = false;
-  150|     84|  if (ok && fsync(fileno(stream)))
+  150|     86|  if (ok && fsync(fileno(stream)))
   ------------------
-  |  Branch (150:7): [True: 83, False: 1]
-  |  Branch (150:13): [True: 0, False: 83]
+  |  Branch (150:7): [True: 85, False: 1]
+  |  Branch (150:13): [True: 0, False: 85]
   ------------------
   151|      0|    ok = false;
-  152|     84|  if (fclose(stream))
+  152|     86|  if (fclose(stream))
   ------------------
-  |  Branch (152:7): [True: 0, False: 84]
+  |  Branch (152:7): [True: 0, False: 86]
   ------------------
   153|      0|    ok = false;
-  154|     84|  return ok;
-  155|     84|}
+  154|     86|  return ok;
+  155|     86|}
   156|       |
-  157|     42|static bool write_accounts(FILE *stream) {
-  158|     42|  if (fputs(ACCOUNT_HEADER, stream) == EOF)
+  157|     43|static bool write_accounts(FILE *stream) {
+  158|     43|  if (fputs(ACCOUNT_HEADER, stream) == EOF)
   ------------------
-  |  Branch (158:7): [True: 0, False: 42]
+  |  Branch (158:7): [True: 0, False: 43]
   ------------------
   159|      0|    return false;
-  160|  4.20M|  for (int id = 1; id <= 99999; id++) {
+  160|  4.30M|  for (int id = 1; id <= 99999; id++) {
   ------------------
-  |  Branch (160:20): [True: 4.19M, False: 42]
+  |  Branch (160:20): [True: 4.29M, False: 43]
   ------------------
-  161|  4.19M|    const Account *a = &accounts[id];
-  162|  4.19M|    if (!a->status || a->status == 'X')
+  161|  4.29M|    const Account *a = &accounts[id];
+  162|  4.29M|    if (!a->status || a->status == 'X')
   ------------------
-  |  Branch (162:9): [True: 4.19M, False: 112]
-  |  Branch (162:23): [True: 3, False: 109]
+  |  Branch (162:9): [True: 4.29M, False: 115]
+  |  Branch (162:23): [True: 3, False: 112]
   ------------------
-  163|  4.19M|      continue;
-  164|    109|    if ((a->status != 'A' && a->status != 'D') ||
+  163|  4.29M|      continue;
+  164|    112|    if ((a->status != 'A' && a->status != 'D') ||
   ------------------
-  |  Branch (164:10): [True: 32, False: 77]
-  |  Branch (164:30): [True: 0, False: 32]
+  |  Branch (164:10): [True: 33, False: 79]
+  |  Branch (164:30): [True: 0, False: 33]
   ------------------
-  165|    109|        !memchr(a->owner, '\0', sizeof a->owner) || !name_ok(a->owner) ||
+  165|    112|        !memchr(a->owner, '\0', sizeof a->owner) || !name_ok(a->owner) ||
   ------------------
-  |  Branch (165:9): [True: 0, False: 109]
-  |  Branch (165:53): [True: 0, False: 109]
+  |  Branch (165:9): [True: 0, False: 112]
+  |  Branch (165:53): [True: 0, False: 112]
   ------------------
-  166|    109|        a->balance < 0 || a->balance > MAX_BAL || a->count < 0)
+  166|    112|        a->balance < 0 || a->balance > MAX_BAL || a->count < 0)
   ------------------
-  |  Branch (166:9): [True: 0, False: 109]
-  |  Branch (166:27): [True: 0, False: 109]
-  |  Branch (166:51): [True: 0, False: 109]
+  |  Branch (166:9): [True: 0, False: 112]
+  |  Branch (166:27): [True: 0, False: 112]
+  |  Branch (166:51): [True: 0, False: 112]
   ------------------
   167|      0|      return false;
-  168|    109|    if (fprintf(stream, "%05d,%s,%c,%d.%02d,%s,%d\n", id, a->owner,
+  168|    112|    if (fprintf(stream, "%05d,%s,%c,%d.%02d,%s,%d\n", id, a->owner,
   ------------------
-  |  Branch (168:9): [True: 0, False: 109]
+  |  Branch (168:9): [True: 0, False: 112]
   ------------------
-  169|    109|                a->status, a->balance / 100, a->balance % 100,
-  170|    109|                a->np ? "NP" : "SP", a->count) < 0)
+  169|    112|                a->status, a->balance / 100, a->balance % 100,
+  170|    112|                a->np ? "NP" : "SP", a->count) < 0)
   ------------------
-  |  Branch (170:17): [True: 33, False: 76]
+  |  Branch (170:17): [True: 34, False: 78]
   ------------------
   171|      0|      return false;
-  172|    109|  }
-  173|     42|  return true;
-  174|     42|}
+  172|    112|  }
+  173|     43|  return true;
+  174|     43|}
   175|       |
-  176|     42|static bool write_events(FILE *stream, const Event *head) {
-  177|     42|  if (fputs(EVENT_HEADER, stream) == EOF)
+  176|     43|static bool write_events(FILE *stream, const Event *head) {
+  177|     43|  if (fputs(EVENT_HEADER, stream) == EOF)
   ------------------
-  |  Branch (177:7): [True: 0, False: 42]
+  |  Branch (177:7): [True: 0, False: 43]
   ------------------
   178|      0|    return false;
-  179|    213|  for (const Event *event = head; event; event = event->next) {
+  179|    214|  for (const Event *event = head; event; event = event->next) {
   ------------------
-  |  Branch (179:35): [True: 172, False: 41]
+  |  Branch (179:35): [True: 172, False: 42]
   ------------------
   180|    172|    size_t n = strnlen(event->row, sizeof event->row);
   181|    172|    if (!n || n == sizeof event->row || event->row[n - 1] != '\n' ||
@@ -786,86 +786,86 @@
   ------------------
   184|      1|      return false;
   185|    172|  }
-  186|     41|  return true;
-  187|     42|}
+  186|     42|  return true;
+  187|     43|}
   188|       |
-  189|     80|SaveResult save(Event *head) {
-  190|     80|  if (!loaded)
+  189|     81|SaveResult save(Event *head) {
+  190|     81|  if (!loaded)
   ------------------
-  |  Branch (190:7): [True: 35, False: 45]
+  |  Branch (190:7): [True: 35, False: 46]
   ------------------
   191|     35|    return SAVE_FAILED;
-  192|     45|  struct stat info;
-  193|     45|  if (lstat(BACKUP, &info) == 0)
+  192|     46|  struct stat info;
+  193|     46|  if (lstat(BACKUP, &info) == 0)
   ------------------
-  |  Branch (193:7): [True: 3, False: 42]
+  |  Branch (193:7): [True: 3, False: 43]
   ------------------
   194|      3|    return BACKUP_BUSY;
-  195|     42|  if (errno != ENOENT || lstat(ACCOUNTS, &info) || !S_ISREG(info.st_mode))
+  195|     43|  if (errno != ENOENT || lstat(ACCOUNTS, &info) || !S_ISREG(info.st_mode))
   ------------------
-  |  Branch (195:7): [True: 0, False: 42]
-  |  Branch (195:26): [True: 0, False: 42]
-  |  Branch (195:52): [True: 0, False: 42]
+  |  Branch (195:7): [True: 0, False: 43]
+  |  Branch (195:26): [True: 0, False: 43]
+  |  Branch (195:52): [True: 0, False: 43]
   ------------------
   196|      0|    return SAVE_FAILED;
-  197|     42|  locale_t locale = utf8_locale();
-  198|     42|  if (!locale)
+  197|     43|  locale_t locale = utf8_locale();
+  198|     43|  if (!locale)
   ------------------
-  |  Branch (198:7): [True: 0, False: 42]
+  |  Branch (198:7): [True: 0, False: 43]
   ------------------
   199|      0|    return SAVE_FAILED;
-  200|     42|  locale_t previous = uselocale(locale);
-  201|     42|  if (!previous) {
+  200|     43|  locale_t previous = uselocale(locale);
+  201|     43|  if (!previous) {
   ------------------
-  |  Branch (201:7): [True: 0, False: 42]
+  |  Branch (201:7): [True: 0, False: 43]
   ------------------
   202|      0|    freelocale(locale);
   203|      0|    return SAVE_FAILED;
   204|      0|  }
-  205|     42|  char account_stage[] = ACCOUNTS ".tmp.XXXXXX";
-  206|     42|  char event_stage[] = HISTORY ".tmp.XXXXXX";
-  207|     42|  FILE *a = stage(account_stage);
-  208|     42|  FILE *e = stage(event_stage);
-  209|     42|  bool ok = a && e;
+  205|     43|  char account_stage[] = ACCOUNTS ".tmp.XXXXXX";
+  206|     43|  char event_stage[] = HISTORY ".tmp.XXXXXX";
+  207|     43|  FILE *a = stage(account_stage);
+  208|     43|  FILE *e = stage(event_stage);
+  209|     43|  bool ok = a && e;
   ------------------
-  |  Branch (209:13): [True: 42, False: 0]
-  |  Branch (209:18): [True: 42, False: 0]
+  |  Branch (209:13): [True: 43, False: 0]
+  |  Branch (209:18): [True: 43, False: 0]
   ------------------
-  210|     42|  if (a)
+  210|     43|  if (a)
   ------------------
-  |  Branch (210:7): [True: 42, False: 0]
+  |  Branch (210:7): [True: 43, False: 0]
   ------------------
-  211|     42|    ok = finish(a, ok && write_accounts(a)) && ok;
+  211|     43|    ok = finish(a, ok && write_accounts(a)) && ok;
   ------------------
-  |  Branch (211:10): [True: 42, False: 0]
-  |  Branch (211:20): [True: 42, False: 0]
-  |  Branch (211:26): [True: 42, False: 0]
-  |  Branch (211:48): [True: 42, False: 0]
+  |  Branch (211:10): [True: 43, False: 0]
+  |  Branch (211:20): [True: 43, False: 0]
+  |  Branch (211:26): [True: 43, False: 0]
+  |  Branch (211:48): [True: 43, False: 0]
   ------------------
-  212|     42|  if (e)
+  212|     43|  if (e)
   ------------------
-  |  Branch (212:7): [True: 42, False: 0]
+  |  Branch (212:7): [True: 43, False: 0]
   ------------------
-  213|     42|    ok = finish(e, ok && write_events(e, head)) && ok;
+  213|     43|    ok = finish(e, ok && write_events(e, head)) && ok;
   ------------------
-  |  Branch (213:10): [True: 41, False: 1]
-  |  Branch (213:20): [True: 42, False: 0]
-  |  Branch (213:26): [True: 41, False: 1]
-  |  Branch (213:52): [True: 41, False: 0]
+  |  Branch (213:10): [True: 42, False: 1]
+  |  Branch (213:20): [True: 43, False: 0]
+  |  Branch (213:26): [True: 42, False: 1]
+  |  Branch (213:52): [True: 42, False: 0]
   ------------------
-  214|     42|  uselocale(previous);
-  215|     42|  freelocale(locale);
-  216|     42|  SaveResult result = SAVE_FAILED;
-  217|     42|  if (!ok)
+  214|     43|  uselocale(previous);
+  215|     43|  freelocale(locale);
+  216|     43|  SaveResult result = SAVE_FAILED;
+  217|     43|  if (!ok)
   ------------------
-  |  Branch (217:7): [True: 1, False: 41]
+  |  Branch (217:7): [True: 1, False: 42]
   ------------------
   218|      1|    goto cleanup;
   219|       |  /* link fails rather than replacing a pre-existing backup, including a
   220|       |   * dangling symlink. Until both stages are complete no original is changed. */
-  221|     41|  if (link(ACCOUNTS, BACKUP)) {
+  221|     42|  if (link(ACCOUNTS, BACKUP)) {
   ------------------
-  |  Branch (221:7): [True: 0, False: 41]
+  |  Branch (221:7): [True: 0, False: 42]
   ------------------
   222|      0|    result = errno == EEXIST ? BACKUP_BUSY : SAVE_FAILED;
   ------------------
@@ -873,17 +873,17 @@
   ------------------
   223|      0|    goto cleanup;
   224|      0|  }
-  225|     41|  if (rename(account_stage, ACCOUNTS)) {
+  225|     42|  if (rename(account_stage, ACCOUNTS)) {
   ------------------
-  |  Branch (225:7): [True: 0, False: 41]
+  |  Branch (225:7): [True: 0, False: 42]
   ------------------
   226|       |    /* The original is still in place even if backup cleanup fails. */
   227|      0|    unlink(BACKUP);
   228|      0|    goto cleanup;
   229|      0|  }
-  230|     41|  if (rename(event_stage, HISTORY)) {
+  230|     42|  if (rename(event_stage, HISTORY)) {
   ------------------
-  |  Branch (230:7): [True: 2, False: 39]
+  |  Branch (230:7): [True: 2, False: 40]
   ------------------
   231|      2|    if (rename(BACKUP, ACCOUNTS))
   ------------------
@@ -892,43 +892,43 @@
   232|      1|      result = RESTORE_FAILED;
   233|      2|    goto cleanup;
   234|      2|  }
-  235|     39|  result = unlink(BACKUP) ? BACKUP_RETAINED : SAVED;
+  235|     40|  result = unlink(BACKUP) ? BACKUP_RETAINED : SAVED;
   ------------------
-  |  Branch (235:12): [True: 1, False: 38]
+  |  Branch (235:12): [True: 1, False: 39]
   ------------------
-  236|     42|cleanup:
+  236|     43|cleanup:
   237|       |  /* Never unlink a name for which exclusive creation failed. */
-  238|     42|  if (a)
+  238|     43|  if (a)
   ------------------
-  |  Branch (238:7): [True: 42, False: 0]
+  |  Branch (238:7): [True: 43, False: 0]
   ------------------
-  239|     42|    unlink(account_stage);
-  240|     42|  if (e)
+  239|     43|    unlink(account_stage);
+  240|     43|  if (e)
   ------------------
-  |  Branch (240:7): [True: 42, False: 0]
+  |  Branch (240:7): [True: 43, False: 0]
   ------------------
-  241|     42|    unlink(event_stage);
-  242|     42|  return result;
-  243|     39|}
+  241|     43|    unlink(event_stage);
+  242|     43|  return result;
+  243|     40|}
 
 /tmp/run/src/session.c:
     1|       |#include "bank.h"
-    2|     29|bool login(Session *s, const char *owner) {
+    2|     30|bool login(Session *s, const char *owner) {
     3|   200k|  for (int i = 1; i <= 99999; i++) {
   ------------------
   |  Branch (3:19): [True: 200k, False: 2]
   ------------------
     4|   200k|    if (accounts[i].status == 'A' && EQ(accounts[i].owner, owner)) {
   ------------------
-  |  Branch (4:9): [True: 29, False: 199k]
+  |  Branch (4:9): [True: 30, False: 199k]
   ------------------
-    5|     27|      *s = (Session){0};
-    6|     27|      strcpy(s->owner, owner);
-    7|     27|      return true;
-    8|     27|    }
+    5|     28|      *s = (Session){0};
+    6|     28|      strcpy(s->owner, owner);
+    7|     28|      return true;
+    8|     28|    }
     9|   200k|  }
    10|      2|  return false;
-   11|     29|}
+   11|     30|}
    12|     91|bool allowed(int slot, int used, int value) {
    13|     91|  int limit = 200000;
    14|     91|  if (slot == 0)
@@ -957,25 +957,25 @@
    10|       |  ReadResult result;
    11|       |} Input;
    12|       |
-   13|  1.14k|static const char *read_field(Input *input, const char *label) {
-   14|  1.14k|  if (input->result != FIELD_OK)
+   13|  1.15k|static const char *read_field(Input *input, const char *label) {
+   14|  1.15k|  if (input->result != FIELD_OK)
   ------------------
-  |  Branch (14:7): [True: 1, False: 1.14k]
+  |  Branch (14:7): [True: 1, False: 1.15k]
   ------------------
    15|      1|    return "";
-   16|  1.14k|  printf("%s> ", label);
-   17|  1.14k|  fflush(stdout);
-   18|  1.14k|  ssize_t n = getline(&input->line, &input->capacity, stdin);
-   19|  1.14k|  if (n < 0) {
+   16|  1.15k|  printf("%s> ", label);
+   17|  1.15k|  fflush(stdout);
+   18|  1.15k|  ssize_t n = getline(&input->line, &input->capacity, stdin);
+   19|  1.15k|  if (n < 0) {
   ------------------
-  |  Branch (19:7): [True: 2, False: 1.14k]
+  |  Branch (19:7): [True: 3, False: 1.14k]
   ------------------
-   20|      2|    input->result = feof(stdin) ? FIELD_EOF : FIELD_ERROR;
+   20|      3|    input->result = feof(stdin) ? FIELD_EOF : FIELD_ERROR;
   ------------------
-  |  Branch (20:21): [True: 2, False: 0]
+  |  Branch (20:21): [True: 3, False: 0]
   ------------------
-   21|      2|    return "";
-   22|      2|  }
+   21|      3|    return "";
+   22|      3|  }
    23|  1.14k|  if (memchr(input->line, '\0', (size_t)n))
   ------------------
   |  Branch (23:7): [True: 1, False: 1.14k]
@@ -984,185 +984,185 @@
    25|  1.14k|  if (n && input->line[n - 1] == '\n') {
   ------------------
   |  Branch (25:7): [True: 1.14k, False: 0]
-  |  Branch (25:12): [True: 1.14k, False: 0]
+  |  Branch (25:12): [True: 1.14k, False: 1]
   ------------------
    26|  1.14k|    input->line[--n] = '\0';
    27|  1.14k|    if (n && input->line[n - 1] == '\r')
   ------------------
-  |  Branch (27:9): [True: 1.13k, False: 2]
-  |  Branch (27:14): [True: 4, False: 1.13k]
+  |  Branch (27:9): [True: 1.14k, False: 2]
+  |  Branch (27:14): [True: 4, False: 1.14k]
   ------------------
    28|      4|      input->line[--n] = '\0';
    29|  1.14k|  }
    30|  1.14k|  return input->line;
    31|  1.14k|}
    32|       |
-   33|    847|static void copy_field(Input *input, const char *label, char *dest, size_t size) {
-   34|    847|  const char *value = read_field(input, label);
-   35|    847|  size_t length = strlen(value);
-   36|    847|  if (length >= size)
+   33|    855|static void copy_field(Input *input, const char *label, char *dest, size_t size) {
+   34|    855|  const char *value = read_field(input, label);
+   35|    855|  size_t length = strlen(value);
+   36|    855|  if (length >= size)
   ------------------
-  |  Branch (36:7): [True: 0, False: 847]
+  |  Branch (36:7): [True: 1, False: 854]
   ------------------
-   37|      0|    strcpy(dest, ",invalid");
-   38|    847|  else
-   39|    847|    memcpy(dest, value, length + 1);
-   40|    847|}
+   37|      1|    strcpy(dest, ",invalid");
+   38|    854|  else
+   39|    854|    memcpy(dest, value, length + 1);
+   40|    855|}
    41|       |
-   42|     34|static int report_save(Event *events) {
-   43|     34|  switch (save(events)) {
+   42|     35|static int report_save(Event *events) {
+   43|     35|  switch (save(events)) {
   ------------------
-  |  Branch (43:11): [True: 0, False: 34]
+  |  Branch (43:11): [True: 0, False: 35]
   ------------------
-   44|     31|  case SAVED:
+   44|     32|  case SAVED:
   ------------------
-  |  Branch (44:3): [True: 31, False: 3]
+  |  Branch (44:3): [True: 32, False: 3]
   ------------------
-   45|     31|    puts("OK logout");
-   46|     31|    return 0;
+   45|     32|    puts("OK logout");
+   46|     32|    return 0;
    47|      1|  case BACKUP_RETAINED:
   ------------------
-  |  Branch (47:3): [True: 1, False: 33]
+  |  Branch (47:3): [True: 1, False: 34]
   ------------------
    48|      1|    puts("OK logout (backup retained)");
    49|      1|    return 0;
    50|      1|  case BACKUP_BUSY:
   ------------------
-  |  Branch (50:3): [True: 1, False: 33]
+  |  Branch (50:3): [True: 1, False: 34]
   ------------------
    51|      1|    puts("File error backup unavailable; check data/accounts.csv.bak");
    52|      1|    break;
    53|      1|  case RESTORE_FAILED:
   ------------------
-  |  Branch (53:3): [True: 1, False: 33]
+  |  Branch (53:3): [True: 1, False: 34]
   ------------------
    54|      1|    puts("File error restore failed; original retained in data/accounts.csv.bak");
    55|      1|    break;
    56|      0|  case SAVE_FAILED:
   ------------------
-  |  Branch (56:3): [True: 0, False: 34]
+  |  Branch (56:3): [True: 0, False: 35]
   ------------------
    57|      0|    puts("File error save");
    58|      0|    break;
-   59|     34|  }
+   59|     35|  }
    60|      2|  return 1;
-   61|     34|}
+   61|     35|}
    62|       |
-   63|     38|int main(void) {
-   64|     38|  if (!setlocale(LC_CTYPE, "C.UTF-8") && !setlocale(LC_CTYPE, "en_US.UTF-8")) {
+   63|     40|int main(void) {
+   64|     40|  if (!setlocale(LC_CTYPE, "C.UTF-8") && !setlocale(LC_CTYPE, "en_US.UTF-8")) {
   ------------------
-  |  Branch (64:7): [True: 0, False: 38]
+  |  Branch (64:7): [True: 0, False: 40]
   |  Branch (64:42): [True: 0, False: 0]
   ------------------
    65|      0|    puts("Environment error: UTF-8 locale unavailable");
    66|      0|    return 1;
    67|      0|  }
-   68|     38|  Input input = {0};
-   69|     38|  Session session = {0};
-   70|     38|  Event *head = NULL, **tail = &head;
-   71|     38|  bool active = false;
-   72|     38|  int status = 1;
-   73|    396|  for (;;) {
-   74|    396|    char cmd[32], id[16], owner[81] = "", target[16] = "", company[16] = "";
-   75|    396|    copy_field(&input, "Command", cmd, sizeof cmd);
-   76|    396|    if (input.result != FIELD_OK)
+   68|     40|  Input input = {0};
+   69|     40|  Session session = {0};
+   70|     40|  Event *head = NULL, **tail = &head;
+   71|     40|  bool active = false;
+   72|     40|  int status = 1;
+   73|    400|  for (;;) {
+   74|    400|    char cmd[32], id[16], owner[81] = "", target[16] = "", company[16] = "";
+   75|    400|    copy_field(&input, "Command", cmd, sizeof cmd);
+   76|    400|    if (input.result != FIELD_OK)
   ------------------
-  |  Branch (76:9): [True: 1, False: 395]
+  |  Branch (76:9): [True: 1, False: 399]
   ------------------
    77|      1|      break;
-   78|    395|    if (EQ(cmd, "login")) {
-   79|     42|      if (active) {
+   78|    399|    if (EQ(cmd, "login")) {
+   79|     44|      if (active) {
   ------------------
-  |  Branch (79:11): [True: 1, False: 41]
+  |  Branch (79:11): [True: 1, False: 43]
   ------------------
    80|      1|        puts("Rule already logged in");
    81|      1|        continue;
    82|      1|      }
-   83|     41|      char mode[16];
-   84|     41|      copy_field(&input, "Mode", mode, sizeof mode);
-   85|     41|      if (EQ(mode, "standard"))
-   86|     26|        copy_field(&input, "Owner", owner, sizeof owner);
-   87|     41|      if (input.result != FIELD_OK)
+   83|     43|      char mode[16];
+   84|     43|      copy_field(&input, "Mode", mode, sizeof mode);
+   85|     43|      if (EQ(mode, "standard"))
+   86|     28|        copy_field(&input, "Owner", owner, sizeof owner);
+   87|     43|      if (input.result != FIELD_OK)
   ------------------
-  |  Branch (87:11): [True: 0, False: 41]
+  |  Branch (87:11): [True: 1, False: 42]
   ------------------
-   88|      0|        break;
-   89|     41|      if (!EQ(mode, "standard") && !EQ(mode, "admin")) {
+   88|      1|        break;
+   89|     42|      if (!EQ(mode, "standard") && !EQ(mode, "admin")) {
   ------------------
-  |  Branch (89:11): [True: 15, False: 26]
+  |  Branch (89:11): [True: 15, False: 27]
   |  Branch (89:36): [True: 1, False: 14]
   ------------------
    90|      1|        puts("Malformed mode");
    91|      1|        continue;
    92|      1|      }
-   93|     40|      if (EQ(mode, "standard") && !name_ok(owner)) {
+   93|     41|      if (EQ(mode, "standard") && !name_ok(owner)) {
   ------------------
-  |  Branch (93:35): [True: 1, False: 25]
+  |  Branch (93:35): [True: 1, False: 26]
   ------------------
    94|      1|        puts("Malformed owner");
    95|      1|        continue;
    96|      1|      }
-   97|     39|      if (!load()) {
+   97|     40|      if (!load()) {
   ------------------
-  |  Branch (97:11): [True: 2, False: 37]
+  |  Branch (97:11): [True: 2, False: 38]
   ------------------
    98|      2|        puts("File error accounts");
    99|      2|        break;
   100|      2|      }
-  101|     37|      if (EQ(mode, "admin")) {
+  101|     38|      if (EQ(mode, "admin")) {
   102|     12|        session = (Session){.admin = true};
   103|     12|        active = true;
-  104|     25|      } else {
-  105|     25|        active = login(&session, owner);
-  106|     25|      }
-  107|     37|      puts(active ? "OK login" : "Rule no active account");
+  104|     26|      } else {
+  105|     26|        active = login(&session, owner);
+  106|     26|      }
+  107|     38|      puts(active ? "OK login" : "Rule no active account");
   ------------------
-  |  Branch (107:12): [True: 36, False: 1]
+  |  Branch (107:12): [True: 37, False: 1]
   ------------------
-  108|     37|      continue;
-  109|     39|    }
-  110|    353|    if (!active) {
+  108|     38|      continue;
+  109|     40|    }
+  110|    355|    if (!active) {
   ------------------
-  |  Branch (110:9): [True: 10, False: 343]
+  |  Branch (110:9): [True: 10, False: 345]
   ------------------
   111|     10|      puts("Rule login required");
   112|     10|      continue;
   113|     10|    }
-  114|    343|    if (EQ(cmd, "logout")) {
-  115|     34|      status = report_save(head);
-  116|     34|      session = (Session){0};
-  117|     34|      break;
-  118|     34|    }
+  114|    345|    if (EQ(cmd, "logout")) {
+  115|     35|      status = report_save(head);
+  116|     35|      session = (Session){0};
+  117|     35|      break;
+  118|     35|    }
   119|       |
-  120|    309|    bool create = EQ(cmd, "create"), transfer = EQ(cmd, "transfer");
-  121|    309|    bool bill = EQ(cmd, "paybill");
-  122|    309|    bool admin = create || EQ(cmd, "delete") || EQ(cmd, "disable") ||
+  120|    310|    bool create = EQ(cmd, "create"), transfer = EQ(cmd, "transfer");
+  121|    310|    bool bill = EQ(cmd, "paybill");
+  122|    310|    bool admin = create || EQ(cmd, "delete") || EQ(cmd, "disable") ||
   ------------------
-  |  Branch (122:18): [True: 9, False: 300]
+  |  Branch (122:18): [True: 9, False: 301]
   ------------------
-  123|    309|                 EQ(cmd, "changeplan");
-  124|    309|    if (admin && !session.admin) {
+  123|    310|                 EQ(cmd, "changeplan");
+  124|    310|    if (admin && !session.admin) {
   ------------------
-  |  Branch (124:9): [True: 19, False: 290]
+  |  Branch (124:9): [True: 19, False: 291]
   |  Branch (124:18): [True: 4, False: 15]
   ------------------
   125|      4|      puts("Rule admin only");
   126|      4|      continue;
   127|      4|    }
-  128|    305|    if (!admin && !transfer && !bill && !EQ(cmd, "deposit") &&
+  128|    306|    if (!admin && !transfer && !bill && !EQ(cmd, "deposit") &&
   ------------------
-  |  Branch (128:9): [True: 290, False: 15]
-  |  Branch (128:19): [True: 284, False: 6]
-  |  Branch (128:32): [True: 231, False: 53]
-  |  Branch (128:41): [True: 41, False: 190]
+  |  Branch (128:9): [True: 291, False: 15]
+  |  Branch (128:19): [True: 285, False: 6]
+  |  Branch (128:32): [True: 232, False: 53]
+  |  Branch (128:41): [True: 42, False: 190]
   ------------------
-  129|    305|        !EQ(cmd, "withdrawal")) {
+  129|    306|        !EQ(cmd, "withdrawal")) {
   ------------------
-  |  Branch (129:9): [True: 1, False: 40]
+  |  Branch (129:9): [True: 2, False: 40]
   ------------------
-  130|      1|      puts("Malformed command");
-  131|      1|      continue;
-  132|      1|    }
+  130|      2|      puts("Malformed command");
+  131|      2|      continue;
+  132|      2|    }
   133|    304|    copy_field(&input, "Account", id, sizeof id);
   134|    304|    if (session.admin)
   ------------------
@@ -1212,27 +1212,27 @@
   157|    165|      printf("OK %s\n", cmd);
   158|    165|    }
   159|    303|  }
-  160|     38|  if (input.result == FIELD_EOF) {
+  160|     40|  if (input.result == FIELD_EOF) {
   ------------------
-  |  Branch (160:7): [True: 2, False: 36]
+  |  Branch (160:7): [True: 3, False: 37]
   ------------------
-  161|      2|    puts("Incomplete session");
-  162|      2|    status = 2;
-  163|     36|  } else if (input.result == FIELD_ERROR) {
+  161|      3|    puts("Incomplete session");
+  162|      3|    status = 2;
+  163|     37|  } else if (input.result == FIELD_ERROR) {
   ------------------
-  |  Branch (163:14): [True: 0, False: 36]
+  |  Branch (163:14): [True: 0, False: 37]
   ------------------
   164|      0|    puts("Input error or insufficient memory");
   165|      0|  }
-  166|     38|  free(input.line);
-  167|    203|  while (head) {
+  166|     40|  free(input.line);
+  167|    205|  while (head) {
   ------------------
-  |  Branch (167:10): [True: 165, False: 38]
+  |  Branch (167:10): [True: 165, False: 40]
   ------------------
   168|    165|    Event *next = head->next;
   169|    165|    free(head);
   170|    165|    head = next;
   171|    165|  }
-  172|     38|  return status;
-  173|     38|}
+  172|     40|  return status;
+  173|     40|}
 

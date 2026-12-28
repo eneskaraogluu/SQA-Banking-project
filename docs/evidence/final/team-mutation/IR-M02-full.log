@@ -1,7 +1,7 @@
 $ make test
 "build/enes_check"
 Enes validation/session tests passed.
-TEAM_CC="cc" CC="/tmp/tmpgx04tvna/IR-M02/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
+TEAM_CC="cc" CC="/tmp/tmpjhyt2t8e/IR-M02/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
 Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
 COMPILED: both Eylul test binaries
 PASS EY-A01 lookup existing

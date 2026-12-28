@@ -1,6 +1,6 @@
 $ make build CC=cc
-make[1]: Entering directory '/tmp/tmppcxnnlqt/500'
+make[1]: Entering directory '/tmp/tmp_nipwfg2/500'
 make[1]: Nothing to be done for 'build'.
-make[1]: Leaving directory '/tmp/tmppcxnnlqt/500'
+make[1]: Leaving directory '/tmp/tmp_nipwfg2/500'
 
 exit=0

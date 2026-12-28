@@ -1,7 +1,7 @@
 $ make build CC=cc
-make[1]: Entering directory '/tmp/tmppcxnnlqt/600'
+make[1]: Entering directory '/tmp/tmp_nipwfg2/600'
 mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c src/main.c -o "build/bank"
-make[1]: Leaving directory '/tmp/tmppcxnnlqt/600'
+make[1]: Leaving directory '/tmp/tmp_nipwfg2/600'
 
 exit=0

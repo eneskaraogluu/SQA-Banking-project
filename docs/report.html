@@ -27,161 +27,43 @@
 </head>
 <body>
 <h1>Banking System — SQA Final Report</h1>
-<p>Repository: <a href="https://github.com/eneskaraogluu/SQA-Banking-project">eneskaraogluu/SQA-Banking-project</a> ·
-Team: <strong>Enes Karaoğlu</strong>, <strong>Eylül Kalfa</strong>, <strong>İrem Su Köse</strong>.
-The same report is available as <a href="report.html">report.html</a> and <a href="final_report.pdf">final_report.pdf</a>.</p>
+<p>Repository: <a href="https://github.com/eneskaraogluu/SQA-Banking-project">eneskaraogluu/SQA-Banking-project</a> · Team: <strong>Enes Karaoğlu</strong>, <strong>Eylül Kalfa</strong>, <strong>İrem Su Köse</strong>. The same report is available as <a href="report.html">report.html</a> and <a href="final_report.pdf">final_report.pdf</a>.</p>
 <h2>1. Requirements and Design</h2>
-<p>We built a command-line banking simulator in C17. One run handles one session,
-from login to logout. A standard user works on their own active accounts, and an
-administrator can also create, delete and disable accounts and change plans. All
-data is fictional and stays in two local CSV files, <code>data/accounts.csv</code> and
-<code>data/transactions.csv</code>. We store money as integer kuruş to avoid rounding errors.</p>
-<p>We kept the banking rules apart from console and file code so that we could test
-them separately:</p>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>What it does</th>
-<th>Owner</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>src/validation.c</code></td>
-<td>Checks account IDs, UTF-8 owner names and amounts</td>
-<td>Enes</td>
-</tr>
-<tr>
-<td><code>src/session.c</code></td>
-<td>Handles standard login and the session limits</td>
-<td>Enes</td>
-</tr>
-<tr>
-<td><code>src/account.c</code></td>
-<td>Creates, deletes and disables accounts, changes plans</td>
-<td>Eylül</td>
-</tr>
-<tr>
-<td><code>src/file_handler.c</code></td>
-<td>Loads the accounts and saves both files with a backup</td>
-<td>Eylül</td>
-</tr>
-<tr>
-<td><code>src/transaction.c</code></td>
-<td>Checks funds and fees, then updates balances and counts</td>
-<td>İrem</td>
-</tr>
-<tr>
-<td><code>src/main.c</code></td>
-<td>Reads commands, prints messages and sets the exit code</td>
-<td>İrem</td>
-</tr>
-</tbody>
-</table>
-<p>A command changes nothing in memory until every check has passed. The files are
-written only at logout. If the input ends earlier, the session is discarded.</p>
+<p>We built a command-line banking simulator in C17. One run handles one session, from login to logout. A standard user works on their own active accounts, and an administrator can also create, delete and disable accounts and change plans. All data is fictional and stays in two local CSV files, <code>data/accounts.csv</code> and <code>data/transactions.csv</code>. We store money as integer kuruş to avoid rounding errors.</p>
+<p>We kept the banking rules apart from console and file code so that we could test them separately:</p>
+<table><thead><tr><th>Module</th><th>What it does</th><th>Owner</th></tr></thead><tbody>
+<tr><td><code>src/validation.c</code></td><td>Checks account IDs, UTF-8 owner names and amounts</td><td>Enes</td></tr>
+<tr><td><code>src/session.c</code></td><td>Handles standard login and the session limits</td><td>Enes</td></tr>
+<tr><td><code>src/account.c</code></td><td>Creates, deletes and disables accounts, changes plans</td><td>Eylül</td></tr>
+<tr><td><code>src/file_handler.c</code></td><td>Loads the accounts and saves both files with a backup</td><td>Eylül</td></tr>
+<tr><td><code>src/transaction.c</code></td><td>Checks funds and fees, then updates balances and counts</td><td>İrem</td></tr>
+<tr><td><code>src/main.c</code></td><td>Reads commands, prints messages and sets the exit code</td><td>İrem</td></tr>
+</tbody></table>
+<p>A command changes nothing in memory until every check has passed. The files are written only at logout. If the input ends earlier, the session is discarded.</p>
 <h2>2. Test Strategy and Results</h2>
-<p>Our <a href="irem_test_plan.md">test plan</a> lists the risks, test levels, selection methods
-and completion criteria. The <a href="evidence/final/test-cases.csv">test ledger</a> describes
-all 99 test cases with their inputs, expected results, evidence and verdicts.</p>
-<table>
-<thead>
-<tr>
-<th>Result</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Test cases passed / failed</td>
-<td>99 / 0</td>
-</tr>
-<tr>
-<td>Requirement rules exercised</td>
-<td>94 of 94 (100%), see the <a href="evidence/final/traceability/rtm-results.csv">RTM</a></td>
-</tr>
-<tr>
-<td>Memory and undefined behavior checks</td>
-<td>No errors in the <a href="evidence/final/team-sanitizer.log">sanitizer run</a></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Functionality (§5.2):</strong> We split FR, GR and FS into 94 small rules and linked
-  each one to at least one test. For example, standard users are refused all four
-  administrative commands both in the CLI (<code>IR-S01</code>, <code>IR-S24</code>) and inside
-  <code>perform()</code> (<code>IR-I08</code>).</li>
-<li><strong>Gray-box selection (§5.1):</strong> Knowing the code helped us choose tests. The five
-  slots of <code>Session.totals[5]</code> led to separate limit tests (<code>EN-LIMIT</code>, <code>IR-I05</code>,
-  <code>IR-I07</code>). The <code>'X'</code> mark on deleted accounts and the <code>fresh</code> flag led to
-  <code>EY-A10</code>, <code>EY-A11</code>, <code>EY-A17</code> and <code>IR-I03</code>. The backup steps in <code>file_handler.c</code>
-  led to the fault tests <code>EY-S01</code> and <code>EY-S02</code>.</li>
-<li><strong>Boundaries (§5.3):</strong> We tested around each limit: name lengths 0, 1, 19, 20 and
-  21, balances at 0.00 and 99,999.99 TL after fees, and the session limits one
-  kuruş above the allowed total.</li>
-<li><strong>Random tests (§5.3):</strong> We used Python's <code>random.Random</code> with fixed seeds.
-  <code>IR-G01</code> (seed <code>260121</code>) sends 120 deposits, 56 accepted and 64 rejected.
-  <code>IR-G02</code> (seed <code>260122</code>) sends 120 mixed deposits, withdrawals and bill payments,
-  72 accepted and 48 rejected. A separate calculation in the test predicts every
-  message, balance and history row. We had 0 failures in 240 requests.</li>
-<li><strong>Robustness (§5.3):</strong> We also tried a 4096-zero amount (<code>IR-S07</code>), NUL bytes
-  (<code>IR-S14</code>, <code>EY-F21</code>), CRLF input (<code>IR-S16</code>, <code>EY-F22</code>, <code>EY-F23</code>) and input that
-  ends too early (<code>IR-S03</code>, <code>IR-S20</code>).</li>
-<li><strong>Outputs (§5.4):</strong> The CLI tests produce the success message of all ten commands
-  and the <code>Malformed</code> and <code>Rule</code> errors. They also cover the incomplete session
-  message and the file errors for a missing or bad accounts file, a busy backup and
-  a failed restore. We tested the causes of two messages only below the CLI:
-  <code>Rule counter overflow</code> (<code>EY-A16</code>, <code>IR-I04</code>) and <code>File error save</code> (<code>EY-F17</code>,
-  <code>EY-F18</code>).
-  The saved files cover both statuses, both plans, all eight history row types and
-  an empty history.</li>
-</ul>
-<p><strong>Assignment example (§4.3).</strong> <code>IR-A01</code> replays the example session. The console
-and both CSV files match the expected files byte for byte. Ahmet ends with
-1149.85 TL and count 3, Mehmet with 400.00 TL and count 1, and Ayse is unchanged.</p>
+<p>Our <a href="irem_test_plan.md">test plan</a> lists the risks, test levels, selection methods and completion criteria. The <a href="evidence/final/test-cases.csv">test ledger</a> describes all 101 test cases with their inputs, expected results, evidence and verdicts.</p>
+<table><thead><tr><th>Result</th><th>Value</th></tr></thead><tbody>
+<tr><td>Test cases passed / failed</td><td>101 / 0</td></tr>
+<tr><td>Requirement rules exercised</td><td>94 of 94 (100%), see the <a href="evidence/final/traceability/rtm-results.csv">RTM</a></td></tr>
+<tr><td>Memory and undefined behavior checks</td><td>No errors in the <a href="evidence/final/team-sanitizer.log">sanitizer run</a></td></tr>
+</tbody></table>
+<ul><li><strong>Functionality (§5.2):</strong> We split FR, GR and FS into 94 small rules and linked each one to at least one test. For example, standard users are refused all four administrative commands both in the CLI (<code>IR-S01</code>, <code>IR-S24</code>) and inside <code>perform()</code> (<code>IR-I08</code>).</li><li><strong>Gray-box selection (§5.1):</strong> Knowing the code helped us choose tests. The five slots of <code>Session.totals[5]</code> led to separate limit tests (<code>EN-LIMIT</code>, <code>IR-I05</code>, <code>IR-I07</code>). The <code>&#x27;X&#x27;</code> mark on deleted accounts and the <code>fresh</code> flag led to <code>EY-A10</code>, <code>EY-A11</code>, <code>EY-A17</code> and <code>IR-I03</code>. The backup steps in <code>file_handler.c</code> led to the fault tests <code>EY-S01</code> and <code>EY-S02</code>.</li><li><strong>Boundaries (§5.3):</strong> We tested around each limit: name lengths 0, 1, 19, 20 and 21, balances at 0.00 and 99,999.99 TL after fees, and the session limits one kuruş above the allowed total.</li><li><strong>Random tests (§5.3):</strong> We used Python&#x27;s <code>random.Random</code> with fixed seeds. <code>IR-G01</code> (seed <code>260121</code>) sends 120 deposits, 56 accepted and 64 rejected. <code>IR-G02</code> (seed <code>260122</code>) sends 120 mixed deposits, withdrawals and bill payments, 72 accepted and 48 rejected. A separate calculation in the test predicts every message, balance and history row. We had 0 failures in 240 requests.</li><li><strong>Robustness (§5.3):</strong> We also tried a 4096-zero amount (<code>IR-S07</code>), NUL bytes (<code>IR-S14</code>, <code>EY-F21</code>), CRLF input (<code>IR-S16</code>, <code>EY-F22</code>, <code>EY-F23</code>), overlong CLI commands and a final line without a trailing newline (<code>IR-S26</code>), and input that ends too early during login or mid-session (<code>IR-S03</code>, <code>IR-S20</code>, <code>IR-S27</code>).</li><li><strong>Outputs (§5.4):</strong> The CLI tests produce the success message of all ten commands and the <code>Malformed</code> and <code>Rule</code> errors. They also cover the incomplete session message and the file errors for a missing or bad accounts file, a busy backup and a failed restore. We tested the causes of two messages only below the CLI: <code>Rule counter overflow</code> (<code>EY-A16</code>, <code>IR-I04</code>) and <code>File error save</code> (<code>EY-F17</code>, <code>EY-F18</code>). The saved files cover both statuses, both plans, all eight history row types and an empty history.</li></ul>
+<p><strong>Assignment example (§4.3).</strong> <code>IR-A01</code> replays the example session. The console and both CSV files match the expected files byte for byte. Ahmet ends with 1149.85 TL and count 3, Mehmet with 400.00 TL and count 1, and Ayse is unchanged.</p>
 <h2>3. Clean-Copy Runs and Demo</h2>
 <p>We repeated the full verification in Linux Docker containers without network access:</p>
-<table>
-<thead>
-<tr>
-<th>Date (UTC)</th>
-<th>Run</th>
-<th>Log</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2026-12-26</td>
-<td>First clean copy, commit <code>c0ec0f5</code></td>
-<td><a href="evidence/final/clean-copy-eylul-first.log">clean-copy-eylul-first.log</a></td>
-<td>Passed, 90/90 rules</td>
-</tr>
-<tr>
-<td>2026-12-27</td>
-<td>Docker run started by Eylül</td>
-<td><a href="evidence/final/clean-copy-eylul-student.log">clean-copy-eylul-student.log</a></td>
-<td>Passed, 90/90 rules</td>
-</tr>
-<tr>
-<td>2026-12-28</td>
-<td>After adding <code>IR-I08</code>, <code>IR-S24</code> and <code>IR-S25</code></td>
-<td><a href="evidence/final/verify.log">verify.log</a></td>
-<td>Passed, 94/94 rules</td>
-</tr>
-</tbody>
-</table>
-<p>One command builds the program and runs all tests: <code>make verify</code>. To try the
-program by hand, first copy the sample accounts:</p>
-<pre><code class="language-sh">make build
+<table><thead><tr><th>Date (UTC)</th><th>Run</th><th>Log</th><th>Result</th></tr></thead><tbody>
+<tr><td>2026-12-26</td><td>First clean copy, commit <code>c0ec0f5</code></td><td><a href="evidence/final/clean-copy-eylul-first.log">clean-copy-eylul-first.log</a></td><td>Passed, 90/90 rules</td></tr>
+<tr><td>2026-12-27</td><td>Docker run started by Eylül</td><td><a href="evidence/final/clean-copy-eylul-student.log">clean-copy-eylul-student.log</a></td><td>Passed, 90/90 rules</td></tr>
+<tr><td>2026-12-28</td><td>After adding <code>IR-I08</code>, <code>IR-S24</code>–<code>IR-S27</code></td><td><a href="evidence/final/verify.log">verify.log</a></td><td>Passed, 94/94 rules, 101 tests</td></tr>
+</tbody></table>
+<p>One command builds the program and runs all tests: <code>make verify</code>. To try the program by hand, first copy the sample accounts:</p>
+<pre><code>make build
 mkdir -p demo/data
 cp tests/fixtures/pdf/accounts.csv demo/data/
-cd demo &amp;&amp; ../build/bank
-</code></pre>
-<p>The steps to repeat our results are in <a href="evidence/final/REPRODUCE.md">REPRODUCE.md</a>,
-and the commit history is in <a href="evidence/final/git-history.txt">git-history.txt</a>.</p>
+cd demo &amp;&amp; ../build/bank</code></pre>
+<p>The steps to repeat our results are in <a href="evidence/final/REPRODUCE.md">REPRODUCE.md</a>, and the commit history is in <a href="evidence/final/git-history.txt">git-history.txt</a>.</p>
 <h2>4. Structural and Data-Flow Coverage (§6)</h2>
+
 <div class="cfg-grid">
 <figure class="cfg-card">
 <figcaption><strong>CFG 1 — <code>resulting()</code></strong> (<code>src/transaction.c:5–14</code>, 8 nodes, 10 edges, V(G) = 4)</figcaption>
@@ -270,272 +152,60 @@ and the commit history is in <a href="evidence/final/git-history.txt">git-histor
 </figure>
 </div>
 
-
-<p>We merged the Clang/LLVM profiles of all seven test programs
-(<code>evidence/final/team-coverage/summary.txt</code>):</p>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th style="text-align: right;">Lines</th>
-<th style="text-align: right;">Branches</th>
-<th style="text-align: right;">Functions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>src/validation.c</code></td>
-<td style="text-align: right;">38/38 (100.00%)</td>
-<td style="text-align: right;">26/26 (100.00%)</td>
-<td style="text-align: right;">3/3</td>
-</tr>
-<tr>
-<td><code>src/session.c</code></td>
-<td style="text-align: right;">18/18 (100.00%)</td>
-<td style="text-align: right;">10/10 (100.00%)</td>
-<td style="text-align: right;">2/2</td>
-</tr>
-<tr>
-<td><code>src/account.c</code></td>
-<td style="text-align: right;">43/43 (100.00%)</td>
-<td style="text-align: right;">56/56 (100.00%)</td>
-<td style="text-align: right;">2/2</td>
-</tr>
-<tr>
-<td><code>src/transaction.c</code></td>
-<td style="text-align: right;">100/103 (97.09%)</td>
-<td style="text-align: right;">134/148 (90.54%)</td>
-<td style="text-align: right;">6/6</td>
-</tr>
-<tr>
-<td><code>src/main.c</code></td>
-<td style="text-align: right;">143/156 (91.67%)</td>
-<td style="text-align: right;">94/106 (88.68%)</td>
-<td style="text-align: right;">4/4</td>
-</tr>
-<tr>
-<td><code>src/file_handler.c</code></td>
-<td style="text-align: right;">177/212 (83.49%)</td>
-<td style="text-align: right;">142/196 (72.45%)</td>
-<td style="text-align: right;">10/10</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>519/570 (91.05%)</strong></td>
-<td style="text-align: right;"><strong>462/542 (85.24%)</strong></td>
-<td style="text-align: right;"><strong>27/27</strong></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Statements:</strong> 392 of 434 (<strong>90.32%</strong>), listed in
-  <a href="evidence/final/team-coverage/statements.csv">statements.csv</a>. The tool could not
-  place one declaration at <code>transaction.c:49</code>, so we count it as not covered.</li>
-<li><strong>Decisions:</strong> 264 of 301 outcomes (<strong>87.71%</strong>), listed in
-  <a href="evidence/final/team-coverage/decisions.csv">decisions.csv</a>.</li>
-</ul>
+<p>We merged the Clang/LLVM profiles of all seven test programs (<code>evidence/final/team-coverage/summary.txt</code>):</p>
+<table><thead><tr><th>Module</th><th>Lines</th><th>Branches</th><th>Functions</th></tr></thead><tbody>
+<tr><td><code>src/validation.c</code></td><td>38/38 (100.00%)</td><td>26/26 (100.00%)</td><td>3/3</td></tr>
+<tr><td><code>src/session.c</code></td><td>18/18 (100.00%)</td><td>10/10 (100.00%)</td><td>2/2</td></tr>
+<tr><td><code>src/account.c</code></td><td>43/43 (100.00%)</td><td>56/56 (100.00%)</td><td>2/2</td></tr>
+<tr><td><code>src/transaction.c</code></td><td>100/103 (97.09%)</td><td>134/148 (90.54%)</td><td>6/6</td></tr>
+<tr><td><code>src/main.c</code></td><td>145/156 (92.95%)</td><td>97/106 (91.51%)</td><td>4/4</td></tr>
+<tr><td><code>src/file_handler.c</code></td><td>177/212 (83.49%)</td><td>142/196 (72.45%)</td><td>10/10</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>521/570 (91.40%)</strong></td><td><strong>465/542 (85.79%)</strong></td><td><strong>27/27</strong></td></tr>
+</tbody></table>
+<ul><li><strong>Statements:</strong> 394 of 434 (<strong>90.78%</strong>), listed in <a href="evidence/final/team-coverage/statements.csv">statements.csv</a>. The tool could not place one declaration at <code>transaction.c:49</code>, so we count it as not covered.</li><li><strong>Decisions:</strong> 267 of 301 outcomes (<strong>88.70%</strong>), listed in <a href="evidence/final/team-coverage/decisions.csv">decisions.csv</a>.</li></ul>
 <h3>Techniques, criteria and gaps</h3>
-<table>
-<thead>
-<tr>
-<th>Technique</th>
-<th>How we selected and when we stopped</th>
-<th>Achieved</th>
-<th>Gaps</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Statement and decision</td>
-<td>All six modules. Done when every missed decision outcome is explained.</td>
-<td>90.32% and 87.71%</td>
-<td>37 outcomes, explained below. None in <code>validation.c</code>, <code>session.c</code> or <code>account.c</code>.</td>
-</tr>
-<tr>
-<td>Basic block</td>
-<td><code>manage()</code> (<a href="analysis/eylul_account_file_analysis.md">Eylül</a>), <code>resulting()</code> (<a href="analysis/irem_resulting.md">İrem</a>) and <code>allowed()</code> (<a href="analysis/enes_allowed_analysis.md">Enes</a>)</td>
-<td>All blocks visited</td>
-<td>None</td>
-</tr>
-<tr>
-<td>Condition</td>
-<td>The range check in <code>resulting()</code> and the target check in <code>perform()</code> (<a href="analysis/irem_team_coverage.md">analysis</a>)</td>
-<td>Each condition seen true and false. Skipped ones are marked separately.</td>
-<td>None in these two decisions</td>
-</tr>
-<tr>
-<td>Loop</td>
-<td>Event writing (<code>file_handler.c:176</code>) and event cleanup (<code>main.c:167</code>) with 0, 1, 2 and more events</td>
-<td>All four cases</td>
-<td>The account scan always runs 99,999 times, so shorter runs are impossible</td>
-</tr>
-<tr>
-<td>Path</td>
-<td>Control flow graphs of <code>resulting()</code> (V(G) = 4) and <code>allowed()</code> (V(G) = 3)</td>
-<td>All feasible independent paths</td>
-<td>A withdrawal cannot push a valid balance above the maximum, so that path cannot run</td>
-</tr>
-<tr>
-<td>Data flow</td>
-<td><code>next</code>, <code>amount</code> and <code>deposit</code> in <code>resulting()</code> (<a href="analysis/irem_resulting.md">analysis</a>)</td>
-<td>All-Defs 5/5, All-Uses 15/15, All C-Uses/Some P-Uses 7/7, All P-Uses/Some C-Uses 11/11, All P-Uses 9/9</td>
-<td>One infeasible pair, for the same reason</td>
-</tr>
-</tbody>
-</table>
-<h3>The 37 decision outcomes we did not reach</h3>
-<table>
-<thead>
-<tr>
-<th>Group</th>
-<th style="text-align: right;">Count</th>
-<th>Where</th>
-<th>Why</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Disk and system call failures</td>
-<td style="text-align: right;">25</td>
-<td><code>file_handler.c:20, 92, 94 (T/F), 100, 122, 137, 140, 148, 150, 152, 158, 168, 177, 195, 198, 201, 210, 212, 221, 222 (T/F), 225, 238, 240</code></td>
-<td>They need a full disk, a failing system call or a missing locale. We did not inject these.</td>
-</tr>
-<tr>
-<td>Safety checks</td>
-<td style="text-align: right;">4</td>
-<td><code>file_handler.c:164</code>, <code>transaction.c:22, 46, 78</code></td>
-<td>The program never passes such values, so normal use cannot reach them.</td>
-</tr>
-<tr>
-<td>Memory, locale and input failures</td>
-<td style="text-align: right;">4</td>
-<td><code>main.c:20, 64, 145, 163</code></td>
-<td>They need the operating system to fail.</td>
-</tr>
-<tr>
-<td>Possible but not tested in the CLI</td>
-<td style="text-align: right;">4</td>
-<td><code>main.c:25</code> (last line without a newline), <code>main.c:36</code> (field longer than its limit of 16, 32 or 81 bytes), <code>main.c:56</code> (<code>SAVE_FAILED</code>), <code>main.c:87</code> (input ends during login)</td>
-<td>We tested <code>SAVE_FAILED</code> at integration level. The other three remain open gaps.</td>
-</tr>
-</tbody>
-</table>
+<table><thead><tr><th>Technique</th><th>How we selected and when we stopped</th><th>Achieved</th><th>Gaps</th></tr></thead><tbody>
+<tr><td>Statement and decision</td><td>All six modules. Done when every missed decision outcome is explained.</td><td>90.78% and 88.70%</td><td>34 outcomes, explained below. None in <code>validation.c</code>, <code>session.c</code> or <code>account.c</code>.</td></tr>
+<tr><td>Basic block</td><td><code>manage()</code> (<a href="analysis/eylul_account_file_analysis.md">Eylül</a>), <code>resulting()</code> (<a href="analysis/irem_resulting.md">İrem</a>) and <code>allowed()</code> (<a href="analysis/enes_allowed_analysis.md">Enes</a>)</td><td>All blocks visited</td><td>None</td></tr>
+<tr><td>Condition</td><td>The range check in <code>resulting()</code> and the target check in <code>perform()</code> (<a href="analysis/irem_team_coverage.md">analysis</a>)</td><td>Each condition seen true and false. Skipped ones are marked separately.</td><td>None in these two decisions</td></tr>
+<tr><td>Loop</td><td>Event writing (<code>file_handler.c:176</code>) and event cleanup (<code>main.c:167</code>) with 0, 1, 2 and more events</td><td>All four cases</td><td>The account scan always runs 99,999 times, so shorter runs are impossible</td></tr>
+<tr><td>Path</td><td>Control flow graphs of <code>resulting()</code> (V(G) = 4) and <code>allowed()</code> (V(G) = 3)</td><td>All feasible independent paths</td><td>A withdrawal cannot push a valid balance above the maximum, so that path cannot run</td></tr>
+<tr><td>Data flow</td><td><code>next</code>, <code>amount</code> and <code>deposit</code> in <code>resulting()</code> (<a href="analysis/irem_resulting.md">analysis</a>)</td><td>All-Defs 5/5, All-Uses 15/15, All C-Uses/Some P-Uses 7/7, All P-Uses/Some C-Uses 11/11, All P-Uses 9/9</td><td>One infeasible pair, for the same reason</td></tr>
+</tbody></table>
+<h3>The 34 decision outcomes we did not reach</h3>
+<table><thead><tr><th>Group</th><th>Count</th><th>Where</th><th>Why</th></tr></thead><tbody>
+<tr><td>Disk and system call failures</td><td>25</td><td><code>file_handler.c:20, 92, 94 (T/F), 100, 122, 137, 140, 148, 150, 152, 158, 168, 177, 195, 198, 201, 210, 212, 221, 222 (T/F), 225, 238, 240</code></td><td>They need a full disk, a failing system call or a missing locale. We did not inject these.</td></tr>
+<tr><td>Safety checks</td><td>4</td><td><code>file_handler.c:164</code>, <code>transaction.c:22, 46, 78</code></td><td>The program never passes such values, so normal use cannot reach them.</td></tr>
+<tr><td>Memory, locale and input failures</td><td>4</td><td><code>main.c:20, 64, 145, 163</code></td><td>They need the operating system to fail.</td></tr>
+<tr><td>Integration-tested only (not triggered at CLI)</td><td>1</td><td><code>main.c:56</code> (<code>SAVE_FAILED</code>)</td><td>Verified directly via <code>save()</code> in <code>EY-F17</code> and <code>EY-F18</code>; all three previously open CLI stdin edge cases (<code>main.c:25, 36, 87</code>) are now covered by <code>IR-S26</code> and <code>IR-S27</code>.</td></tr>
+</tbody></table>
 <h2>5. Mutation and Regression Testing (§7)</h2>
-<p>The project has three mutants per member: one value, one decision and one statement
-change. We ran the same nine mutants against two test sets
-(<a href="evidence/final/team-mutation/matrix.csv">results</a>):</p>
-<ul>
-<li><strong>Initial score, assignment example only (<code>IR-A01</code>):</strong> 4 of 9 killed (<strong>44.44%</strong>).
-  <code>EN-M02</code>, <code>EY-M01</code>, <code>EY-M02</code>, <code>EY-M03</code> and <code>IR-M02</code> survived.</li>
-<li><strong>Final score, full test suite:</strong> 9 of 9 killed (<strong>100%</strong>). <code>EN-LIMIT</code>, <code>EY-A06</code>,
-  <code>EY-A08</code>, <code>EY-A15</code> and <code>IR-U03</code> caught the five survivors.</li>
-</ul>
-<p>All nine compiled and none was equivalent. The first set was small on purpose. The
-higher score comes from the boundary and count tests in the full suite.</p>
-<p><strong>Regression:</strong> In a separate copy we changed the withdrawal limit from 500 TL to
-600 TL, updated the affected tests, and then restored 500 TL. All three runs
-passed (<code>evidence/final/regression/</code>).</p>
+<p>The project has three mutants per member: one value, one decision and one statement change. We ran the same nine mutants against two test sets (<a href="evidence/final/team-mutation/matrix.csv">results</a>):</p>
+<ul><li><strong>Initial score, assignment example only (<code>IR-A01</code>):</strong> 4 of 9 killed (<strong>44.44%</strong>). <code>EN-M02</code>, <code>EY-M01</code>, <code>EY-M02</code>, <code>EY-M03</code> and <code>IR-M02</code> survived.</li><li><strong>Final score, full test suite:</strong> 9 of 9 killed (<strong>100%</strong>). <code>EN-LIMIT</code>, <code>EY-A06</code>, <code>EY-A08</code>, <code>EY-A15</code> and <code>IR-U03</code> caught the five survivors.</li></ul>
+<p>All nine compiled and none was equivalent. The first set was small on purpose. The higher score comes from the boundary and count tests in the full suite.</p>
+<p><strong>Regression:</strong> In a separate copy we changed the withdrawal limit from 500 TL to 600 TL, updated the affected tests, and then restored 500 TL. All three runs passed (<code>evidence/final/regression/</code>).</p>
 <h2>6. Findings and Fixes</h2>
-<table>
-<thead>
-<tr>
-<th>Finding</th>
-<th>What we did</th>
-<th>Test we kept</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Accounts files with Windows (CRLF) line endings were rejected</td>
-<td>Fixed the loader in <code>8b86e23</code> (<a href="evidence/eylul/crlf-regression-before.log">before</a>, <a href="evidence/eylul/crlf-regression-after.log">after</a>)</td>
-<td><code>EY-F22</code>, <code>EY-F23</code></td>
-</tr>
-<tr>
-<td>Exit codes for a kept backup and a failed restore had no test (89 of 90 rules)</td>
-<td>Added fault tests. The code was correct.</td>
-<td><code>EY-S01</code>, <code>EY-S02</code></td>
-</tr>
-<tr>
-<td>Only <code>create</code> was tested as forbidden for standard users</td>
-<td>Added tests for <code>delete</code>, <code>disable</code> and <code>changeplan</code>. The code was correct.</td>
-<td><code>IR-S24</code>, <code>IR-I08</code></td>
-</tr>
-<tr>
-<td>Some error messages never appeared in a CLI test</td>
-<td>Added a case for these messages. The code was correct.</td>
-<td><code>IR-S25</code></td>
-</tr>
-</tbody>
-</table>
+<table><thead><tr><th>Finding</th><th>What we did</th><th>Test we kept</th></tr></thead><tbody>
+<tr><td>Accounts files with Windows (CRLF) line endings were rejected</td><td>Fixed the loader in <code>8b86e23</code> (<a href="evidence/eylul/crlf-regression-before.log">before</a>, <a href="evidence/eylul/crlf-regression-after.log">after</a>)</td><td><code>EY-F22</code>, <code>EY-F23</code></td></tr>
+<tr><td>Exit codes for a kept backup and a failed restore had no test (89 of 90 rules)</td><td>Added fault tests. The code was correct.</td><td><code>EY-S01</code>, <code>EY-S02</code></td></tr>
+<tr><td>Only <code>create</code> was tested as forbidden for standard users</td><td>Added tests for <code>delete</code>, <code>disable</code> and <code>changeplan</code>. The code was correct.</td><td><code>IR-S24</code>, <code>IR-I08</code></td></tr>
+<tr><td>Some error messages never appeared in a CLI test</td><td>Added a case for these messages. The code was correct.</td><td><code>IR-S25</code></td></tr>
+<tr><td>Three CLI stdin edge cases lacked automated tests (no trailing newline, overlong command, EOF mid-login)</td><td>Added automated CLI tests closing all three gaps. The code was correct.</td><td><code>IR-S26</code>, <code>IR-S27</code></td></tr>
+</tbody></table>
 <h2>7. Limitations</h2>
-<ul>
-<li>If the computer crashes between replacing the two files, they can disagree. The
-  program also assumes that only one copy is running.</li>
-<li>It needs a POSIX system (Linux or macOS). It rejects an accounts file that starts
-  with a UTF-8 byte order mark.</li>
-<li>The random tests cover deposits, withdrawals and bill payments, but not transfers.</li>
-<li>We expanded the test plan to all modules on 28 December, after implementation.</li>
-<li>PR #4, PR #5 and the tests added on 28 December were checked after they were
-  already on <code>main</code>.</li>
-</ul>
+<ul><li>If the computer crashes between replacing the two files, they can disagree. The program also assumes that only one copy is running.</li><li>It needs a POSIX system (Linux or macOS). It rejects an accounts file that starts with a UTF-8 byte order mark.</li><li>The random tests cover deposits, withdrawals and bill payments, but not transfers.</li><li><strong>Process timing (§1.2, §1.3, §5):</strong> The team agreed on the shared C interfaces (<code>include/*.h</code>) and module boundaries before coding (<code>8789a6c</code>), but the written test plan (<code>docs/irem_test_plan.md</code>) was committed during PR #3 and expanded to all three members on 28 December rather than written in full prior to PR #1.</li><li><strong>Review timing (§1.2):</strong> PR #2 and PR #6 were reviewed before merging; PR #4, PR #5, and the 28 December test additions were independently checked after merging and marked Done on the team board only after both tests and reviews passed.</li></ul>
 <h2>8. Teamwork (§1.2 and §8.2)</h2>
-<p>We used a <a href="team_board.md">Kanban board</a>, short-lived Git branches and pull requests,
-and ran the tests before merging.</p>
-<ul>
-<li><strong>Reviews before merging:</strong> Enes reviewed
-  <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504">PR #2</a> and
-  <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436">PR #6</a>.</li>
-<li><strong>Checks after merging:</strong> <a href="reviews/eylul_pr4.md">PR #4</a> and
-  <a href="reviews/irem_pr5.md">PR #5</a> each have a written technical check. İrem and Eylül
-  also reviewed the changes of 28 December before submission.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Pair session</th>
-<th>Driver and navigator</th>
-<th>Topic</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="pairing/enes-irem.md">2026-12-25</a></td>
-<td>Enes and İrem</td>
-<td>Admin limit test <code>EN-S01</code> and session mutants</td>
-</tr>
-<tr>
-<td><a href="pairing/enes-eylul.md">2026-12-26</a></td>
-<td>Enes and Eylül</td>
-<td>CRLF tests and logout failure tests</td>
-</tr>
-<tr>
-<td><a href="pairing/eylul-irem.md">2026-12-27</a></td>
-<td>Eylül and İrem</td>
-<td>Error priority in <code>paybill</code> (<code>IR-S23</code>)</td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Area of responsibility</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="contributions/enes.md">Enes Karaoğlu</a></td>
-<td>Validation and session modules with their tests, <code>EN-S01</code>, <code>EN-M01</code>–<code>EN-M03</code>, <code>IR-I08</code>, <code>IR-S24</code>, <code>IR-S25</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/1">PR #1</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/5">PR #5</a>)</td>
-</tr>
-<tr>
-<td><a href="contributions/eylul.md">Eylül Kalfa</a></td>
-<td>Account and file modules with their tests, CRLF fix, <code>EY-S01</code>, <code>EY-S02</code>, <code>EY-M01</code>–<code>EY-M03</code>, clean-copy run (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/2">PR #2</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6">PR #6</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/8">PR #8</a>)</td>
-</tr>
-<tr>
-<td><a href="contributions/irem.md">İrem Su Köse</a></td>
-<td>Transaction and CLI modules, system and random tests, control and data flow analysis, RTM, <code>IR-M01</code>–<code>IR-M03</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/3">PR #3</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/4">PR #4</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/7">PR #7</a>)</td>
-</tr>
-</tbody>
-</table>
+<p>We used a <a href="team_board.md">Kanban board</a>, short-lived Git branches and pull requests, and ran the tests before merging.</p>
+<ul><li><strong>Reviews before merging:</strong> Enes reviewed <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504">PR #2</a> and <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436">PR #6</a>.</li><li><strong>Checks after merging:</strong> <a href="reviews/eylul_pr4.md">PR #4</a> and <a href="reviews/irem_pr5.md">PR #5</a> each have a written technical check. İrem and Eylül also reviewed the changes of 28 December before submission.</li></ul>
+<table><thead><tr><th>Pair session</th><th>Driver and navigator</th><th>Topic</th></tr></thead><tbody>
+<tr><td><a href="pairing/enes-irem.md">2026-12-25</a></td><td>Enes and İrem</td><td>Admin limit test <code>EN-S01</code> and session mutants</td></tr>
+<tr><td><a href="pairing/enes-eylul.md">2026-12-26</a></td><td>Enes and Eylül</td><td>CRLF tests and logout failure tests</td></tr>
+<tr><td><a href="pairing/eylul-irem.md">2026-12-27</a></td><td>Eylül and İrem</td><td>Error priority in <code>paybill</code> (<code>IR-S23</code>)</td></tr>
+</tbody></table>
+<table><thead><tr><th>Member</th><th>Area of responsibility</th></tr></thead><tbody>
+<tr><td><a href="contributions/enes.md">Enes Karaoğlu</a></td><td>Validation and session modules with their tests, <code>EN-S01</code>, <code>EN-M01</code>–<code>EN-M03</code>, <code>IR-I08</code>, <code>IR-S24</code>, <code>IR-S25</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/1">PR #1</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/5">PR #5</a>)</td></tr>
+<tr><td><a href="contributions/eylul.md">Eylül Kalfa</a></td><td>Account and file modules with their tests, CRLF fix, <code>EY-S01</code>, <code>EY-S02</code>, <code>EY-M01</code>–<code>EY-M03</code>, clean-copy run (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/2">PR #2</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/6">PR #6</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/8">PR #8</a>)</td></tr>
+<tr><td><a href="contributions/irem.md">İrem Su Köse</a></td><td>Transaction and CLI modules, system and random tests, control and data flow analysis, RTM, <code>IR-M01</code>–<code>IR-M03</code> (<a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/3">PR #3</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/4">PR #4</a>, <a href="https://github.com/eneskaraogluu/SQA-Banking-project/pull/7">PR #7</a>)</td></tr>
+</tbody></table>
 </body>
 </html>

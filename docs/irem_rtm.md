@@ -26,6 +26,6 @@ commands (`FR-01`–`FR-10`, including standard-mode rejection of `create`,
 `delete`, `disable`, and `changeplan` in `IR-S24` and `IR-I08`, and malformed
 login owner rejection in `IR-S25`), business rules (`GR-01`–`GR-06`), and
 file/persistence rules (`FS-01`–`FS-03`, including `EY-S01` and `EY-S02`).
-See the full 99-case ledger in `docs/evidence/final/test-cases.csv` and the
+See the full 101-case ledger in `docs/evidence/final/test-cases.csv` and the
 isolated evidence for [GR-06.05](evidence/irem/gr-06.05.txt) and
 [GR-04.06](evidence/enes/gr-04.06.md).
