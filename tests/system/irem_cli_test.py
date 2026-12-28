@@ -415,5 +415,12 @@ check("IR-S27",
       "Command> Mode> Owner> Incomplete session\n",
       accounts, previous, status=2)
 
+# GR-06.05: correcting only the company exposes the amount error.
+check("IR-S28",
+      standard + "paybill\n00001\nXX\nabc\npaybill\n00001\nEC\nabc\nlogout\n",
+      std_out + "Command> Account> Company> Amount> Malformed company\n"
+      "Command> Account> Company> Amount> Malformed amount\n" + logout,
+      accounts, history, old=history)
+
 if args.case and args.case not in results:
     cli.error(f"Unknown test case: {args.case}")
