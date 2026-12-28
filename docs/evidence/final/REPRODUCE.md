@@ -1,8 +1,6 @@
-The [source record](../../../SOURCE_REVISION.txt) identifies the packaged
-`main` revision. The logs in this folder come from the 28 December run of the 94-rule
-suite. The `clean-copy-eylul-*` files are the earlier 90-rule runs on
-`c0ec0f5deb1466fbafcd49f1216cbce63358f620`. The production C code is the same in both,
-and the later suite adds IR-I08, IR-S24, IR-S25 and one parser assertion. Start from this archive extracted
+The release verification at 39883b6 covers 103 cases and 94 rules. The new run refreshed verify.log, system, mutation, regression, traceability and sanitizer evidence. The earlier team coverage and team mutation artifacts remain historical. The 101-case run is archived as verify-101.log.
+
+Start from this archive extracted
 to a fresh Linux directory, or check out the packaged revision on Linux and copy the
 `scripts/delivery` helpers from the archive. Linux Docker and native Ubuntu
 are both suitable. The supplied Dockerfile installs Clang, LLVM and their

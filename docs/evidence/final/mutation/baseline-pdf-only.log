@@ -1,4 +1,4 @@
-$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /scratch/docker_out/mutation/baseline-pilot-cases --pdf-only
+$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /tmp/b/build/final/mutation/baseline-pilot-cases --pdf-only
 PASS IR-A01
 
 exit=0
