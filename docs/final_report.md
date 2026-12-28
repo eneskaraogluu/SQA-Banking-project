@@ -31,11 +31,11 @@ written only at logout. If the input ends earlier, the session is discarded.
 
 Our [test plan](irem_test_plan.md) lists the risks, test levels, selection methods
 and completion criteria. The [test ledger](evidence/final/test-cases.csv) describes
-all 101 test cases with their inputs, expected results, evidence and verdicts.
+all 103 test cases with their inputs, expected results, evidence and verdicts.
 
 | Result | Value |
 |---|---|
-| Test cases passed / failed | 101 / 0 |
+| Test cases passed / failed | 103 / 0 |
 | Requirement rules exercised | 94 of 94 (100%), see the [RTM](evidence/final/traceability/rtm-results.csv) |
 | Memory and undefined behavior checks | No errors in the [sanitizer run](evidence/final/team-sanitizer.log) |
 
@@ -81,7 +81,7 @@ We repeated the full verification in Linux Docker containers without network acc
 |---|---|---|---|
 | 2026-12-26 | First clean copy, commit `c0ec0f5` | [clean-copy-eylul-first.log](evidence/final/clean-copy-eylul-first.log) | Passed, 90/90 rules |
 | 2026-12-27 | Docker run started by Eylül | [clean-copy-eylul-student.log](evidence/final/clean-copy-eylul-student.log) | Passed, 90/90 rules |
-| 2026-12-28 | After adding `IR-I08`, `IR-S24`–`IR-S27` | [verify.log](evidence/final/verify.log) | Passed, 94/94 rules, 101 tests |
+| 2026-12-28 | After adding `IR-I08`, `IR-S24`–`IR-S27` | [verify-101.log](evidence/final/verify-101.log) | Passed, 94/94 rules, 101 tests |
 
 One command builds the program and runs all tests: `make verify`. To try the
 program by hand, first copy the sample accounts:
@@ -177,9 +177,9 @@ passed (`evidence/final/regression/`).
   test plan (`docs/irem_test_plan.md`) was committed during PR #3 and expanded to
   all three members on 28 December rather than written in full prior to PR #1.
 - **Review timing (§1.2):** PR #2 and PR #6 were reviewed before merging; PR #4,
-  PR #5, and the 28 December test additions were independently checked after
-  merging and marked Done on the team board only after both tests and reviews
-  passed.
+  PR #5 and the tests added on 28 December were checked after they were already
+  on `main`. `IR-S26` and `IR-S27` were the last addition. They passed the full
+  test suite but have no separate review record.
 
 ## 8. Teamwork (§1.2 and §8.2)
 
@@ -191,7 +191,7 @@ and ran the tests before merging.
   [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436).
 - **Checks after merging:** [PR #4](reviews/eylul_pr4.md) and
   [PR #5](reviews/irem_pr5.md) each have a written technical check. İrem and Eylül
-  also reviewed the changes of 28 December before submission.
+  also reviewed `IR-I08`, `IR-S24` and `IR-S25` before submission.
 
 | Pair session | Driver and navigator | Topic |
 |---|---|---|
@@ -201,6 +201,22 @@ and ran the tests before merging.
 
 | Member | Area of responsibility |
 |---|---|
-| [Enes Karaoğlu](contributions/enes.md) | Validation and session modules with their tests, `EN-S01`, `EN-M01`–`EN-M03`, `IR-I08`, `IR-S24`, `IR-S25` ([PR #1](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [PR #5](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5)) |
+| [Enes Karaoğlu](contributions/enes.md) | Validation and session modules with their tests, `EN-S01`, `EN-M01`–`EN-M03`, `IR-I08`, `IR-S24`–`IR-S27` ([PR #1](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [PR #5](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5)) |
 | [Eylül Kalfa](contributions/eylul.md) | Account and file modules with their tests, CRLF fix, `EY-S01`, `EY-S02`, `EY-M01`–`EY-M03`, clean-copy run ([PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2), [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6), [PR #8](https://github.com/eneskaraogluu/SQA-Banking-project/pull/8)) |
 | [İrem Su Köse](contributions/irem.md) | Transaction and CLI modules, system and random tests, control and data flow analysis, RTM, `IR-M01`–`IR-M03` ([PR #3](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [PR #4](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4), [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7)) |
+
+## 9. Corrective actions and review evidence
+
+The original written plan was incomplete when coding began. Checks for #4 and #5 followed their merges. The team prepared the follow-up plan and test drafts together, then merged the plan before integrating either test. Eylül Kalfa approved each revision below before merge on 28 December 2026. Times are UTC.
+
+| Status | Scope | Reviewed | Approval | Merge |
+|---|---|---|---|---|
+| Done | [PR #11](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11) · Test plan | b3e134d | [09:06:14](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11#pullrequestreview-6528173539) | [a28aa5d](https://github.com/eneskaraogluu/SQA-Banking-project/commit/a28aa5d) · 09:08:41 |
+| Done | [PR #12](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12) · IR-S28 | aad20a7 | [09:14:31](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12#pullrequestreview-6528266666) | [cd79f06](https://github.com/eneskaraogluu/SQA-Banking-project/commit/cd79f06) · 09:15:42 |
+| Done | [PR #13](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13) · EN-S02 | 4d412e4 | [09:18:59](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13#pullrequestreview-6528313223) | [39883b6](https://github.com/eneskaraogluu/SQA-Banking-project/commit/39883b6) · 09:20:25 |
+
+IR-S28 holds the amount at abc and changes only the company from XX to EC. The error changes from Malformed company to Malformed amount. Neither CSV changes.
+
+EN-S02 crosses the withdrawal and EC payment limits by 0.01 each. Four accepted transactions and four 0.05 fees reduce the balance from 6000.00 to 3499.78.
+
+After merge 39883b6, make verify passed on Linux. The ledger contains 103 passing cases. All 94 rules passed, including GR-06.05 and GR-04.06. The sanitizer run also passed. Earlier coverage and team mutation figures describe the prior run.

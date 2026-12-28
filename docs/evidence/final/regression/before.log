@@ -1,4 +1,4 @@
-$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /scratch/docker_out/regression/before --withdrawal-cap 500
+$ /usr/local/bin/python3 tests/system/irem_cli_test.py build/bank /tmp/b/build/final/regression/before --withdrawal-cap 500
 PASS IR-A01
 PASS IR-S01
 PASS IR-S02
@@ -39,5 +39,7 @@ PASS IR-S24
 PASS IR-S25
 PASS IR-S26
 PASS IR-S27
+PASS IR-S28
+PASS EN-S02
 
 exit=0

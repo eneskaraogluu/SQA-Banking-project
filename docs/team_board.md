@@ -16,7 +16,7 @@ every completed item to its repository commit or verification artifact.
 | Done | Enes & Eylül | Pair programming — CRLF regression and `FS-01.08` save outcomes (2026-12-26) | [Enes–Eylül pairing record](pairing/enes-eylul.md) |
 | Done | Eylül & İrem | Pair programming — `PR #4` `IR-S23` review and verification check (2026-12-27) | [Eylül–İrem pairing record](pairing/eylul-irem.md) |
 | Done | İrem & Eylül | Documentation cleanup, gray-box/shotgun/Agile sections, and student Docker run | [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7), [PR #8](https://github.com/eneskaraogluu/SQA-Banking-project/pull/8), `clean-copy-eylul-student.log` |
-| Done | Enes | Authorization & CLI edge-case tests (`IR-I08`, `IR-S24`–`IR-S27`), 94/94 RTM, 101-case test ledger, and final report. Reviewed by İrem and Eylül on 2026-12-28. | [Final report](final_report.md), [verify.log](evidence/final/verify.log), [rtm-summary.txt](evidence/final/traceability/rtm-summary.txt) |
+| Done | Enes | Authorization & CLI edge-case tests (`IR-I08`, `IR-S24`–`IR-S27`), 94/94 RTM, 101-case test ledger, and final report. İrem and Eylül reviewed `IR-I08`, `IR-S24` and `IR-S25` on 2026-12-28. | [Final report](final_report.md), [verify.log](evidence/final/verify.log), [rtm-summary.txt](evidence/final/traceability/rtm-summary.txt) |
 | To do | Enes, Eylül & İrem | In-class live demonstration and individual defense (2026-12-30) | Each member demonstrates the submitted build, explains modules, and runs a live test |
 
 ## Follow-up work
@@ -30,3 +30,15 @@ and merge URL when closing each item.
 | Proposed | [Plan addendum](irem_test_plan.md) | Check expected errors, limits and fee arithmetic |
 | Proposed | #4 follow-up, IR-S28 | Check input isolation and file assertions. Also inspect IR-S26 and IR-S27 explicitly |
 | Proposed | #5 follow-up, EN-S02 | Check cumulative limits, fees and event order |
+
+## Completed follow-ups
+
+The original written plan was incomplete when coding began. Checks for #4 and #5 followed their merges. The team prepared the follow-up plan and test drafts together, then merged the plan before integrating either test. Eylül Kalfa approved each revision below before merge on 28 December 2026. Times are UTC.
+
+| Status | Scope | Reviewed | Approval | Merge |
+|---|---|---|---|---|
+| Done | [PR #11](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11) · Test plan | b3e134d | [09:06:14](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11#pullrequestreview-6528173539) | [a28aa5d](https://github.com/eneskaraogluu/SQA-Banking-project/commit/a28aa5d) · 09:08:41 |
+| Done | [PR #12](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12) · IR-S28 | aad20a7 | [09:14:31](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12#pullrequestreview-6528266666) | [cd79f06](https://github.com/eneskaraogluu/SQA-Banking-project/commit/cd79f06) · 09:15:42 |
+| Done | [PR #13](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13) · EN-S02 | 4d412e4 | [09:18:59](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13#pullrequestreview-6528313223) | [39883b6](https://github.com/eneskaraogluu/SQA-Banking-project/commit/39883b6) · 09:20:25 |
+
+[Verification log](evidence/final/verify.log) · [Test ledger](evidence/final/test-cases.csv)
