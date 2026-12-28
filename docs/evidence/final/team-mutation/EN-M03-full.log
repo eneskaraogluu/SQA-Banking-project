@@ -1,7 +1,7 @@
 $ make test
 "build/enes_check"
 enes_check: tests/unit/enes_validation_session_test.c:58: test_standard_login: Assertion `EQ(session.owner, "Ahmet")' failed.
-Aborted (core dumped)
+Aborted
 make: *** [Makefile:34: test-enes] Error 134
 
 exit=2

@@ -2,7 +2,7 @@ The [source record](../../../SOURCE_REVISION.txt) identifies the packaged
 `main` revision. The logs in this folder come from the 28 December run of the 94-rule
 suite. The `clean-copy-eylul-*` files are the earlier 90-rule runs on
 `c0ec0f5deb1466fbafcd49f1216cbce63358f620`. The production C code is the same in both,
-and the later suite adds IR-I08, IR-S24, IR-S25 and one parser assertion. Start from this archive extracted
+and the later suite adds IR-I08, IR-S24 to IR-S28, EN-S02 and one parser assertion. Start from this archive extracted
 to a fresh Linux directory, or check out the packaged revision on Linux and copy the
 `scripts/delivery` helpers from the archive. Linux Docker and native Ubuntu
 are both suitable. The supplied Dockerfile installs Clang, LLVM and their
@@ -33,8 +33,9 @@ docker build -t sqa-local-llvm:bookworm -f scripts/delivery/Dockerfile .
 For Docker on Windows, extract the archive inside the Linux container or
 mount a copy that has preserved the LF fixture and shell script bytes.
 Use the image for the commands above. Network access is only needed if
-the image or the Debian tool packages must be downloaded. The test runs
-recorded here used network-disabled containers.
+the image or the Debian tool packages must be downloaded. The two
+`clean-copy-eylul-*` runs used network-disabled containers. The final run used
+Ubuntu 24.04 without a container, see [environment.txt](environment.txt).
 
 Check the [final report](../../final_report.md) and [source revision](../../../SOURCE_REVISION.txt)
 before interpreting new results. The shared mutation phase uses PDF-only

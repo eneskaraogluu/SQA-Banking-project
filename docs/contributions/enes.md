@@ -53,3 +53,10 @@ administrative command, and `IR-S25`, which covers an invalid owner name at logi
 and four error messages that no CLI test had shown before. The production code did
 not change. The [final run](../irem_rtm_results.csv) passed all 94 rules. İrem
 and Eylül reviewed these additions on the same day.
+
+Later that day I added `IR-S26`, for an overlong command and a last line without a
+newline, and `IR-S27`, for input that ends during login.
+
+I then opened [PR #11](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11) for the follow-up plan, [PR #12](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12)
+for `IR-S28` and [PR #13](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13) for `EN-S02`. Eylül approved all three
+before I merged them.

@@ -1,0 +1,5 @@
+command,account_id,target_id,owner,amount,company
+withdrawal,00001,,,500.00,
+withdrawal,00001,,,0.01,
+paybill,00001,,,2000.00,EC
+paybill,00001,,,0.01,EC

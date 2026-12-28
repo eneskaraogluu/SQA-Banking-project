@@ -1,0 +1,12 @@
+login
+standard
+Ahmet
+paybill
+00001
+XX
+abc
+paybill
+00001
+EC
+abc
+logout

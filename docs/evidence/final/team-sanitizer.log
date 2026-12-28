@@ -1,8 +1,8 @@
-mkdir -p "/tmp/tmp.PMdmoKRHMj/bin"
-/tmp/tmp.PMdmoKRHMj/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c tests/unit/enes_validation_session_test.c -o "/tmp/tmp.PMdmoKRHMj/bin/enes_check"
-"/tmp/tmp.PMdmoKRHMj/bin/enes_check"
+mkdir -p "/tmp/tmp.SDqX7IoWFK/bin"
+/tmp/tmp.SDqX7IoWFK/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c tests/unit/enes_validation_session_test.c -o "/tmp/tmp.SDqX7IoWFK/bin/enes_check"
+"/tmp/tmp.SDqX7IoWFK/bin/enes_check"
 Enes validation/session tests passed.
-TEAM_CC="/tmp/tmp.PMdmoKRHMj/cc" CC="/tmp/run/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
+TEAM_CC="/tmp/tmp.SDqX7IoWFK/cc" CC="/tmp/sqa-final/SQA-Banking-Submission/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
 Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
 COMPILED: both Eylul test binaries
 PASS EY-A01 lookup existing
@@ -51,10 +51,10 @@ PASS EY-F22 valid CRLF UTF-8 load
 PASS EY-F23 mixed LF/CRLF load
 File tests: 0 failed
 PASS: all Eylul account and file integration tests
-mkdir -p "/tmp/tmp.PMdmoKRHMj/bin"
-/tmp/tmp.PMdmoKRHMj/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -Drename=ey_rename -Dunlink=ey_unlink -c src/file_handler.c -o "/tmp/tmp.PMdmoKRHMj/bin/eylul_file_faults.o"
-/tmp/tmp.PMdmoKRHMj/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/transaction.c src/main.c tests/system/eylul_backup_faults.c /tmp/tmp.PMdmoKRHMj/bin/eylul_file_faults.o -o "/tmp/tmp.PMdmoKRHMj/bin/eylul_logout"
-python3 tests/system/eylul_cli_save_test.py "/tmp/tmp.PMdmoKRHMj/bin/eylul_logout"
+mkdir -p "/tmp/tmp.SDqX7IoWFK/bin"
+/tmp/tmp.SDqX7IoWFK/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -Drename=ey_rename -Dunlink=ey_unlink -c src/file_handler.c -o "/tmp/tmp.SDqX7IoWFK/bin/eylul_file_faults.o"
+/tmp/tmp.SDqX7IoWFK/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/transaction.c src/main.c tests/system/eylul_backup_faults.c /tmp/tmp.SDqX7IoWFK/bin/eylul_file_faults.o -o "/tmp/tmp.SDqX7IoWFK/bin/eylul_logout"
+python3 tests/system/eylul_cli_save_test.py "/tmp/tmp.SDqX7IoWFK/bin/eylul_logout"
 stdin=b'login\nstandard\nAli\ndeposit\n00001\n1.00\nlogout\n'
 EY-S01 backup_retained
 stdout=b'Command> Mode> Owner> OK login\nCommand> Account> Amount> OK deposit\nCommand> OK logout (backup retained)\n'
@@ -66,13 +66,13 @@ stdout=b'Command> Mode> Owner> OK login\nCommand> Account> Amount> OK deposit\nC
 stderr=b''
 exit=1
 PASS EY-S02
-mkdir -p "/tmp/tmp.PMdmoKRHMj/bin"
-/tmp/tmp.PMdmoKRHMj/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c src/main.c -o "/tmp/tmp.PMdmoKRHMj/bin/bank"
-mkdir -p "/tmp/tmp.PMdmoKRHMj/bin"
-/tmp/tmp.PMdmoKRHMj/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/unit/irem_transaction_test.c -o "/tmp/tmp.PMdmoKRHMj/bin/irem_unit"
-mkdir -p "/tmp/tmp.PMdmoKRHMj/bin"
-/tmp/tmp.PMdmoKRHMj/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/integration/irem_transaction_integration_test.c -o "/tmp/tmp.PMdmoKRHMj/bin/irem_integration"
-sh scripts/test_irem.sh "/tmp/tmp.PMdmoKRHMj/bin" "/tmp/tmp.PMdmoKRHMj/evidence/system"
+mkdir -p "/tmp/tmp.SDqX7IoWFK/bin"
+/tmp/tmp.SDqX7IoWFK/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c src/main.c -o "/tmp/tmp.SDqX7IoWFK/bin/bank"
+mkdir -p "/tmp/tmp.SDqX7IoWFK/bin"
+/tmp/tmp.SDqX7IoWFK/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/unit/irem_transaction_test.c -o "/tmp/tmp.SDqX7IoWFK/bin/irem_unit"
+mkdir -p "/tmp/tmp.SDqX7IoWFK/bin"
+/tmp/tmp.SDqX7IoWFK/cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/integration/irem_transaction_integration_test.c -o "/tmp/tmp.SDqX7IoWFK/bin/irem_integration"
+sh scripts/test_irem.sh "/tmp/tmp.SDqX7IoWFK/bin" "/tmp/tmp.SDqX7IoWFK/evidence/system"
 PASS IR-U01 SP fee
 PASS IR-U02 NP fee
 PASS IR-U03 debit lower boundary
@@ -126,3 +126,5 @@ PASS IR-S24
 PASS IR-S25
 PASS IR-S26
 PASS IR-S27
+PASS IR-S28
+PASS EN-S02

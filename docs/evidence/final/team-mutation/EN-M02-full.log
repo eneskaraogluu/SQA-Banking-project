@@ -1,7 +1,7 @@
 $ make test
 "build/enes_check"
 enes_check: tests/unit/enes_validation_session_test.c:43: test_session_limits: Assertion `allowed(0, 1, 49999)' failed.
-Aborted (core dumped)
+Aborted
 make: *** [Makefile:34: test-enes] Error 134
 
 exit=2

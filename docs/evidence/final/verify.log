@@ -2,7 +2,7 @@ mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c tests/unit/enes_validation_session_test.c -o "build/enes_check"
 "build/enes_check"
 Enes validation/session tests passed.
-TEAM_CC="cc" CC="/tmp/run/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
+TEAM_CC="cc" CC="/tmp/sqa-final/SQA-Banking-Submission/scripts/irem_eylul_cc.sh" sh scripts/test_eylul.sh
 Eylul tests: C17, -Wall -Wextra -Wpedantic -Werror
 COMPILED: both Eylul test binaries
 PASS EY-A01 lookup existing
@@ -72,7 +72,7 @@ mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/unit/irem_transaction_test.c -o "build/irem_unit"
 mkdir -p "build"
 cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/integration/irem_transaction_integration_test.c -o "build/irem_integration"
-sh scripts/test_irem.sh "build" "/scratch/docker_out/system"
+sh scripts/test_irem.sh "build" "/tmp/sqa-final/SQA-Banking-Submission/build/final/system"
 PASS IR-U01 SP fee
 PASS IR-U02 NP fee
 PASS IR-U03 debit lower boundary
@@ -126,7 +126,9 @@ PASS IR-S24
 PASS IR-S25
 PASS IR-S26
 PASS IR-S27
-python3 scripts/irem_experiments.py mutation "/scratch/docker_out/mutation" --cc "cc"
+PASS IR-S28
+PASS EN-S02
+python3 scripts/irem_experiments.py mutation "/tmp/sqa-final/SQA-Banking-Submission/build/final/mutation" --cc "cc"
 baseline exit=0
 baseline-pdf-only exit=0
 IR-M01-patch exit=0
@@ -145,11 +147,12 @@ IR-M03-pdf-only exit=1
 IR-M03-suite exit=2
 IR-M03-witness exit=-6
 {'pdf_only': {'IR-M01': 'killed', 'IR-M02': 'survived', 'IR-M03': 'killed'}, 'pdf_only_score': 66.66666666666667, 'source_sha256': '7ccb5011f2f73b0f7cc8e9c46216d853032a271675985b8618a1add1cd14faf3', 'mutants': {'IR-M01': {'classification': 'killed', 'witness': 'IR-U01'}, 'IR-M02': {'classification': 'killed', 'witness': 'IR-U03'}, 'IR-M03': {'classification': 'killed', 'witness': 'IR-I01'}}, 'killed': 3, 'valid': 3, 'equivalent': 0, 'score': 100.0}
-python3 scripts/irem_experiments.py regression "/scratch/docker_out/regression" --cc "cc"
+python3 scripts/irem_experiments.py regression "/tmp/sqa-final/SQA-Banking-Submission/build/final/regression" --cc "cc"
 before-build exit=0
 before exit=0
 variant-build exit=0
 variant exit=0
 restored-build exit=0
 restored exit=0
+
 verify_exit=0

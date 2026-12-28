@@ -16,17 +16,16 @@ every completed item to its repository commit or verification artifact.
 | Done | Enes & Eylül | Pair programming — CRLF regression and `FS-01.08` save outcomes (2026-12-26) | [Enes–Eylül pairing record](pairing/enes-eylul.md) |
 | Done | Eylül & İrem | Pair programming — `PR #4` `IR-S23` review and verification check (2026-12-27) | [Eylül–İrem pairing record](pairing/eylul-irem.md) |
 | Done | İrem & Eylül | Documentation cleanup, gray-box/shotgun/Agile sections, and student Docker run | [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7), [PR #8](https://github.com/eneskaraogluu/SQA-Banking-project/pull/8), `clean-copy-eylul-student.log` |
-| Done | Enes | Authorization & CLI edge-case tests (`IR-I08`, `IR-S24`–`IR-S27`), 94/94 RTM, 101-case test ledger, and final report. Reviewed by İrem and Eylül on 2026-12-28. | [Final report](final_report.md), [verify.log](evidence/final/verify.log), [rtm-summary.txt](evidence/final/traceability/rtm-summary.txt) |
+| Done | Enes | Authorization & CLI edge-case tests (`IR-I08`, `IR-S24`–`IR-S27`), 94/94 RTM, test ledger, and final report. İrem and Eylül reviewed `IR-I08`, `IR-S24` and `IR-S25` on 2026-12-28. `IR-S26` and `IR-S27` have no separate review record. | [Final report](final_report.md), [verify.log](evidence/final/verify.log), [rtm-summary.txt](evidence/final/traceability/rtm-summary.txt) |
 | To do | Enes, Eylül & İrem | In-class live demonstration and individual defense (2026-12-30) | Each member demonstrates the submitted build, explains modules, and runs a live test |
 
 ## Follow-up work
 
-Track current status in the linked pull requests once opened. Keep historical
-results separate from new runs. Record reviewer, approval URL, tested revision
-and merge URL when closing each item.
+Eylül reviewed and approved each pull request before it was merged. The full run
+on `39883b6` passed all 94 rules ([verify.log](evidence/final/verify.log)).
 
-| Initial status | Scope | Required review |
-| --- | --- | --- |
-| Proposed | [Plan addendum](irem_test_plan.md) | Check expected errors, limits and fee arithmetic |
-| Proposed | #4 follow-up, IR-S28 | Check input isolation and file assertions. Also inspect IR-S26 and IR-S27 explicitly |
-| Proposed | #5 follow-up, EN-S02 | Check cumulative limits, fees and event order |
+| Status | Scope | Approval (28 December, UTC) | Approved revision | Merge |
+| --- | --- | --- | --- | --- |
+| Done | [Plan addendum](irem_test_plan.md), [PR #11](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11) | [Eylül, 09:06](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11#pullrequestreview-6528173539) | `b3e134d` | `a28aa5d`, 09:08 |
+| Done | #4 follow-up, `IR-S28`, [PR #12](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12) | [Eylül, 09:14](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12#pullrequestreview-6528266666) | `aad20a7` | `cd79f06`, 09:15 |
+| Done | #5 follow-up, `EN-S02`, [PR #13](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13) | [Eylül, 09:18](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13#pullrequestreview-6528313223) | `4d412e4` | `39883b6`, 09:20 |

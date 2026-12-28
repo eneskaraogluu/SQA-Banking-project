@@ -31,11 +31,11 @@ written only at logout. If the input ends earlier, the session is discarded.
 
 Our [test plan](irem_test_plan.md) lists the risks, test levels, selection methods
 and completion criteria. The [test ledger](evidence/final/test-cases.csv) describes
-all 101 test cases with their inputs, expected results, evidence and verdicts.
+all 103 test cases with their inputs, expected results, evidence and verdicts.
 
 | Result | Value |
 |---|---|
-| Test cases passed / failed | 101 / 0 |
+| Test cases passed / failed | 103 / 0 |
 | Requirement rules exercised | 94 of 94 (100%), see the [RTM](evidence/final/traceability/rtm-results.csv) |
 | Memory and undefined behavior checks | No errors in the [sanitizer run](evidence/final/team-sanitizer.log) |
 
@@ -60,6 +60,9 @@ all 101 test cases with their inputs, expected results, evidence and verdicts.
   (`IR-S14`, `EY-F21`), CRLF input (`IR-S16`, `EY-F22`, `EY-F23`), overlong CLI
   commands and a final line without a trailing newline (`IR-S26`), and input that
   ends too early during login or mid-session (`IR-S03`, `IR-S20`, `IR-S27`).
+- **Error order (§3.3):** When a request breaks several rules, the README defines
+  which error comes first. `IR-S23` and `IR-S28` check that an invalid company is
+  reported before an invalid amount.
 - **Outputs (§5.4):** The CLI tests produce the success message of all ten commands
   and the `Malformed` and `Rule` errors. They also cover the incomplete session
   message and the file errors for a missing or bad accounts file, a busy backup and
@@ -75,13 +78,14 @@ and both CSV files match the expected files byte for byte. Ahmet ends with
 
 ## 3. Clean-Copy Runs and Demo
 
-We repeated the full verification in Linux Docker containers without network access:
+We repeated the full verification on clean copies. The first two runs used Linux Docker
+containers without network access, and the last one used Ubuntu 24.04:
 
 | Date (UTC) | Run | Log | Result |
 |---|---|---|---|
 | 2026-12-26 | First clean copy, commit `c0ec0f5` | [clean-copy-eylul-first.log](evidence/final/clean-copy-eylul-first.log) | Passed, 90/90 rules |
 | 2026-12-27 | Docker run started by Eylül | [clean-copy-eylul-student.log](evidence/final/clean-copy-eylul-student.log) | Passed, 90/90 rules |
-| 2026-12-28 | After adding `IR-I08`, `IR-S24`–`IR-S27` | [verify.log](evidence/final/verify.log) | Passed, 94/94 rules, 101 tests |
+| 2026-12-28 | After PR #13, commit `39883b6` | [verify.log](evidence/final/verify.log) | Passed, 94/94 rules, 103 tests |
 
 One command builds the program and runs all tests: `make verify`. To try the
 program by hand, first copy the sample accounts:
@@ -164,6 +168,7 @@ passed (`evidence/final/regression/`).
 | Only `create` was tested as forbidden for standard users | Added tests for `delete`, `disable` and `changeplan`. The code was correct. | `IR-S24`, `IR-I08` |
 | Some error messages never appeared in a CLI test | Added a case for these messages. The code was correct. | `IR-S25` |
 | Three CLI stdin edge cases lacked automated tests (no trailing newline, overlong command, EOF mid-login) | Added automated CLI tests closing all three gaps. The code was correct. | `IR-S26`, `IR-S27` |
+| Error order and admin limits each had only one CLI case | Planned and added one more case for each. The code was correct. | `IR-S28`, `EN-S02` |
 
 ## 7. Limitations
 
@@ -173,13 +178,19 @@ passed (`evidence/final/regression/`).
   with a UTF-8 byte order mark.
 - The random tests cover deposits, withdrawals and bill payments, but not transfers.
 - **Process timing (§1.2, §1.3, §5):** The team agreed on the shared C interfaces
-  (`include/*.h`) and module boundaries before coding (`8789a6c`), but the written
-  test plan (`docs/irem_test_plan.md`) was committed during PR #3 and expanded to
-  all three members on 28 December rather than written in full prior to PR #1.
+  (`include/*.h`) and module boundaries before coding (`8789a6c`). Enes and Eylül
+  committed their unit and file tests together with their modules on 23 and 24
+  December (`28ba951`, `ec5d938`). Before that, İrem had shared a prototype with its
+  own [test plan](early_test_plan.md). Our copies are dated 20 and 22 December. We
+  used it as a design reference but did not commit it until 28 December. The
+  [comparison](early_plan_comparison.md) shows what we kept and changed. The plan for
+  the final project was committed with PR #3 on 25 December and expanded to all
+  three members on 28 December.
 - **Review timing (§1.2):** PR #2 and PR #6 were reviewed before merging; PR #4,
-  PR #5, and the 28 December test additions were independently checked after
-  merging and marked Done on the team board only after both tests and reviews
-  passed.
+  PR #5 and the tests `IR-I08` and `IR-S24`–`IR-S27` were already on `main` before
+  any check. `IR-S26` and `IR-S27` passed the full test suite but have no separate
+  review record. For the next three pull requests (#11 to #13) we reviewed first and
+  merged afterwards. This does not change the earlier timeline.
 
 ## 8. Teamwork (§1.2 and §8.2)
 
@@ -189,9 +200,11 @@ and ran the tests before merging.
 - **Reviews before merging:** Enes reviewed
   [PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504) and
   [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436).
+  Eylül approved the follow-up plan ([PR #11](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11#pullrequestreview-6528173539)), `IR-S28`
+  ([PR #12](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12#pullrequestreview-6528266666)) and `EN-S02` ([PR #13](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13#pullrequestreview-6528313223)).
 - **Checks after merging:** [PR #4](reviews/eylul_pr4.md) and
   [PR #5](reviews/irem_pr5.md) each have a written technical check. İrem and Eylül
-  also reviewed the changes of 28 December before submission.
+  also reviewed `IR-I08`, `IR-S24` and `IR-S25` before submission.
 
 | Pair session | Driver and navigator | Topic |
 |---|---|---|
@@ -201,6 +214,6 @@ and ran the tests before merging.
 
 | Member | Area of responsibility |
 |---|---|
-| [Enes Karaoğlu](contributions/enes.md) | Validation and session modules with their tests, `EN-S01`, `EN-M01`–`EN-M03`, `IR-I08`, `IR-S24`, `IR-S25` ([PR #1](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [PR #5](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5)) |
+| [Enes Karaoğlu](contributions/enes.md) | Validation and session modules with their tests, `EN-S01`, `EN-M01`–`EN-M03`, `IR-I08`, `IR-S24`–`IR-S28`, `EN-S02` ([PR #1](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [PR #5](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5), [PR #11](https://github.com/eneskaraogluu/SQA-Banking-project/pull/11), [PR #12](https://github.com/eneskaraogluu/SQA-Banking-project/pull/12), [PR #13](https://github.com/eneskaraogluu/SQA-Banking-project/pull/13)) |
 | [Eylül Kalfa](contributions/eylul.md) | Account and file modules with their tests, CRLF fix, `EY-S01`, `EY-S02`, `EY-M01`–`EY-M03`, clean-copy run ([PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2), [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6), [PR #8](https://github.com/eneskaraogluu/SQA-Banking-project/pull/8)) |
-| [İrem Su Köse](contributions/irem.md) | Transaction and CLI modules, system and random tests, control and data flow analysis, RTM, `IR-M01`–`IR-M03` ([PR #3](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [PR #4](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4), [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7)) |
+| [İrem Su Köse](contributions/irem.md) | Early prototype and its test plan, transaction and CLI modules, system and random tests, control and data flow analysis, RTM, `IR-M01`–`IR-M03` ([PR #3](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [PR #4](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4), [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7)) |
