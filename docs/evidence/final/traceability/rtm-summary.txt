@@ -1,0 +1,6 @@
+Rules: 94
+Exercised: 94/94 (100.00%)
+Pass: 94
+Fail: 0
+Partial: 0
+Not run: 0

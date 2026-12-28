@@ -1,0 +1,6 @@
+Rules: 90
+Exercised: 90/90 (100.00%)
+Pass: 90
+Fail: 0
+Partial: 0
+Not run: 0

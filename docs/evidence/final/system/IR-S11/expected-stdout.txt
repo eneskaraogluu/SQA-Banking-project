@@ -1,0 +1,6 @@
+Command> Mode> Owner> OK login
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> Rule limit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> OK paybill
+Command> OK logout

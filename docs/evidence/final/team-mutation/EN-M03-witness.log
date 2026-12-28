@@ -1,0 +1,4 @@
+$ ./build/enes_check
+enes_check: tests/unit/enes_validation_session_test.c:58: test_standard_login: Assertion `EQ(session.owner, "Ahmet")' failed.
+
+exit=-6

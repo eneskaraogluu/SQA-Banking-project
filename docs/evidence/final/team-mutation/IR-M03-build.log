@@ -1,0 +1,14 @@
+$ make build build/enes_check build/irem_unit build/irem_integration build/eylul_logout
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c src/main.c -o "build/bank"
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c tests/unit/enes_validation_session_test.c -o "build/enes_check"
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/unit/irem_transaction_test.c -o "build/irem_unit"
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/integration/irem_transaction_integration_test.c -o "build/irem_integration"
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude -Drename=ey_rename -Dunlink=ey_unlink -c src/file_handler.c -o "build/eylul_file_faults.o"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/transaction.c src/main.c tests/system/eylul_backup_faults.c build/eylul_file_faults.o -o "build/eylul_logout"
+
+exit=0

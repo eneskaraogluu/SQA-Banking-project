@@ -1,6 +1,7 @@
 # Enes and İrem — Pair Programming Record (`EN-S01`)
 
 - **Date:** 2026-12-25
+- **Written up:** 2026-12-28
 - **Participants:** Enes Karaoğlu (**Driver**), İrem Su Köse (**Navigator**)
 - **Scope:** `GR-04.06` — Admin exemption from standard withdrawal and bill-payment session limits (`EN-S01`) and session mutation suite (`EN-M01`–`EN-M03`).
 - **Linked PR / Commit:** [PR #5](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5) (`c60f26c`)

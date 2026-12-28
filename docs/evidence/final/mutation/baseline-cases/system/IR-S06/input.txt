@@ -1,0 +1,23 @@
+login
+admin
+create
+00004
+New Owner
+2
+deposit
+00004
+New Owner
+1
+changeplan
+00001
+Ahmet
+disable
+00002
+Mehmet
+delete
+00002
+Mehmet
+delete
+00002
+Mehmet
+logout

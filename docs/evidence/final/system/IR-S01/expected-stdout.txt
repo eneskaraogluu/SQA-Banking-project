@@ -1,0 +1,7 @@
+Command> Rule login required
+Command> Mode> Owner> Rule no active account
+Command> Mode> Owner> OK login
+Command> Rule already logged in
+Command> Malformed command
+Command> Rule admin only
+Command> OK logout

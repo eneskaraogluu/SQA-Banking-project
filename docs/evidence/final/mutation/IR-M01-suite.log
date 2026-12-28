@@ -1,0 +1,9 @@
+$ make test-irem CC=cc
+make[1]: Entering directory '/tmp/tmpapu51goe/IR-M01'
+sh scripts/test_irem.sh "build" "build/evidence/system"
+make[1]: Leaving directory '/tmp/tmpapu51goe/IR-M01'
+irem_unit: tests/unit/irem_transaction_test.c:6: main: Assertion `fee(&a) == 5' failed.
+Aborted (core dumped)
+make[1]: *** [Makefile:40: test-irem] Error 134
+
+exit=2

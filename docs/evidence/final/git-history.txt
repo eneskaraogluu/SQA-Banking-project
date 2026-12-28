@@ -1,0 +1,45 @@
+* 0b1c0f9 2026-12-28T09:47:43+03:00 Enes Karaoglu Add authorization and CLI output tests, update 94/94 RTM, and finalize reports
+* 024d7dc 2026-12-27T16:31:03+03:00 Enes Karaoglu Finalize documentation links and contribution notes
+*   32fb417 2026-12-27T16:29:46+03:00 Enes Karaoğlu Merge pull request #8 from eneskaraogluu/docs/eylul-final-cleanup
+|\  
+| * 0562a50 2026-12-27T16:20:18+03:00 eylulkalfa Document gray-box selection, seeded robustness tests and team practices
+| * b3b4c52 2026-12-27T16:13:45+03:00 eylulkalfa Clarify account and CSV verification records and remove empty patch logs
+* |   c8d900d 2026-12-27T16:29:43+03:00 Enes Karaoğlu Merge pull request #7 from eneskaraogluu/docs/irem-final-cleanup
+|\ \  
+| |/  
+|/|   
+| * 8c6f26b 2026-12-27T15:44:30+03:00 İrem Su Köse Clean up Irem documentation and record PR 5 review
+|/  
+* c943797 2026-12-27T11:13:05+03:00 Enes Karaoglu Update Enes contribution and mutation notes
+*   c0ec0f5 2026-12-26T18:33:06+03:00 Enes Karaoğlu Merge pull request #6 from eneskaraogluu/test/eylul-cli-save-outcomes
+|\  
+| * 6ac129f 2026-12-26T18:08:46+03:00 eylulkalfa Verify logout backup and restore outcomes for FS-01.08
+|/  
+*   41142fe 2026-12-25T20:57:47+03:00 Enes Karaoğlu Merge pull request #5 from eneskaraogluu/feat/enes-final-sqa
+|\  
+| * c60f26c 2026-12-25T20:55:01+03:00 Enes Karaoglu Verify admin cap exemption and session mutants
+|/  
+*   0195dbf 2026-12-25T20:48:10+03:00 Enes Karaoğlu Merge pull request #4 from eneskaraogluu/fix/irem-cli-error-priority
+|\  
+| * a0dc2de 2026-12-25T20:41:38+03:00 İrem Su Köse Test paybill validation error priority
+|/  
+*   006ab37 2026-12-25T20:33:14+03:00 Enes Karaoğlu Merge pull request #3 from eneskaraogluu/feature/irem-transactions-cli
+|\  
+| * 8b61236 2026-12-25T20:28:11+03:00 İrem Su Köse Document traceability and contribution evidence
+| * 6975699 2026-12-25T20:28:11+03:00 İrem Su Köse Add mutation, regression and coverage workflows
+| * b585295 2026-12-25T20:27:51+03:00 İrem Su Köse Add banking tests and PDF acceptance replay
+| * c067e80 2026-12-25T20:27:51+03:00 İrem Su Köse Add transaction engine and banking CLI
+|/  
+*   bc12386 2026-12-24T19:43:46+03:00 Enes Karaoğlu Merge pull request #2 from eneskaraogluu/feature/eylul-account-files
+|\  
+| * 8b86e23 2026-12-24T19:30:09+03:00 eylulkalfa Support LF and CRLF account CSV input with regression evidence
+| * 77f4b12 2026-12-24T13:33:34+03:00 eylulkalfa Document Eylul commit IDs and final verification
+| * c338658 2026-12-24T13:32:50+03:00 eylulkalfa Add Eylul analysis and mutation evidence
+| * ec5d938 2026-12-24T13:29:24+03:00 eylulkalfa Add Eylul account and persistence tests
+| * 016ef96 2026-12-24T13:27:55+03:00 eylulkalfa Implement account and file handling
+|/  
+*   b70aa81 2026-12-23T18:39:32+03:00 Enes Karaoğlu Merge pull request #1 from eneskaraogluu/feature/enes-validation-session
+|\  
+| * 28ba951 2026-12-23T16:35:38+03:00 Enes Karaoglu Add Enes validation and session contribution
+|/  
+* 8789a6c 2026-12-23T16:35:01+03:00 Enes Karaoglu Initialize shared project interfaces

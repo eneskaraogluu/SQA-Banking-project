@@ -1,0 +1,12 @@
+login
+admin
+withdrawal
+00001
+Ahmet
+600.01
+paybill
+00001
+Ahmet
+EC
+2000.01
+logout

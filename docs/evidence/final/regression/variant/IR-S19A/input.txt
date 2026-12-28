@@ -1,0 +1,7 @@
+login
+admin
+create
+00004
+Ahmet
+2
+logout

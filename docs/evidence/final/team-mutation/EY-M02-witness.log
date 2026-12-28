@@ -1,0 +1,30 @@
+$ ./build/ey-account
+PASS EY-A01 lookup existing
+PASS EY-A02 lookup invalid/missing
+PASS EY-A03 create unique
+PASS EY-A04 reject duplicate
+PASS EY-A05 zero balance
+PASS EY-A06 maximum balance
+PASS EY-A07 over maximum
+FAIL EY-A08 disable active
+PASS EY-A09 delete disabled
+PASS EY-A10 delete active then reject repeat
+PASS EY-A11 reserve deleted ID
+FAIL EY-A12 SP to NP
+FAIL EY-A13 reject second changeplan
+PASS EY-A14 exact owner
+FAIL EY-A15 successful counts
+PASS EY-A16 INT_MAX overflow
+PASS EY-A17 fresh lifecycle
+FAIL EY-A18 disabled restrictions
+PASS EY-A19 malformed requests
+FAIL EY-A20 INT_MAX minus one
+Account tests: 6 failed
+tests/unit/eylul_account_test.c:63: manage(request("disable", "12345", "Eylul Kalfa", NULL)) == NULL
+tests/unit/eylul_account_test.c:88: manage(request("changeplan", "12345", "Eylul Kalfa", NULL)) == NULL
+tests/unit/eylul_account_test.c:94: manage(r) == NULL
+tests/unit/eylul_account_test.c:111: manage(request("changeplan", "12345", "Eylul Kalfa", NULL)) == NULL
+tests/unit/eylul_account_test.c:144: manage(request("disable", "12345", "Eylul Kalfa", NULL)) != NULL
+tests/unit/eylul_account_test.c:166: manage(request("disable", "12345", "Eylul Kalfa", NULL)) == NULL
+
+exit=1

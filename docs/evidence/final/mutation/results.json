@@ -1,0 +1,27 @@
+{
+  "pdf_only": {
+    "IR-M01": "killed",
+    "IR-M02": "survived",
+    "IR-M03": "killed"
+  },
+  "pdf_only_score": 66.66666666666667,
+  "source_sha256": "7ccb5011f2f73b0f7cc8e9c46216d853032a271675985b8618a1add1cd14faf3",
+  "mutants": {
+    "IR-M01": {
+      "classification": "killed",
+      "witness": "IR-U01"
+    },
+    "IR-M02": {
+      "classification": "killed",
+      "witness": "IR-U03"
+    },
+    "IR-M03": {
+      "classification": "killed",
+      "witness": "IR-I01"
+    }
+  },
+  "killed": 3,
+  "valid": 3,
+  "equivalent": 0,
+  "score": 100.0
+}

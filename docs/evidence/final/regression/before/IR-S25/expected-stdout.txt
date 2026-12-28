@@ -1,0 +1,7 @@
+Command> Mode> Owner> Malformed owner
+Command> Mode> OK login
+Command> Account> Owner> Target> Amount> Rule target
+Command> Account> Owner> Amount> Rule reserved number
+Command> Account> Owner> Rule already NP
+Command> Account> Owner> Rule unavailable
+Command> OK logout

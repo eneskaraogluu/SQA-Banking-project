@@ -1,0 +1,122 @@
+Command> Mode> Owner> OK login
+Command> Account> Amount> Malformed amount
+Command> Account> Company> Amount> Rule positive amount
+Command> Account> Amount> Rule positive amount
+Command> Account> Company> Amount> Rule positive amount
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> Malformed amount
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> Malformed amount
+Command> Account> Company> Amount> Rule positive amount
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> Malformed amount
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> Rule positive amount
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> Rule limit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> Malformed amount
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> OK withdrawal
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> Rule limit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> Rule limit
+Command> Account> Company> Amount> Malformed amount
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> Rule positive amount
+Command> Account> Amount> Rule positive amount
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> Malformed amount
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> Rule limit
+Command> Account> Company> Amount> Rule positive amount
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> Rule limit
+Command> Account> Amount> Malformed amount
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> Rule positive amount
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Company> Amount> Malformed amount
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK withdrawal
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> Rule limit
+Command> Account> Company> Amount> OK paybill
+Command> Account> Amount> Rule positive amount
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> Malformed amount
+Command> Account> Company> Amount> Rule positive amount
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> Rule positive amount
+Command> Account> Amount> Rule positive amount
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> Rule limit
+Command> Account> Company> Amount> Rule limit
+Command> Account> Amount> Rule limit
+Command> Account> Company> Amount> Rule positive amount
+Command> Account> Amount> Malformed amount
+Command> Account> Amount> Rule positive amount
+Command> Account> Amount> OK deposit
+Command> Account> Amount> Rule positive amount
+Command> Account> Amount> Rule limit
+Command> Account> Amount> OK deposit
+Command> Account> Amount> OK deposit
+Command> Account> Company> Amount> Rule limit
+Command> Account> Company> Amount> Rule positive amount
+Command> Account> Amount> Rule limit
+Command> OK logout

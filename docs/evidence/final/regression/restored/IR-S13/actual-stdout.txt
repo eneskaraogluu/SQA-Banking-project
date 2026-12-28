@@ -1,0 +1,11 @@
+Command> Rule login required
+Command> Rule login required
+Command> Rule login required
+Command> Rule login required
+Command> Rule login required
+Command> Rule login required
+Command> Rule login required
+Command> Rule login required
+Command> Rule login required
+Command> Mode> OK login
+Command> OK logout

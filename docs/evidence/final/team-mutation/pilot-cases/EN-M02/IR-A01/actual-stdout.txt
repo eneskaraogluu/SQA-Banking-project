@@ -1,0 +1,6 @@
+Command> Mode> Owner> OK login
+Command> Account> Amount> OK withdrawal
+Command> Account> Amount> Rule limit
+Command> Account> Target> Amount> OK transfer
+Command> Account> Company> Amount> OK paybill
+Command> OK logout

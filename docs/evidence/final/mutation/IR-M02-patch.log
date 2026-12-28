@@ -1,0 +1,3 @@
+$ git apply mutations/IR-M02.patch
+
+exit=0

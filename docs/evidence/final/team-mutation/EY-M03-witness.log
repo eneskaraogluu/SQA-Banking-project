@@ -1,0 +1,32 @@
+$ ./build/ey-account
+PASS EY-A01 lookup existing
+PASS EY-A02 lookup invalid/missing
+PASS EY-A03 create unique
+PASS EY-A04 reject duplicate
+PASS EY-A05 zero balance
+PASS EY-A06 maximum balance
+PASS EY-A07 over maximum
+FAIL EY-A08 disable active
+FAIL EY-A09 delete disabled
+FAIL EY-A10 delete active then reject repeat
+FAIL EY-A11 reserve deleted ID
+FAIL EY-A12 SP to NP
+FAIL EY-A13 reject second changeplan
+PASS EY-A14 exact owner
+FAIL EY-A15 successful counts
+PASS EY-A16 INT_MAX overflow
+PASS EY-A17 fresh lifecycle
+PASS EY-A18 disabled restrictions
+PASS EY-A19 malformed requests
+FAIL EY-A20 INT_MAX minus one
+Account tests: 8 failed
+tests/unit/eylul_account_test.c:64: accounts[12345].status == 'D' && accounts[12345].count == 8
+tests/unit/eylul_account_test.c:70: accounts[12345].status == 'X' && accounts[12345].count == 8
+tests/unit/eylul_account_test.c:78: accounts[12345].status == 'X' && accounts[12345].count == 8
+tests/unit/eylul_account_test.c:84: accounts[12345].status == 'X' && accounts[12345].count == 8
+tests/unit/eylul_account_test.c:89: accounts[12345].np && accounts[12345].count == 8
+tests/unit/eylul_account_test.c:96: accounts[12345].np && accounts[12345].count == 8
+tests/unit/eylul_account_test.c:112: accounts[12345].count == 8
+tests/unit/eylul_account_test.c:167: accounts[12345].count == INT_MAX
+
+exit=1

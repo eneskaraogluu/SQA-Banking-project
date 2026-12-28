@@ -1,0 +1,4 @@
+Command> Mode> OK login
+Command> Account> Owner> Amount> OK withdrawal
+Command> Account> Owner> Company> Amount> OK paybill
+Command> OK logout

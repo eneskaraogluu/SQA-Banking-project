@@ -10,6 +10,10 @@ across all six production C modules (`src/validation.c`, `src/session.c`,
 `src/account.c`, `src/file_handler.c`, `src/transaction.c`, `src/main.c`) and
 produce reproducible verification evidence.
 
+**Revision note.** The first version of this plan (25 December 2026, commit
+`8b61236`) covered the transaction and CLI work. It was expanded to all three
+members' modules on 28 December 2026, after implementation (commit `0b1c0f9`).
+
 ## 2. Module Ownership and Risks
 
 | Owner | Modules | Highest Quality Risks |

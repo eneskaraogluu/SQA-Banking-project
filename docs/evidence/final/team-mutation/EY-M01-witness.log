@@ -1,0 +1,25 @@
+$ ./build/ey-account
+PASS EY-A01 lookup existing
+PASS EY-A02 lookup invalid/missing
+PASS EY-A03 create unique
+PASS EY-A04 reject duplicate
+PASS EY-A05 zero balance
+FAIL EY-A06 maximum balance
+PASS EY-A07 over maximum
+PASS EY-A08 disable active
+PASS EY-A09 delete disabled
+PASS EY-A10 delete active then reject repeat
+PASS EY-A11 reserve deleted ID
+PASS EY-A12 SP to NP
+PASS EY-A13 reject second changeplan
+PASS EY-A14 exact owner
+PASS EY-A15 successful counts
+PASS EY-A16 INT_MAX overflow
+PASS EY-A17 fresh lifecycle
+PASS EY-A18 disabled restrictions
+PASS EY-A19 malformed requests
+PASS EY-A20 INT_MAX minus one
+Account tests: 1 failed
+tests/unit/eylul_account_test.c:53: manage(request("create", "99999", "Eylul Kalfa", "99999.99")) == NULL
+
+exit=1

@@ -1,0 +1,63 @@
+$ make test-irem CC=cc EVIDENCE=/scratch/docker_out/mutation/baseline-cases
+make[1]: Entering directory '/tmp/tmpapu51goe/original'
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c src/main.c -o "build/bank"
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/unit/irem_transaction_test.c -o "build/irem_unit"
+mkdir -p "build"
+cc  -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -Iinclude  src/validation.c src/session.c src/account.c src/file_handler.c src/transaction.c tests/integration/irem_transaction_integration_test.c -o "build/irem_integration"
+sh scripts/test_irem.sh "build" "/scratch/docker_out/mutation/baseline-cases/system"
+PASS IR-U01 SP fee
+PASS IR-U02 NP fee
+PASS IR-U03 debit lower boundary
+PASS IR-U04 deposit lower boundary
+PASS IR-U05 upper boundary and wide intermediate
+PASS IR-I01 transfer and exact event
+PASS IR-I02 malformed and missing accounts
+PASS IR-I03 active, fresh and distinct accounts
+PASS IR-I04 balance and counter overflow atomicity
+PASS IR-I05 aggregate limit across same-owner accounts
+PASS IR-I06 admin quota exemption and NP fee
+PASS IR-I07 independent company quotas
+PASS IR-I08 standard mode rejected on all four admin commands
+PASS IR-A01
+PASS IR-S01
+PASS IR-S02
+PASS IR-S03
+PASS IR-S04
+PASS IR-S05
+PASS IR-S06
+PASS IR-S07
+PASS IR-R01
+PASS IR-S08
+PASS IR-G01
+IR-G01 seed=260121 requests=120 accepted=56 rejected=64
+PASS IR-S09
+PASS IR-S10A
+PASS IR-S10B
+PASS EN-S01
+PASS IR-S11
+PASS IR-S12
+PASS IR-S13
+PASS IR-S14
+PASS IR-S15-19
+PASS IR-S15-20
+PASS IR-S15-21
+PASS IR-S15-0
+PASS IR-S15-1
+PASS IR-S16
+PASS IR-S17
+PASS IR-S22
+PASS IR-S18
+PASS IR-S19A
+PASS IR-S19B
+PASS IR-S20
+PASS IR-G02
+IR-G02 seed=260122 requests=120 accepted=72 rejected=48
+PASS IR-S21
+PASS IR-S23
+PASS IR-S24
+PASS IR-S25
+make[1]: Leaving directory '/tmp/tmpapu51goe/original'
+
+exit=0
