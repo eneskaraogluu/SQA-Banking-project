@@ -2,9 +2,7 @@
 
 My workstream covered the transaction module, CLI, integration verification,
 test automation, control-flow and data-flow analysis, and transaction mutation
-testing. The implementation and follow-up were merged through [PR #3](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3) and [PR #4](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4). The contribution
-history is preserved in the [original implementation record](https://github.com/eneskaraogluu/SQA-Banking-project/blob/8b612366ad915c578e1de3b3d0809e72255b427f/docs/contributions/irem.md)
-and the [error-priority follow-up record](https://github.com/eneskaraogluu/SQA-Banking-project/blob/a0dc2ded41e116d23f7ab802f1190a214c51fbe3/docs/contributions/irem.md).
+testing. The implementation and follow-up were merged through [PR #3](https://github.com/eneskaraogluu/SQA-Banking-project/pull/3), [PR #4](https://github.com/eneskaraogluu/SQA-Banking-project/pull/4), and [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7).
 Enes owns the validation and session modules and their tests. Eylül owns the
 account and file modules and their tests.
 
