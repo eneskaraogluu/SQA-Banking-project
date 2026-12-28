@@ -138,8 +138,8 @@ We merged the Clang/LLVM profiles of all seven test programs
 
 ## 5. Mutation and Regression Testing (§7)
 
-Each of us wrote three mutants: one value, one decision and one statement change.
-We ran the same nine mutants against two test sets
+The project has three mutants per member: one value, one decision and one statement
+change. We ran the same nine mutants against two test sets
 ([results](evidence/final/team-mutation/matrix.csv)):
 
 - **Initial score, assignment example only (`IR-A01`):** 4 of 9 killed (**44.44%**).
@@ -171,7 +171,7 @@ passed (`evidence/final/regression/`).
   with a UTF-8 byte order mark.
 - The random tests cover deposits, withdrawals and bill payments, but not transfers.
 - We expanded the test plan to all modules on 28 December, after implementation.
-- PR #4, PR #5 and the tests added on 28 December were reviewed after they were
+- PR #4, PR #5 and the tests added on 28 December were checked after they were
   already on `main`.
 
 ## 8. Teamwork (§1.2 and §8.2)
@@ -182,9 +182,9 @@ and ran the tests before merging.
 - **Reviews before merging:** Enes reviewed
   [PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2#pullrequestreview-6498792504) and
   [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6#pullrequestreview-6515449436).
-- **Reviews after merging:** Eylül checked [PR #4](reviews/eylul_pr4.md) and İrem
-  checked [PR #5](reviews/irem_pr5.md). Both also reviewed the changes of 28 December
-  before submission.
+- **Checks after merging:** [PR #4](reviews/eylul_pr4.md) and
+  [PR #5](reviews/irem_pr5.md) each have a written technical check. İrem and Eylül
+  also reviewed the changes of 28 December before submission.
 
 | Pair session | Driver and navigator | Topic |
 |---|---|---|
@@ -192,7 +192,7 @@ and ran the tests before merging.
 | [2026-12-26](pairing/enes-eylul.md) | Enes and Eylül | CRLF tests and logout failure tests |
 | [2026-12-27](pairing/eylul-irem.md) | Eylül and İrem | Error priority in `paybill` (`IR-S23`) |
 
-| Member | Contribution |
+| Member | Area of responsibility |
 |---|---|
 | [Enes Karaoğlu](contributions/enes.md) | Validation and session modules with their tests, `EN-S01`, `EN-M01`–`EN-M03`, `IR-I08`, `IR-S24`, `IR-S25` ([PR #1](https://github.com/eneskaraogluu/SQA-Banking-project/pull/1), [PR #5](https://github.com/eneskaraogluu/SQA-Banking-project/pull/5)) |
 | [Eylül Kalfa](contributions/eylul.md) | Account and file modules with their tests, CRLF fix, `EY-S01`, `EY-S02`, `EY-M01`–`EY-M03`, clean-copy run ([PR #2](https://github.com/eneskaraogluu/SQA-Banking-project/pull/2), [PR #6](https://github.com/eneskaraogluu/SQA-Banking-project/pull/6), [PR #8](https://github.com/eneskaraogluu/SQA-Banking-project/pull/8)) |
