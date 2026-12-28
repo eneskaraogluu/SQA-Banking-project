@@ -18,3 +18,15 @@ every completed item to its repository commit or verification artifact.
 | Done | İrem & Eylül | Documentation cleanup, gray-box/shotgun/Agile sections, and student Docker run | [PR #7](https://github.com/eneskaraogluu/SQA-Banking-project/pull/7), [PR #8](https://github.com/eneskaraogluu/SQA-Banking-project/pull/8), `clean-copy-eylul-student.log` |
 | Done | Enes | Authorization & CLI edge-case tests (`IR-I08`, `IR-S24`–`IR-S27`), 94/94 RTM, 101-case test ledger, and final report. Reviewed by İrem and Eylül on 2026-12-28. | [Final report](final_report.md), [verify.log](evidence/final/verify.log), [rtm-summary.txt](evidence/final/traceability/rtm-summary.txt) |
 | To do | Enes, Eylül & İrem | In-class live demonstration and individual defense (2026-12-30) | Each member demonstrates the submitted build, explains modules, and runs a live test |
+
+## Follow-up work
+
+Track current status in the linked pull requests once opened. Keep historical
+results separate from new runs. Record reviewer, approval URL, tested revision
+and merge URL when closing each item.
+
+| Initial status | Scope | Required review |
+| --- | --- | --- |
+| Proposed | [Plan addendum](irem_test_plan.md) | Check expected errors, limits and fee arithmetic |
+| Proposed | #4 follow-up, IR-S28 | Check input isolation and file assertions. Also inspect IR-S26 and IR-S27 explicitly |
+| Proposed | #5 follow-up, EN-S02 | Check cumulative limits, fees and event order |

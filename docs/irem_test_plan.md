@@ -67,3 +67,30 @@ the mutation and regression experiments, and produces logs for automated RTM
 generation (`scripts/irem_traceability.py`). Team coverage, AST statement/decision
 inventories, nine-mutant comparison, and ASan/UBSan checks are automated under
 `scripts/delivery/` and reproduced in a clean Linux Docker container.
+
+## Follow-up acceptance tests for PRs #4 and #5
+
+These additions cover existing code. The original plan was committed during
+PR #3 and expanded on 28 December. This addendum and draft tests were prepared
+together. Review the plan before integrating the tests. The original merge
+and review dates remain unchanged.
+
+### IR-S28 · GR-06.05 · paybill diagnostics
+
+Log in as Ahmet in standard mode using the PDF fixture. Pay from 00001
+twice with amount abc. Change only the company from XX to EC. Expect
+Malformed company, then Malformed amount. Start with header-only history.
+Neither file may change after logout. Compare all prompts as well as errors.
+
+### EN-S02 · GR-04.06 · cumulative admin limits
+
+Start Ahmet's active SP account 00001 at 6000.00 with zero transactions.
+In one admin session withdraw the standard cap (default 500.00), then 0.01.
+Pay EC 2000.00, then EC 0.01. Each request is individually within the
+standard limit, but each second request exceeds its cumulative limit.
+Expect four successes and four ordered history entries. With four 0.05 fees,
+the default final balance is 3499.78 and the count is 4.
+
+Both sessions must exit 0 with empty stderr. Run make verify on Linux and
+check the RTM witnesses. Require independent approval on the latest changes
+before merging each PR. Link the decision and test run before marking Done.
